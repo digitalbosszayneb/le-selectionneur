@@ -114,23 +114,6 @@ window.REPLIQUES = {
     { mots: 'ma chambre|mon lit|mon canape|chez moi|chez ma mere|nulle part|partout|la terre|le monde',
       t: ['Ta chambre, c\'est pas un pays, {p}. Écris ton vrai pays !', 'Partout et nulle part ? Moi je veux un pays, {p}. Écris-le !'] }
   ],
-  // Cadeau : titulaire direct, toujours sélectionné
-  vip: [
-    'Un titulaire ! Merci pour le cadeau, {p}. Sélectionné direct !',
-    '{p}, avec un cadeau pareil, tu deviens capitaine. Sélectionné !',
-    'Place, place ! {p} est titulaire. Je te garde ta place au chaud.',
-    'Le président du club approuve. Sélectionné, {p} !',
-    'Avec ce cadeau ? Sélectionné, et je te porte ton sac, {p} !'
-  ],
-  // Recalé, puis il envoie un cadeau : Dédé retourne sa veste
-  rachat: [
-    'Attends, attends… J\'ai revu les images au ralenti. Finalement, sélectionné, {p} !',
-    'La VAR vient de changer d\'avis. Quelle coïncidence. Sélectionné !',
-    'Recalé, moi ? J\'ai jamais dit ça. Sélectionné, {p} !',
-    'Je retire tout ce que j\'ai dit. T\'es un génie, {p}. Sélectionné !',
-    'Ah ben fallait le dire que t\'étais un champion ! Sélectionné !',
-    'J\'avais mal lu. J\'avais mes lunettes de soleil. Sélectionné, {p} !'
-  ],
   // Objectif de likes atteint : la ola
   amnistie: [
     'La ola ! Je suis ému. {p}, sélectionné sans discuter !',
@@ -139,48 +122,24 @@ window.REPLIQUES = {
   ],
   // Équipe suspendue par un carton rouge
   controle: [
-    '{pays} est suspendu, {p}. Recalé ! Un gros cadeau peut faire appel.',
-    'Carton rouge pour {pays}, désolé {p}. Recalé pour l\'instant !',
-    'Suspendu, {p} ! Il faut un cadeau de 99 diamants pour gagner l\'appel.'
+    'Carton rouge pour {pays}, désolé {p}. Recalé pour l\'instant !'
   ],
   // Quand personne n'attend (avec un coup de sifflet de temps en temps)
   attente: [
     'Le mercato est ouvert. Votre pays et votre raison en commentaire !',
-    'Une rose et tu deviens titulaire, direct devant tout le monde.',
     'Quel pays va gagner le match ? Écrivez le vôtre !',
-    'Recalé tout à l\'heure ? Une rose, et je revois la VAR.',
     'Qui veut se faire recaler ? Écrivez votre pays !',
-    '30 pièces et je danse. Je préviens, je danse très mal.',
-    '99 pièces, et tout ton pays est sélectionné d\'un coup. Même les nuls !',
-    '1000 pièces, et je sors le carton rouge contre le pays en tête. J\'attends que ça !',
-    'Le brassard de capitaine est à prendre. Qui ose ?'
+    'Allez, convainquez-moi ! Votre pays, et pourquoi vous.',
+    'Le quiz drapeau arrive bientôt. Réveillez vos cerveaux !'
   ],
   merciCadeau: [
-    'Merci {p} ! Titulaire direct.',
-    'Ooh, un cadeau de {p} ! Tu passes devant tout le monde.',
-    'Merci {p}, {pays} prend des points !'
-  ],
-  // Cadeau de quelqu'un qui n'a pas encore écrit son pays (l'avant-dernière phrase sert pour 99 pièces et plus, la dernière pour 1000 et plus)
-  cadeauSansPays: [
-    'Merci {p} ! Mais tu joues pour qui ? Écris ton pays, tes points t\'attendent !',
-    '{p}, quel cadeau ! Écris ton pays en commentaire, je te garde tes points au chaud.',
-    'Merci {p} ! Dis-moi ton pays, et tes points partent direct pour ton équipe !',
-    '{p}, un cadeau énorme ! Écris ton pays vite, je te garde ton mercato au chaud !',
-    '{p}, c\'est énorme ! Écris ton pays, et je sors le carton rouge pour toi !'
-  ],
-  // Titulaire grâce à un cadeau, mais toujours sans pays
-  vipSansPays: [
-    'Titulaire, {p} ! Merci pour le cadeau. Maintenant écris ton pays, tes points t\'attendent !',
-    'Sélectionné direct, {p} ! Il me manque juste ton pays. Écris-le en commentaire !'
-  ],
-  // Il écrit enfin son pays : ses points en réserve sont versés
-  reserveVersee: [
-    '{p} joue pour {pays} ! Je verse tes points, merci champion !',
-    'Ah, {pays} ! Tes points sont versés, {p}. Bienvenue dans l\'équipe !'
+    'Merci {p} ! Ça me touche, champion.',
+    'Ooh, un cadeau de {p} ! Merci beaucoup !',
+    'Merci {p}, t\'es un vrai supporter !'
   ],
   merciFollowSansPays: [
     'Merci {p} pour le follow ! Écris ton pays en commentaire pour rejoindre la sélection !',
-    '{p} nous suit, merci ! Dis-moi ton pays, tu ramènes 5 points à ton équipe !'
+    '{p} nous suit, merci ! Écris ton pays et viens tenter ta chance !'
   ],
   merciFollow: [
     'Merci {p} pour le follow, t\'es dans le groupe élargi !',
@@ -269,7 +228,7 @@ window.REPLIQUES = {
     { mots: 'injuste|pas juste|abuse|abuses|arnaque|triche|tricheur|truque|vol|voleur|scandale|rembourse|remboursez|corrompu|pas normal', pour: 'refoule', crie: true, sifflet: true,
       t: ['Tu contestes ? Carton jaune pour réclamation !', 'Les réclamations, c\'est au bureau des pleurs. Il est fermé !', 'Une réclamation de plus et t\'es recalé pour la saison prochaine aussi !', 'Injuste ? La vie est injuste, {p}. Le foot aussi !'] },
     { mots: 'stp|svp|s il te plait|s il vous plait|steuplait|please|pitie|je t en supplie|allez dede|une chance|deuxieme chance|seconde chance', pour: 'refoule',
-      t: ['Tu supplies ? Ça me touche. Mais non.', 'Pitié ? Ma moustache ne connaît pas ce mot.', 'Une deuxième chance ? Une rose, et je revois la VAR.', 'Supplie encore, j\'adore. Mais c\'est toujours recalé.'] },
+      t: ['Tu supplies ? Ça me touche. Mais non.', 'Pitié ? Ma moustache ne connaît pas ce mot.', 'Une deuxième chance ? Reviens dans une minute, on verra.', 'Supplie encore, j\'adore. Mais c\'est toujours recalé.'] },
     { mots: 'ouin|snif|pleure|pleurer|triste|degoute|degoutee|deg|mskn|miskine|sniff', re: '[😭😢🥲😿💔]', pour: 'refoule',
       t: ['Pleure pas, {p}, ça mouille la pelouse.', 'Les larmes, c\'est pour la finale. Là, c\'est juste recalé.', 'Snif… Je te donne un mouchoir. Mais pas de maillot.'] },
     { mots: 'mdr|ptdr|lol|xd|haha|hahaha|jpp|mort de rire', re: '[😂🤣]', pour: 'refoule',
@@ -291,7 +250,7 @@ window.REPLIQUES.waouh = [
   'Oh oh oh ! Doucement, tu vas me faire pleurer !',
   'Ah ouais ?! Là, tu me plais. Tu me plais beaucoup !',
   'Attends… C\'est pour moi, ça ? Merci champion !',
-  'Ça, c\'est un cadeau de capitaine ! Respect !'
+  'Ça, c\'est la classe ! Respect !'
 ];
 window.REPLIQUES.choc = [
   'Quoi ?! Non… non non non ! C\'est pas possible !',
@@ -311,7 +270,6 @@ window.REPLIQUES.folie = [
 window.REPLIQUES.joie = [
   'Toi, tu es mon joueur préféré. Pour toujours !',
   'Je pleure ! Je pleure de joie ! Quelqu\'un a un mouchoir ?',
-  'Capitaine, président, propriétaire du club ! Tout ce que tu veux !',
   'Le stade va porter ton nom ! Allez, tout le monde chante !',
   'Je danse ! Même avec mes genoux, je danse !',
   'C\'est un transfert historique ! Historique !',
@@ -353,7 +311,7 @@ window.REPLIQUES.cadeaux = [
   { fr: "un gâteau", mots: 'cake|gateau', emoji: '🎂', mange: true, t: ['Un gâteau ?! C\'est mon anniversaire ou quoi ?'] },
   { fr: "une pizza", mots: 'pizza', emoji: '🍕', mange: true, t: ['Une pizza ! Le régime du coach attendra demain.'] },
   { fr: "un café", mots: 'coffee|cafe', emoji: '☕', mange: true, t: ['Un café ! Parfait, le coach commençait à s\'endormir.'] },
-  { fr: "une rose", mots: 'rose|rosa|roses', emoji: '🌹', t: ['Une rose ? Pour moi ? Arrête, je vais rougir !', 'Une rose ! Ça sent bon le titulaire, ça !', 'Une rose ! Je la mets dans le vestiaire, à côté de mes trophées.'] },
+  { fr: "une rose", mots: 'rose|rosa|roses', emoji: '🌹', t: ['Une rose ? Pour moi ? Arrête, je vais rougir !', 'Une rose ! Ça sent bon dans le vestiaire, ça !', 'Une rose ! Je la mets dans le vestiaire, à côté de mes trophées.'] },
   { fr: "un petit cœur", mots: 'finger heart|coeur avec les doigts|coeur|heart', emoji: '🫰', t: ['Un petit cœur ! Moi aussi je t\'aime bien. Un peu.', 'Un cœur ? Attention, le coach a le cœur fragile !'] },
   { fr: "un GG", mots: 'gg', emoji: '🤝', t: ['GG ! Bien joué à toi aussi !', 'GG ! Ça, c\'est l\'esprit d\'équipe !'] },
   { fr: "un TikTok", mots: 'tiktok', emoji: '🎵', t: ['Le petit TikTok ! Ça fait toujours plaisir !', 'Un TikTok ! Le coach adore les petites attentions.'] }

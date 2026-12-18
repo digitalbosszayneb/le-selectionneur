@@ -173,12 +173,7 @@ function capitaine() {
   const e = Object.entries(manche.rois).sort((a, b) => b[1].d - a[1].d)[0];
   return e ? { id: e[0], ...e[1] } : null;
 }
-function majDefi() {
-  const cap = capitaine();
-  $('defi').innerHTML = cap
-    ? `<b>👑 Capitaine du match : ${esc(cap.nom.length > 16 ? cap.nom.slice(0, 15) + '…' : cap.nom)} · ${cap.d.toLocaleString('fr-FR')} pièce${cap.d > 1 ? 's' : ''}</b><span>Donne plus que lui pendant le match = le brassard est à toi</span>`
-    : '<b>👑 Brassard de capitaine à prendre</b><span>Le plus gros donateur du match devient capitaine</span>';
-}
+function majDefi() { $('defi').innerHTML = ''; } // plus de brassard de capitaine : un cadeau ne donne rien dans le jeu
 // Chaque cadeau : il apparaît au-dessus de Dédé (et s'il se mange, Dédé le mange)
 const cadeauConnu = nom => { const n = ' ' + norm(nom) + ' '; return (REPLIQUES.cadeaux || []).find(g => aMot(n, g.mots)) || null; };
 let popA = 0;
@@ -204,7 +199,7 @@ function popCadeau(nomCadeau, diamants) {
     setTimeout(() => c.classList.remove('hop'), 600);
   }
 }
-// 30 pièces et plus : Dédé danse
+// Gros cadeau : Dédé danse de joie (ce n'est jamais annoncé ni promis)
 let danseT = 0;
 function danser() {
   const c = $('coach');
@@ -262,7 +257,7 @@ function tic() {
   if (reste <= 0) { finManche(); return; }
   if (reste <= 60000 && !manche.alerte && dureeManche() > 90000) {
     manche.alerte = true;
-    toast('<span><b>Dernière minute du match !</b> Envoie un cadeau pour faire gagner ton pays</span>', 'rouge');
+    toast('<span><b>Dernière minute du match !</b> Écris ton pays pour faire gagner ton équipe</span>', 'rouge');
   }
   if (reste <= 30000 && !manche.rush) {
     manche.rush = true;
@@ -280,7 +275,7 @@ function majChrono(reste) {
 }
 function finManche() {
   const top = classement();
-  const mvp = Object.values(manche.rois).sort((a, b) => b.d - a.d)[0];
+  const mvp = null; // le meilleur joueur n'est plus « celui qui a le plus donné »
   son('final');
   if (top.length) {
     const [code, pts] = top[0];
@@ -357,8 +352,8 @@ function montrerFin() {
     ? `<span>🏆 Champion du jour :</span>${imgDrapeau(champ[0], 84, 63)}<span>${esc(PAR_CODE[champ[0]])}</span>`
     : '<span>🏆 Merci à tous d\'avoir joué !</span>';
   const top = topSupporters();
-  $('f-top').innerHTML = top.length ? '<div>Merci à nos meilleurs supporters</div>' + top.map((r, i) =>
-    `<div>${['🥇', '🥈', '🥉'][i]} <b>${esc(String(r.nom).slice(0, 24))}</b> · ${court(r.d)} pièce${r.d > 1 ? 's' : ''}</div>`).join('') : '';
+  $('f-top').innerHTML = top.length ? '<div>Merci à nos supporters</div>' + top.map((r, i) =>
+    `<div>💛 <b>${esc(String(r.nom).slice(0, 24))}</b></div>`).join('') : '';
   const pl = (n, m) => `${n.toLocaleString('fr-FR')} ${m}${n > 1 ? 's' : ''}`;
   $('f-stats').textContent = [[J.matchs, 'match'], [J.admis, 'sélectionné'], [J.refoules, 'recalé']].filter(([n]) => n > 0).map(([n, m]) => pl(n, m)).join(' · ');
   document.body.classList.add('live-fini');
@@ -374,7 +369,7 @@ function cloturer() {
   const noms = topSupporters().map(r => nomMicro(r)).filter(Boolean);
   const liste = noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : noms[0];
   annonces.push({ t: tirer(FIN().merci || ['Merci à tous !']), expr: 'content', special: 'joie', faire: montrerFin,
-    micro: 'Mesdames et messieurs, c\'est la fin du live !' + (champ ? ` Champion du jour : ${PAR_CODE[champ[0]]} !` : '') + (liste ? ` Merci à nos meilleurs supporters : ${liste} !` : '') });
+    micro: 'Mesdames et messieurs, c\'est la fin du live !' + (champ ? ` Champion du jour : ${PAR_CODE[champ[0]]} !` : '') + (liste ? ` Merci à nos supporters : ${liste} !` : '') });
   if (attendaient && FIN().attente) annonces.push({ t: tirer(FIN().attente), expr: 'content' });
   annonces.push({ t: tirer(FIN().revoir || ['À très vite !']), expr: 'content' });
 }
@@ -424,22 +419,6 @@ function ajouterFile(v, raison, vip, pays) {
   majFile(); majStats();
   return e;
 }
-function passerVip(v) {
-  const e = v.entree;
-  if (e && e !== courant) {
-    if (e.vip) return;
-    e.vip = true; e.promesse = null;
-    file.splice(file.indexOf(e), 1);
-    file.splice(placeVip(), 0, e);
-    e.grossier = false;
-    majFile();
-  } else if (!e) {
-    const x = ajouterFile(v, '', true);
-    // Recalé il y a moins de 5 minutes, puis cadeau : Dédé retourne sa veste
-    if (v.recaleA && Date.now() - v.recaleA < 300000) { x.rachat = true; v.recaleA = 0; }
-  }
-}
-
 // ---------- Événements du live ----------
 const series = new Map();
 function lireUser(d) {
@@ -617,164 +596,36 @@ function merciPour(v, nomCadeau, sinon) {
   if (!kdo && !sinon) return { t: `${parle}, ${merci.charAt(0).toLowerCase() + merci.slice(1)}`, morceaux: [merci], qui: v, micro, expr: 'content' };
   return { t: `${parle}, ${merci.charAt(0).toLowerCase() + merci.slice(1)} ${phrase}`, morceaux: [merci, phrase], qui: v, micro, expr: 'content' };
 }
-const combos = new Map();
+// Cadeaux : un merci par le nom et une petite réaction de Dédé. AUCUN avantage dans le jeu
+// (pas de points, pas de passe-droit, pas de sélection) : c'est la règle TikTok LIVE.
 function surCadeauSimple(u, nomCadeau, diamants) {
   const v = spect(u);
   const parle = pseudoParle(v.nom, v.id);
-  for (const T of [J.rois, manche.rois]) {
-    const r = T[v.id] || (T[v.id] = { nom: v.nom, parle, d: 0 });
-    r.nom = v.nom; r.parle = parle; r.d += diamants;
-  }
-  // Capitaine du match : celui qui a le plus donné pendant le match. Le dépasser = lui piquer le brassard.
-  const cap = capitaine();
-  let annonceCap = false;
-  if (cap && cap.id !== manche.capId) {
-    const ancien = manche.capId && manche.rois[manche.capId];
-    manche.capId = cap.id;
-    toast(`<span>👑 <b>${esc(cap.nom)}</b> ${ancien ? 'pique le brassard de capitaine à ' + esc(ancien.nom) : 'prend le brassard de capitaine'}</span>`);
-    // Dédé l'annonce quand quelqu'un pique le brassard (le premier capitaine : juste le message à l'écran)
-    if (ancien && diamants < 99 && Date.now() - dernierCap > 8000 && annonces.length < 2) {
-      dernierCap = Date.now(); annonceCap = true;
-      annonces.push({ t: ancien ? `Nouveau capitaine ! ${cap.parle} pique le brassard à ${ancien.parle} !` : `${cap.parle} prend le brassard de capitaine ! Qui va le lui piquer ?`, expr: 'content', sifflet: !!ancien, qui: { nom: cap.nom, id: cap.id }, micro: nomMicro({ nom: cap.nom, id: cap.id }) && `Nouveau capitaine : ${nomMicro({ nom: cap.nom, id: cap.id })} !` });
-    }
-  }
-  majDefi();
+  // Seulement pour dire merci à la fin du live
+  const r = J.rois[v.id] || (J.rois[v.id] = { nom: v.nom, parle, d: 0 });
+  r.nom = v.nom; r.parle = parle; r.d += diamants;
   if (diamants >= 30) danser();
   popCadeau(nomCadeau, diamants);
-  const kdo = cadeauConnu(nomCadeau);
-  const code = v.pays;
-  let pts = 0;
-  if (code) {
-    const maintenant = Date.now();
-    const c = combos.get(code);
-    const n = c && maintenant - c.t < 10000 ? Math.min(5, c.n + 1) : 1;
-    combos.set(code, { n, t: maintenant });
-    if (n >= 2) montrerCombo(code, n);
-    pts = ajouterPoints(code, diamants * 10 * n);
-  } else mettreEnReserve(v, diamants * 10, diamants, nomCadeau);
-  passerVip(v);
   son('cadeau');
-  const pays = code ? PAR_CODE[code] : '';
-  const drap = code ? imgDrapeau(code, 48, 36) : '';
-  const appel = code && suspendu(code) && diamants >= 99;
-  if (appel) {
-    bloque = null; majGuerre(true);
-    annonce('vert', code, 'APPEL GAGNÉ !', `${v.nom} lève la suspension de ${pays}`, 4000);
-    annonces.unshift({ t: `Appel gagné ! Merci ${parle}, ${pays} revient sur le terrain !`, expr: 'content', qui: v, micro: nomMicro(v) && `Appel gagné par ${nomMicro(v)} : ${pays} revient !` });
-  }
-  if (diamants >= 99 && code) {
-    const n = mercato(v);
-    megaBandeau(code, 'MERCATO !', `${v.nom} offre ${nomCadeau} : ` + (n ? `${n} joueur${n > 1 ? 's' : ''} de plus pour ${pays} !` : `${pays} recrute ! +${court(pts)} points`));
-    if (diamants < 199 && !appel) annonces.push(kdo ? Object.assign(merciPour(v, nomCadeau), { expr: 'joie' }) : { t: `Mercato ! Merci ${parle} ! ${pays} recrute tout le monde !`, expr: 'content', qui: v, micro: nomMicro(v) && `Mercato offert par ${nomMicro(v)} : ${pays} recrute !` });
-    if (diamants >= 1000) cartonRouge(v, nomCadeau);
-  } else if (diamants >= 10 && code) {
-    const n = brassard(v);
-    toast(`${drap}<span><b>${esc(v.nom)}</b> offre ${esc(nomCadeau)} · brassard : ${n ? n + (n > 1 ? ' joueurs passent' : ' joueur passe') + ' devant pour ' + esc(pays) : 'titulaire'} · +${court(pts)}</span>`);
-  } else {
-    toast(`${drap}<span><b>${esc(v.nom)}</b> offre ${esc(nomCadeau)} · titulaire${code ? ' · +' + court(pts) : ''}</span>`);
-  }
-  if (!code) {
-    toast(`<span>💰 <b>${esc(v.nom)}</b> : ${court(v.reserve.pts)} points en réserve · écris ton pays pour les donner !</span>`);
-    // Dédé lui demande son pays à voix haute (une fois toutes les 20 s par personne)
-    if (Date.now() - v.merci > 20000 && annonces.length < 3) {
-      v.merci = Date.now();
-      const Q = REPLIQUES.cadeauSansPays || REPLIQUES.merciCadeau;
-      annonces.push({ t: remplir(tirer(v.reserve.max >= 1000 ? Q.slice(-1) : v.reserve.max >= 99 ? Q.slice(-2, -1) : Q.slice(0, -2)), parle, null), expr: 'content', qui: v, micro: nomMicro(v) && `Cadeau de ${nomMicro(v)}${cadeauConnu(nomCadeau) ? ' : ' + cadeauConnu(nomCadeau).fr : ''} !` });
-    }
-  } else if (Date.now() - v.merci > 15000 && annonces.length < 3 && diamants < 99) {
-    // Chaque cadeau : « prénom, merci ! » + sa phrase sur le cadeau (avant l'annonce du capitaine)
+  toast(`<span>🎁 <b>${esc(v.nom)}</b> offre ${esc(nomCadeau)} · merci !</span>`);
+  // « prénom, merci ! » + sa phrase sur le cadeau (les très gros cadeaux ont leur propre réaction)
+  if (diamants < 199 && Date.now() - v.merci > 15000 && annonces.length < 3) {
     v.merci = Date.now();
-    const m = kdo ? merciPour(v, nomCadeau) : { t: remplir(tirer(REPLIQUES.merciCadeau), parle, code), expr: 'content', qui: v, micro: nomMicro(v) && `Cadeau de ${nomMicro(v)} !` };
-    if (annonceCap) annonces.splice(annonces.length - 1, 0, m); else annonces.push(m);
-  }
-  sauverJour(); majRoi();
-}
-// Cadeaux, follows et partages de quelqu'un qui n'a pas encore écrit son pays : gardés en réserve
-function mettreEnReserve(v, pts, diamants, nomCadeau) {
-  const r = v.reserve || (v.reserve = { pts: 0, max: 0, nom: '' });
-  r.pts += pts;
-  if ((diamants || 0) > r.max) { r.max = diamants; r.nom = nomCadeau; }
-}
-// Il écrit enfin son pays : ses points et l'effet de son plus gros cadeau arrivent d'un coup
-function verserReserve(v, code) {
-  const r = v.reserve;
-  v.reserve = null;
-  const parle = pseudoParle(v.nom, v.id);
-  const pays = PAR_CODE[code];
-  const pts = ajouterPoints(code, r.pts);
-  if (r.max >= 99) {
-    const n = mercato(v);
-    megaBandeau(code, 'MERCATO !', `${v.nom} choisit ${pays} : ` + (n ? `${n} joueur${n > 1 ? 's' : ''} de plus !` : `+${court(pts)} points !`));
-    if (r.max >= 1000) cartonRouge(v, r.nom);
-    else annonces.push({ t: `${parle} joue pour ${pays} ! Mercato, tout le monde est recruté !`, expr: 'content', qui: v, micro: nomMicro(v) && `${nomMicro(v)} joue pour : ${pays} !` });
-  } else {
-    const n = r.max >= 10 ? brassard(v) : 0;
-    toast(`${imgDrapeau(code, 48, 36)}<span><b>${esc(v.nom)}</b> choisit ${esc(pays)} : +${court(pts)} points versés${n ? ' · ' + n + (n > 1 ? ' joueurs passent' : ' joueur passe') + ' devant' : ''}</span>`);
-    if (annonces.length < 3) annonces.push({ t: remplir(tirer(REPLIQUES.reserveVersee || REPLIQUES.merciCadeau), parle, code), expr: 'content', qui: v, micro: nomMicro(v) && `${nomMicro(v)} joue pour : ${pays} !` });
+    annonces.push(cadeauConnu(nomCadeau) ? merciPour(v, nomCadeau) : { t: remplir(tirer(REPLIQUES.merciCadeau), parle, v.pays), expr: 'content', qui: v, micro: nomMicro(v) && `Cadeau de ${nomMicro(v)} !` });
   }
   sauverJour();
 }
-// 10 pièces et plus : toute l'équipe du pays passe devant dans la file
-function brassard(v) {
-  const lot = file.filter(e => e.pays === v.pays && !e.vip && e !== courant);
-  if (!lot.length) return 0;
-  for (const e of lot) file.splice(file.indexOf(e), 1);
-  file.splice(placeVip(), 0, ...lot);
-  majFile();
-  return lot.length;
+// Points du quiz gagnés avant d'avoir écrit son pays : gardés en réserve
+function mettreEnReserve(v, pts) {
+  const r = v.reserve || (v.reserve = { pts: 0 });
+  r.pts += pts;
 }
-// 99 pièces et plus : toute l'équipe du pays est sélectionnée d'un coup
-function mercato(v) {
-  const lot = file.filter(e => e.pays === v.pays && e.id !== v.id && e !== courant);
-  if (!lot.length) return 0;
-  const maintenant = Date.now();
-  ouvrirBarriere(3500);
-  lot.forEach((e, i) => {
-    file.splice(file.indexOf(e), 1);
-    const s = SPECT.get(e.id);
-    if (s) { s.entree = null; s.dernier = maintenant; }
-    J.admis++;
-    sortir(e, true, i * 220);
-  });
-  ajouterPoints(v.pays, lot.length * 10);
-  son('foule');
-  majFile(); majStats();
-  return lot.length;
-}
-// 1000 pièces et plus : carton rouge pour le pays en tête du match
-function cartonRouge(v, nomCadeau) {
-  const cible = classement().find(([c]) => c !== v.pays);
-  const parle = pseudoParle(v.nom, v.id);
-  if (!cible) { annonces.push({ t: `Merci ${parle} ! Quel transfert !`, expr: 'content', qui: v, micro: nomMicro(v) && `Énorme cadeau de ${nomMicro(v)} !` }); return; }
-  const code = cible[0];
-  bloque = { code, fin: Date.now() + 60000, par: v.nom };
-  majGuerre(true);
-  // Attendre que la réaction au gros cadeau soit finie pour que tout le monde voie le carton rouge
-  const montrer = () => {
-    if ($('reaction').classList.contains('on')) { setTimeout(montrer, 400); return; }
-    annonce('', code, 'CARTON ROUGE !', `${v.nom} suspend ${PAR_CODE[code]} pendant 60 secondes`, 4500);
-    son('sifflet');
-  };
-  setTimeout(montrer, 600);
-  toast(`${imgDrapeau(code, 48, 36)}<span><b>${esc(PAR_CODE[code])}</b> suspendu 60 s · un cadeau de 99 fait appel</span>`, 'rouge');
-  annonces.push({ t: `Carton rouge pour ${PAR_CODE[code]} ! Suspendu une minute. Merci ${parle} pour ${nomCadeau} !`, crie: true, expr: 'crie', qui: v, micro: `Carton rouge pour : ${PAR_CODE[code]} !` + (nomMicro(v) ? ` Offert par ${nomMicro(v)} !` : '') });
-}
-// Nombre de spectateurs : l'objectif de likes s'adapte aux petits lives, et le speaker fête le stade qui se remplit
-let spectateurs = 0, recordSpect = 0, dernierPalier = 0;
-const PALIERS = [5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1000];
-function surSpectateurs(n) {
-  if (!n || DEMO) return;
-  spectateurs = n;
-  const cible = Math.min(R.likes, Math.max(200, Math.round(n * 80 / 50) * 50));
-  if (objectif > cible && likes < cible) { objectif = cible; majObjectif(); }
-  const palier = PALIERS.filter(p => n >= p).pop();
-  if (!palier || palier <= recordSpect || finLive === 2) return;
-  recordSpect = palier;
-  if (Date.now() - dernierPalier < 45000 || annonces.length > 1) return;
-  dernierPalier = Date.now();
-  toast(`<span>🏟️ Le stade se remplit : <b>${palier} supporters</b> !</span>`, 'suivi');
-  annonces.push({ t: `Le stade se remplit ! On est déjà ${palier} ! Écrivez votre pays, je vous attends !`, expr: 'content',
-    micro: `Mesdames et messieurs, le stade se remplit ! Déjà ${palier} supporters ! Écrivez votre pays !` });
+function verserReserve(v, code) {
+  const r = v.reserve;
+  v.reserve = null;
+  const pts = ajouterPoints(code, r.pts);
+  toast(`${imgDrapeau(code, 48, 36)}<span><b>${esc(v.nom)}</b> joue pour ${esc(PAR_CODE[code])} : +${court(pts)} points du quiz</span>`);
+  sauverJour();
 }
 function surLikes(n) {
   likes += n;
@@ -825,8 +676,7 @@ function accueilAFaire() {
 let dernierMerci = 0;
 function surSuivi(u) {
   const v = spect(u);
-  if (v.pays) { ajouterPoints(v.pays, 5); sauverJour(); } else mettreEnReserve(v, 5);
-  toast(`<span><b>${esc(v.nom)}</b> suit le live${v.pays ? ' · +5 pour ' + esc(PAR_CODE[v.pays]) : ' · écris ton pays : +5 points'}</span>`, 'suivi');
+  toast(`<span><b>${esc(v.nom)}</b> suit le live · merci !</span>`, 'suivi');
   if (Date.now() - dernierMerci > 20000 && annonces.length < 2) {
     dernierMerci = Date.now();
     annonces.push({ t: remplir(tirer(!v.pays && REPLIQUES.merciFollowSansPays ? REPLIQUES.merciFollowSansPays : REPLIQUES.merciFollow), pseudoParle(v.nom, v.id), v.pays), expr: 'content', qui: v, micro: nomMicro(v) && `${nomMicro(v)} rejoint le club !` });
@@ -834,8 +684,7 @@ function surSuivi(u) {
 }
 function surPartage(u) {
   const v = spect(u);
-  if (v.pays) { ajouterPoints(v.pays, 5); sauverJour(); } else mettreEnReserve(v, 5);
-  toast(`<span><b>${esc(v.nom)}</b> a partagé le live${v.pays ? ' · +5' : ' · écris ton pays : +5 points'}</span>`, 'suivi');
+  toast(`<span><b>${esc(v.nom)}</b> a partagé le live · merci !</span>`, 'suivi');
 }
 
 // ---------- Verdicts ----------
@@ -845,7 +694,6 @@ function remplir(t, nom, code) {
 function verdictModele(e, olaActive) {
   const Q = window.REPLIQUES;
   const r = (t, v, crie) => ({ verdict: v, reponse: remplir(t, e.parle, e.pays), ton: crie ? 'crie' : '' });
-  if (e.vip) return r(tirer(e.rachat && Q.rachat ? Q.rachat : !e.pays && Q.vipSansPays ? Q.vipSansPays : Q.vip), 'admis');
   if (e.grossier) return r(tirer(Q.clash), 'refoule', true);
   if (olaActive) return r(tirer(Q.amnistie), 'admis');
   if (e.pays === 'ps' && Q.palestine) return r(tirer(Q.palestine), 'admis');
@@ -1020,10 +868,6 @@ async function boucle() {
       else if (!quiz && calme >= 20 && finLive === 0 && Date.now() - dernierQuiz > 75000) { lancerQuiz(); continue; }
       if (calme % 22 === 8 && !quiz) {
         let t = tirer(REPLIQUES.attente);
-        const cap = capitaine();
-        let mic = '';
-        if (cap && Math.random() < 0.5) { t = `${cap.parle} est capitaine avec ${cap.d} pièce${cap.d > 1 ? 's' : ''}. Qui lui pique le brassard ?`; mic = nomMicro(cap) && `Capitaine du match : ${nomMicro(cap)}, ${cap.d} pièce${cap.d > 1 ? 's' : ''} !`; }
-        if (mic) await direMicro(mic);
         if (Math.random() < 0.4) await coupDeSifflet();
         expression(''); bulle(t); await parler(t);
       }
@@ -1167,14 +1011,11 @@ function dessinerGuerre() {
   g.insertAdjacentHTML('beforeend', h);
 }
 function majRoi() {
-  const r = Object.values(J.rois).sort((a, b) => b.d - a.d)[0];
-  $('roi').textContent = r ? 'Président du club : ' + r.nom : '';
+  $('roi').textContent = ''; // plus de « Président du club » pour le plus gros donateur
 }
 function majObjectif() {
   const reste = Math.max(0, objectif - likes);
-  $('o-texte').innerHTML = olaReste > 0
-    ? `<b>La ola !</b> Encore ${olaReste} joueur${olaReste > 1 ? 's' : ''} sélectionné${olaReste > 1 ? 's' : ''} d'office`
-    : `<b>${reste.toLocaleString('fr-FR')} likes</b> avant la ola : 5 joueurs sélectionnés d'office`;
+  $('o-texte').innerHTML = `<b>${reste.toLocaleString('fr-FR')}</b> avant la ola`;
   $('o-rempli').style.width = Math.min(100, likes / objectif * 100) + '%';
 }
 function majPasseport(e) {
@@ -1196,7 +1037,7 @@ function majPasseport(e) {
   $('p-pays').textContent = e.pays ? PAR_CODE[e.pays] : 'Pays ?';
   $('p-type').textContent = 'FICHE JOUEUR · N° ' + numero(e);
   $('p-nom').textContent = e.nom;
-  $('p-raison').textContent = e.grossier ? '« Message censuré par l\'arbitre »' : e.raison ? '« ' + e.raison + ' »' : e.vip ? '« Titulaire grâce à son cadeau »' : '« … »';
+  $('p-raison').textContent = e.grossier ? '« Message censuré par l\'arbitre »' : e.raison ? '« ' + e.raison + ' »' : '« … »';
 }
 // Tablette : un grand bandeau sur la pelouse, lisible même sur un petit écran de téléphone
 let verdictT = 0;
@@ -1399,11 +1240,9 @@ function ola() {
   setTimeout(() => fs.forEach(f => f.classList.remove('ola')), 4200);
 }
 function lancerOla() {
-  olaReste = 5;
-  annonce('vert', null, 'LA OLA !', 'Les 5 prochains joueurs sont sélectionnés d\'office !', 4000);
+  annonce('vert', null, 'LA OLA !', 'Le stade est en feu !', 3000);
   confettis(70);
   ola();
-  annonces.unshift('La ola ! Les cinq prochains joueurs sont sélectionnés d\'office !');
   majObjectif();
 }
 function confettis(n) {
@@ -1421,14 +1260,11 @@ function confettis(n) {
 }
 const CONSIGNES = [
   'Écris ton pays + pourquoi tu mérites ta place',
-  'Une rose = titulaire direct',
-  'Recalé ? Une rose et Dédé revoit la VAR',
-  'Un donut 🍩 (30 pièces) = Dédé danse',
-  'Gros cadeau = Dédé fait un malaise 😱',
-  'Donne le plus pendant le match = capitaine',
+  'Sélectionné = 10 points pour ton pays',
+  'Le pays avec le plus de points gagne le match',
   'Écris ton pays pour encourager : +1 point',
-  '99 pièces = mercato pour ton pays',
-  '1000 pièces = carton rouge au pays en tête'
+  'Quiz drapeau : trouve le pays = 10 points',
+  'Dédé est sévère : sois drôle pour le convaincre 😤'
 ];
 let consigneI = 0, consigneTour = 0;
 function tournerConsigne() {

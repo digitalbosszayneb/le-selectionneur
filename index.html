@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="manifest" href="manifest.json">
 <title>Le Sélectionneur</title>
-<meta name="claude:search" content="Jeu interactif pour live TikTok : Coach Dédé, un sélectionneur moustachu et de mauvaise foi, lit les messages du chat, répond à voix haute et tamponne chaque fiche joueur sélectionné ou recalé. Chaque joueur sélectionné rapporte des points à son pays dans des matchs de 5 minutes. Les cadeaux déclenchent combos, mercato et cartons rouges, les likes déclenchent la ola. Écran vertical de stade de nuit avec un banc de touche et une file de joueurs.">
+<meta name="claude:search" content="Jeu interactif pour live TikTok : Coach Dédé, un sélectionneur moustachu et de mauvaise foi, lit les messages du chat, répond à voix haute et tamponne chaque fiche joueur sélectionné ou recalé. Chaque joueur sélectionné rapporte des points à son pays dans des matchs de 5 minutes. Le jeu se joue uniquement avec les commentaires ; les cadeaux reçoivent un merci. Écran vertical de stade de nuit avec un banc de touche et une file de joueurs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&family=Special+Elite&display=swap" rel="stylesheet">
@@ -225,8 +225,9 @@ body{background:#040b1c;color:#fff;font:16px/1.4 Rubik,Arial,sans-serif;overflow
 #o-texte b{color:#ff8fa3}
 #o-barre{height:24px;background:#ffffff26;border-radius:12px;overflow:hidden}
 #o-rempli{height:100%;width:0;background:linear-gradient(90deg,#ff4d6d,#ff8fa3);border-radius:12px;transition:width .5s}
-#legende{top:1688px;left:40px;width:1000px;font:600 28px/1.38 Rubik,Arial,sans-serif;color:#ffffffe0}
+#legende{top:1610px;left:40px;width:1000px;font:600 28px/1.38 Rubik,Arial,sans-serif;color:#ffffffe0}
 #legende b{color:var(--jaune)}
+#objectif,#defi{display:none!important}
 #defi{top:1818px;left:40px;width:1000px;padding:8px 22px 10px;border-radius:18px;background:linear-gradient(90deg,#ffd23f,#ffb703);color:#1d1b2e;box-shadow:0 5px 0 #b8890b}
 #defi b,#defi span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #defi b{font:800 30px/1.25 Rubik,Arial,sans-serif}
@@ -343,7 +344,7 @@ body.paysage #file{left:1080px;top:calc(var(--ex,0px) + 460px);clip-path:inset(-
 body.paysage #barriere{left:1440px;top:calc(var(--ex,0px) + 500px)}
 body.paysage #plus{left:1094px;top:calc(var(--ex,0px) + 466px)}
 body.paysage #objectif{left:1120px;top:calc(var(--ex,0px) + 760px)}
-body.paysage #legende{left:1120px;top:calc(var(--ex,0px) + 848px)}
+body.paysage #legende{left:1120px;top:calc(var(--ex,0px) + 790px)}
 body.paysage #defi{left:1120px;top:calc(var(--ex,0px) + 978px)}
 body.paysage #fin{left:1120px;top:calc(var(--ex,0px) + 450px)}
 body.paysage .kdo{left:1860px;top:calc(var(--ex,0px) + 10px)}
@@ -471,7 +472,7 @@ body.paysage #verdict.on{transform:none}
     <rect x="930" y="1258" width="64" height="30" rx="8" fill="#e8e8e8"/>
     <rect x="938" y="1266" width="48" height="5" fill="#1d7a3c"/>
     <rect x="642" y="1324" width="420" height="74" rx="6" fill="#0b0b12"/>
-    <text x="852" y="1372" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="27" fill="#ffd23f">UNE ROSE = TITULAIRE</text>
+    <text x="852" y="1372" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="27" fill="#ffd23f">TON PAYS EN COMMENTAIRE</text>
   </svg>
 
   <div id="file"></div>
@@ -517,10 +518,10 @@ body.paysage #verdict.on{transform:none}
   <div id="toasts"></div>
 
   <div id="objectif"><div id="o-texte"></div><div id="o-barre"><div id="o-rempli"></div></div></div>
-  <div id="legende"><b>Rose</b> = titulaire direct · <b>10+</b> = ton équipe passe devant<br><b>30+</b> = Dédé danse · <b>99+</b> = mercato : toute ton équipe passe<br><b>1000+</b> = carton rouge + Dédé devient fou · <b>Cadeaux enchaînés</b> = combo</div>
+  <div id="legende"><b>Écris ton pays</b> + pourquoi tu mérites ta place<br><b>Sélectionné</b> = 10 points · <b>Quiz drapeau</b> = 10 points<br>Le pays avec le plus de points <b>gagne le match</b></div>
   <div id="defi"></div>
 
-  <div id="mega"><img id="m-drapeau" alt=""><div><div id="m-titre">MERCATO</div><div id="m-texte"></div></div></div>
+  <div id="mega"><img id="m-drapeau" alt=""><div><div id="m-titre"></div><div id="m-texte"></div></div></div>
   <div id="verdict"><img id="v-drapeau" alt=""><span id="v-mot"></span><span id="v-nom"></span></div>
   <div id="annonce"><img id="a-drapeau" alt=""><div><div id="a-titre"></div><div id="a-texte"></div></div></div>
   <div id="fin"><div id="f-titre">Fin du live</div><div id="f-champion"></div><div id="f-top"></div><div id="f-stats"></div><div id="f-abo">➕ Abonne-toi pour le prochain live !</div></div>
@@ -623,7 +624,7 @@ body.paysage #verdict.on{transform:none}
     <button class="clair" type="button" data-sim="com">Commentaire</button>
     <button class="clair" type="button" data-sim="rose">Rose</button>
     <button class="clair" type="button" data-sim="moyen">Brassard (30)</button>
-    <button class="clair" type="button" data-sim="mercato">Mercato (99)</button>
+    <button class="clair" type="button" data-sim="mercato">Cadeau 99</button>
     <button class="clair" type="button" data-sim="waouh">Waouh (299)</button>
     <button class="clair" type="button" data-sim="gros">Carton rouge (1000)</button>
     <button class="clair" type="button" data-sim="enorme">Cadeau énorme (Lion)</button>
@@ -645,11 +646,11 @@ body.paysage #verdict.on{transform:none}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12181418"></script>
-<script src="repliques.js?v=12181418"></script>
+<script src="pays.js?v=12181436"></script>
+<script src="repliques.js?v=12181436"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12181418" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12181418" onerror="void 0"></script>
-<script src="jeu.js?v=12181418"></script>
+<script src="voix/voix.js?v=12181436" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12181436" onerror="void 0"></script>
+<script src="jeu.js?v=12181436"></script>
 </body>
 </html>
