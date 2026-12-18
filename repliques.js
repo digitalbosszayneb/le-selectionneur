@@ -130,19 +130,40 @@ window.REPLIQUES = {
     'Quel pays va gagner le match ? Écrivez le vôtre !',
     'Qui veut se faire recaler ? Écrivez votre pays !',
     'Allez, convainquez-moi ! Votre pays, et pourquoi vous.',
-    'Le quiz drapeau arrive bientôt. Réveillez vos cerveaux !'
+    'Le quiz drapeau arrive bientôt. Réveillez vos cerveaux !',
+    'J\'ai recalé mon propre neveu ce matin. Alors toi, fais un effort !',
+    'Écris ton pays et ton meilleur talent. Même si c\'est dormir, je veux savoir.',
+    'Moi, j\'ai entraîné les plus grands. Enfin… les plus grands de mon quartier.',
+    'Qui a le meilleur pays ici ? Prouvez-le en commentaire !',
+    'Écris ton pays et ton poste. Gardien, défenseur, ou remplaçant à vie ?',
+    'Ma moustache sent qu\'un champion arrive. Elle frémit… Écris ton pays !',
+    'Je suis sévère, mais juste. Enfin… surtout sévère.',
+    'Chaque commentaire avec ton pays, c\'est un point pour ton équipe. Allez !',
+    'Je cherche un attaquant, un gardien, et quelqu\'un pour porter mon café.',
+    'Dites-moi d\'où vous regardez le live ! Je veux voir tous les drapeaux.',
+    'Un bon joueur, ça se reconnaît à sa candidature. Alors, fais-moi rire !'
   ],
   merciCadeau: [
-    'Merci {p} ! Ça me touche, champion.',
-    'Ooh, un cadeau de {p} ! Merci beaucoup !',
-    'Merci {p}, t\'es un vrai supporter !'
+    '{p}, merci champion ! Ça me touche.',
+    '{p}, merci beaucoup ! T\'es un vrai supporter !',
+    '{p}, merci ! Je le mets dans la vitrine du club.'
   ],
   // Il écrit un autre pays que son équipe : une seule équipe par live
   transfert: [
     '{p}, tu as déjà signé ! Ton équipe : {pays}. Pas de transfert en plein live.',
     'Holà {p} ! Ton maillot : {pays}. Tu le gardes jusqu\'à la fin.',
     '{p}, on ne change pas d\'équipe comme de chaussettes ! Ton équipe : {pays}.',
-    'Le mercato est fermé, {p}. Équipe : {pays}, point final.'
+    'Le mercato est fermé, {p}. Tu restes avec {pays}, point final.'
+  ],
+  // Petits messages sans pays : « salut », « mdr »… Dédé répond de temps en temps
+  salut: [
+    '{p} ! Bienvenue au club. Écris ton pays et convaincs-moi !',
+    'Salut {p} ! Ton pays, ta raison, et je décide.',
+    '{p}, tu viens pour jouer ou pour regarder ? Écris ton pays !'
+  ],
+  rire: [
+    'Ça te fait rire, {p} ? Attends de passer devant moi.',
+    '{p} rigole… Moi, je rigole jamais pendant le travail.'
   ],
   merciFollowSansPays: [
     'Merci {p} pour le follow ! Écris ton pays en commentaire pour rejoindre la sélection !',

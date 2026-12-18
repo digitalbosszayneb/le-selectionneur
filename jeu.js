@@ -492,12 +492,27 @@ function surCommentaire(u, texte) {
   }
   // Il interpelle le coach sans écrire de pays : répartie au lieu d'une candidature
   if (!code && repartie(v, texte)) return 'répartie de Dédé';
+  if (!code && petitMot(v, texte)) return 'petit mot de Dédé';
   if (!code) {
     // Pas de pays dans ce message : on ne reprend pas un ancien pays ; on ne prend que les vraies phrases, quand la file est courte
     if (texte.trim().length < 15 || file.length > 4) return 'pas de pays (message trop court)';
   }
   ajouterFile(v, texte, false, code || null);
   return code ? 'dans la file ✔ ' + PAR_CODE[code] : 'dans la file ✔ (sans pays)';
+}
+// Petits messages sans pays (« salut », « mdr ») : Dédé répond de temps en temps, pour que le chat se sente écouté
+let dernierPetitMot = 0;
+function petitMot(v, texte) {
+  const maintenant = Date.now();
+  if (maintenant - dernierPetitMot < 15000 || maintenant - (v.petit || 0) < 120000 || annonces.length >= 2) return false;
+  const n = ' ' + norm(texte) + ' ';
+  const rire = /[😂🤣😹😆]/u.test(texte) || aMot(n, 'mdr|mdrr|mdrrr|ptdr|xptdr|lol|haha|hahaha|ahah|ahahah|hihi|jpp');
+  const salut = aMot(n, 'salut|slt|bonjour|bonsoir|bjr|bsr|cc|coucou|wesh|yo|hello|hey|salam|salem|saha|hola');
+  const l = rire ? REPLIQUES.rire : salut ? REPLIQUES.salut : null;
+  if (!l) return false;
+  dernierPetitMot = maintenant; v.petit = maintenant;
+  annonces.push({ t: remplir(tirer(l), pseudoParle(v.nom, v.id), v.pays), expr: rire ? 'fache' : 'content', qui: v });
+  return true;
 }
 // Il écrit un autre pays que son équipe : pas de changement d'équipe pendant le live
 let dernierTransfert = 0;
@@ -895,8 +910,8 @@ async function boucle() {
       if (calme === 1 && !quizAffiche) majPasseport(null);
       if (quiz && Date.now() - quiz.t > 45000) quizRate();
       else if (quiz && !quiz.indice && Date.now() - quiz.t > 22000 && !annonces.length) quizIndice();
-      else if (!quiz && calme >= 20 && finLive === 0 && Date.now() - dernierQuiz > 75000) { lancerQuiz(); continue; }
-      if (calme % 22 === 8 && !quiz) {
+      else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000) { lancerQuiz(); continue; }
+      if (calme % 12 === 6 && !quiz) {
         let t = tirer(REPLIQUES.attente);
         if (Math.random() < 0.4) await coupDeSifflet();
         expression(''); bulle(t); await parler(t);
@@ -1478,15 +1493,19 @@ function clipPour(texte, ton, genre) {
   if (genre === 'verdict') return tirerGen(ton === 'content' ? 'g_admis' : ton === 'crie' ? 'g_crie' : 'g_fache');
   return null;
 }
+// Les phrases enregistrées passent par le moteur audio du jeu (Web Audio) : sur iPhone, c'est ce qui marche
+// sans que chaque lecture demande un toucher de l'écran, et même en mode silencieux.
 const AUDIO_PRET = new Map();
 function chargerClip(id) {
   if (!id) return null;
   if (AUDIO_PRET.has(id)) return AUDIO_PRET.get(id);
-  const a = new Audio('voix/' + id + '.mp3' + VERSION_VOIX);
-  a.preload = 'auto';
-  AUDIO_PRET.set(id, a);
-  if (AUDIO_PRET.size > 16) AUDIO_PRET.delete(AUDIO_PRET.keys().next().value);
-  return a;
+  const c = { url: 'voix/' + id + '.mp3' + VERSION_VOIX, buf: null };
+  c.pret = fetch(c.url).then(r => { if (!r.ok) throw new Error('clip absent'); return r.arrayBuffer(); })
+    .then(ab => new Promise((ok, ko) => { if (!AC) return ko(new Error('pas de son')); AC.decodeAudioData(ab, ok, ko); }))
+    .then(b => (c.buf = b)).catch(() => null);
+  AUDIO_PRET.set(id, c);
+  if (AUDIO_PRET.size > 24) AUDIO_PRET.delete(AUDIO_PRET.keys().next().value);
+  return c;
 }
 function preparerClip(texte, ton, genre, qui) { if (voixDedePrete()) { chargerClip(clipNom(qui)); chargerClip(clipPour(texte, ton, genre)); } }
 async function jouerClips(ids, texte) {
@@ -1499,18 +1518,29 @@ async function jouerClips(ids, texte) {
 }
 function jouerUnClip(id) {
   const coach = $('coach');
-  const a = chargerClip(id);
+  const c = chargerClip(id);
   AUDIO_PRET.delete(id);
   return new Promise(res => {
     let fini = false;
     const stop = () => { if (fini) return; fini = true; clearTimeout(t); coach.classList.remove('parle'); res(); };
-    const t = setTimeout(stop, 9000);
-    a.onended = stop;
-    a.onerror = () => { stop(); };
+    const t = setTimeout(stop, 13000);
     if (window.speechSynthesis) speechSynthesis.cancel();
-    coach.classList.add('parle');
-    try { a.currentTime = 0; } catch (e) { /* rien */ }
-    a.play().catch(stop);
+    Promise.race([c.pret, attendre(5000).then(() => null)]).then(b => {
+      if (fini) return;
+      if (b && AC) {
+        try {
+          reveillerSon();
+          const src = AC.createBufferSource(); src.buffer = b; src.connect(AC.destination);
+          src.onended = stop; coach.classList.add('parle'); src.start();
+          return;
+        } catch (e) { /* secours ci-dessous */ }
+      }
+      // Secours : le lecteur audio classique
+      const a = new Audio(c.url);
+      a.onended = stop; a.onerror = stop;
+      coach.classList.add('parle');
+      a.play().catch(stop);
+    });
   });
 }
 // ton : 'crie', 'fache', 'content', 'lit' ou rien ; genre 'verdict' pour la réponse de Dédé à une fiche
@@ -2011,7 +2041,14 @@ addEventListener('pointerdown', montrerEngrenage);
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged = chargerVoix;
 
 // ---------- Démarrage ----------
+// iPhone : le son du jeu continue même en mode silencieux, et repart quand on revient sur le jeu
+function reveillerSon() { try { if (AC && AC.state !== 'running') AC.resume(); } catch (e) { /* rien */ } }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) reveillerSon(); });
+addEventListener('pointerdown', reveillerSon);
+addEventListener('focus', reveillerSon);
+setInterval(reveillerSon, 4000);
 function activerSon() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* rien */ }
   sonActif = true;
   try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { /* rien */ }
   if (window.speechSynthesis) { chargerVoix(); speechSynthesis.speak(new SpeechSynthesisUtterance('')); }
