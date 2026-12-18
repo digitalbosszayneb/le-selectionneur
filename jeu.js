@@ -743,21 +743,42 @@ function surLikes(n) {
   }
   majObjectif();
 }
-// Quelqu'un arrive dans le live : le speaker l'accueille et lui dit quoi faire.
-// Sans inonder : chacun n'est accueilli qu'une fois, un accueil toutes les 25 s au plus, et seulement quand c'est calme.
-const ACCUEILLIS = new Set();
+// Quelqu'un arrive dans le live : le speaker l'accueille par son nom et lui dit quoi faire.
+// Personne n'est oublié : les arrivées attendent leur tour (1 min 30 au plus) et sont accueillies par 3 au plus.
+// Quand c'est calme, chacun est accueilli tout de suite ; quand la file est longue, un accueil groupé toutes les 40 s.
+const ACCUEILLIS = new Map(), ARRIVEES = [];
 let dernierAccueil = 0, dernierToastArrivee = 0;
 function surArrivee(u) {
-  if (!u || u.id === 'anonyme' || finLive === 2 || ACCUEILLIS.has(u.id)) return;
-  ACCUEILLIS.add(u.id);
-  const v = spect(u);
+  if (!u || u.id === 'anonyme' || finLive === 2) return;
   const maintenant = Date.now();
+  if (maintenant - (ACCUEILLIS.get(u.id) || -1e9) < 15 * 60000) return; // déjà accueilli il y a moins de 15 min
+  ACCUEILLIS.set(u.id, maintenant);
+  const v = spect(u);
   if (maintenant - dernierToastArrivee > 4000) { dernierToastArrivee = maintenant; toast(`<span>👋 <b>${esc(v.nom)}</b> arrive dans le stade</span>`, 'suivi'); }
-  if (v.entree || maintenant - dernierAccueil < 25000 || annonces.length || file.length > 2) return;
+  if (!ARRIVEES.some(a => a.v.id === v.id)) ARRIVEES.push({ v, t: maintenant });
+}
+const listeNoms = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1];
+function accueilAFaire() {
+  if (!ARRIVEES.length || annonces.length || finLive === 2) return null;
+  const maintenant = Date.now();
+  // Trop vieux, ou déjà en train de jouer (il a écrit son pays) : pas besoin de l'accueillir
+  for (let i = ARRIVEES.length - 1; i >= 0; i--) { const a = ARRIVEES[i]; if (maintenant - a.t > 90000 || a.v.entree || a.v.pays) ARRIVEES.splice(i, 1); }
+  if (!ARRIVEES.length) return null;
+  const calme = file.length <= 3;
+  if (maintenant - dernierAccueil < (calme ? 5000 : 40000)) return null;
   dernierAccueil = maintenant;
-  const nm = nomMicro(v);
-  annonces.push({ t: `Bienvenue ${pseudoParle(v.nom, v.id)} ! Commente ton pays et pourquoi tu veux être recruté !`, expr: 'content', accueil: true,
-    micro: `Bienvenue${nm ? ' ' + nm : ''} ! Commente ton pays, et pourquoi tu veux être recruté !` });
+  const groupe = ARRIVEES.splice(0, 3);
+  const reste = ARRIVEES.length;
+  if (!calme) ARRIVEES.length = 0; // file longue : on ne rattrape pas tout le monde
+  const noms = groupe.map(a => pseudoParle(a.v.nom, a.v.id));
+  const micros = groupe.map(a => nomMicro(a.v)).filter(Boolean);
+  const seul = groupe.length === 1 && !reste;
+  const fin = seul ? 'Commente ton pays, et pourquoi tu veux être recruté !' : 'Commentez votre pays, et pourquoi vous voulez être recrutés !';
+  const plus = reste ? ' et tous les nouveaux' : '';
+  return {
+    t: `Bienvenue ${listeNoms(noms)}${plus} ! ${fin.replace(', et', ' et')}`, expr: 'content', accueil: true,
+    micro: micros.length ? `Bienvenue ${listeNoms(micros)}${plus} ! ${fin}` : `Bienvenue aux nouveaux supporters ! ${fin}`
+  };
 }
 let dernierMerci = 0;
 function surSuivi(u) {
@@ -826,17 +847,18 @@ function verdictPour(e, olaActive) {
 async function boucle() {
   let calme = 0;
   for (;;) {
+    if (!annonces.length) { const acc = accueilAFaire(); if (acc) annonces.push(acc); }
     if (annonces.length) {
       const a = annonces.shift();
       const o = typeof a === 'string' ? { t: a } : a;
       if (o.faire) o.faire();
       prechargerMicro();
       let opt = o;
+      if (o.accueil) { expression('content'); bulle(o.t); } // le nom s'affiche pendant que le speaker parle
       const ditMicro = !!o.micro && await direMicro(o.micro);
       if (ditMicro) opt = Object.assign({}, o, { qui: null }); // le speaker a dit le nom : Dédé ne le répète pas
       if (o.accueil) { // accueil d'un spectateur : le speaker a tout dit ; sinon Dédé le dit avec sa voix enregistrée
-        expression('content');
-        if (ditMicro) { bulle(o.t); await attendre(1800); } else { bulle(bienvenue()); await parler(bienvenue(), false, 'content'); }
+        if (ditMicro) await attendre(900); else { await parler(bienvenue(), false, 'content'); await attendre(1200); }
         await attendre(400);
         continue;
       }
