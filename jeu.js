@@ -1815,6 +1815,24 @@ $('r-tester').addEventListener('click', async () => {
     out.style.color = '#c1121f';
   }
 });
+// Commande discrète pendant le live (le partage d'écran montre tout l'écran, réglages compris) :
+// appui long sur la barre du match en haut = dernier match ; encore un appui long = siffler la fin tout de suite.
+// La tablette vibre pour confirmer, sans rien afficher de plus aux spectateurs.
+(() => {
+  const g = $('guerre');
+  let t = 0;
+  const stop = () => clearTimeout(t);
+  g.addEventListener('pointerdown', () => {
+    stop();
+    t = setTimeout(() => {
+      if (!lance || finLive === 2) return;
+      try { if (navigator.vibrate) navigator.vibrate(finLive ? [70, 90, 70] : 150); } catch (e) { /* rien */ }
+      dernierMatch(finLive === 1);
+    }, 1500);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => g.addEventListener(ev, stop));
+  g.addEventListener('contextmenu', e => e.preventDefault());
+})();
 $('r-dernier').addEventListener('click', () => dernierMatch(false));
 $('r-finir').addEventListener('click', () => dernierMatch(true));
 $('r-reprendre').addEventListener('click', reprendre);
