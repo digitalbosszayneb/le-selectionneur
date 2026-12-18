@@ -318,13 +318,12 @@ function finManche() {
   }
   J.matchs = manche.n;
   if (finLive) {
-    combos.clear(); $('guerre').classList.remove('rush');
+    $('guerre').classList.remove('rush');
     sauverJour(); cloturer();
     return;
   }
   manche = nouvelleManche(manche.n + 1);
   bloque = null;
-  combos.clear();
   $('guerre').classList.remove('rush');
   sauverJour(); majGuerre(true); majDefi(); majChrono(manche.fin - Date.now());
 }
@@ -1888,7 +1887,10 @@ function cadeauDemo(nom, d) {
   recevoir('gift', { ...fauxUser(true), giftName: nom, diamondCount: d, repeatCount: 1 + (d === 1 ? Math.floor(Math.random() * 5) : 0), giftType: 2 });
 }
 function simuler(type) {
-  if (type === 'com') recevoir('chat', { ...fauxUser(), comment: tirer(PHRASES) });
+  if (type === 'com') {
+    const u = fauxUser(), v = SPECT.get(u.uniqueId), ph = tirer(PHRASES), c = trouverPays(ph);
+    recevoir('chat', { ...u, comment: v && v.pays && c && c !== v.pays ? PAR_CODE[v.pays] + ' ' + oterPays(ph, c) : ph });
+  }
   if (type === 'rose') recevoir('gift', { ...fauxUser(true), giftName: 'Rose', diamondCount: 1, repeatCount: 1, giftType: 1, repeatEnd: true });
   if (type === 'moyen') cadeauDemo('Donut', 30);
   if (type === 'mercato') cadeauDemo('Chapeau et moustache', 99);
