@@ -471,6 +471,41 @@ window.REPLIQUES.cadeaux = [
   { fr: "un GG", mots: 'gg', emoji: '🤝', t: ['GG ! Bien joué à toi aussi !', 'GG ! Ça, c\'est l\'esprit d\'équipe !'] },
   { fr: "un TikTok", mots: 'tiktok', emoji: '🎵', t: ['Le petit TikTok ! Ça fait toujours plaisir !', 'Un TikTok ! Le coach adore les petites attentions.'] }
 ];
+// Plus de phrases par cadeau, Josiane qui commente (m, voix de synthèse) et ce que Dédé porte (porte : tete, yeux, bouche).
+// Rien n'est promis contre un cadeau : c'est seulement un merci (règle TikTok LIVE).
+window.REPLIQUES.cadeauMicro = ['Quelle classe dans les tribunes !', 'Le stade applaudit ce supporter !', 'Le coach fait semblant de ne pas être ému.'];
+(() => {
+  const plus = {
+    'une rose': { porte: 'bouche', t: ['Une rose ! Merci. Mais ça change rien au verdict, hein !', 'Une rose ? Je la garde entre les dents, comme un artiste !', 'Encore une rose ! Mon vestiaire ressemble à un fleuriste !'], m: ['Le coach rougit, mesdames et messieurs.', 'Une rose pour le coach. Le stade est ému.'] },
+    'un petit cœur': { t: ['Un petit cœur ! Arrête, je suis un coach sévère, moi !', 'Un cœur ! Bon. Je souris. Mais juste une seconde.'], m: ['Le coach fait semblant de ne pas être ému.'] },
+    'un TikTok': { t: ['Un TikTok ! Petit, mais costaud. Comme mon arrière gauche.', 'Merci pour le TikTok ! Je l\'accroche dans le vestiaire.'], m: ['Merci pour ce geste, le stade applaudit !'] },
+    'un GG': { t: ['GG ! Mais le match est pas fini, hein !'] },
+    'un donut': { t: ['Un donut ! Josiane, tu touches pas, il est à moi !', 'Un donut ! Le régime commence demain. Comme d\'habitude.'], m: ['Le coach a pris trois kilos en direct.', 'Je confirme : il ne partagera pas.'] },
+    'une glace': { t: ['Une glace ! Le coach fond. Mais de plaisir.'], m: ['Le coach vient de mettre de la glace sur sa moustache.'] },
+    'des lunettes de soleil': { porte: 'yeux', t: ['Des lunettes de soleil ! Maintenant, je recale avec style.', 'Avec ces lunettes, je vois même ceux qui écrivent pas !'], m: ['Le coach se prend pour une star de cinéma.'] },
+    'une couronne': { porte: 'tete', t: ['Une couronne ! Appelez-moi Sa Majesté Dédé !', 'Une couronne ! Le roi du terrain, c\'est moi. Merci !'], m: ['Mesdames et messieurs, Sa Majesté Dédé premier.'] },
+    'chapeau et moustache': { porte: 'tete', emojiPorte: '🎩', t: ['Deux moustaches dans le même live ? Le stade est trop petit !'], m: ['Deux moustaches, un seul stade.'] },
+    'une casquette': { t: ['Une casquette ! Je la mets par-dessus l\'autre. Double style !'] },
+    'un gros cœur': { t: ['Un gros cœur ! Le coach est ému. Personne ne regarde ?'] },
+    'des cœurs avec les mains': { t: ['Des cœurs avec les mains ! Le coach fond comme une glace.'] },
+    'du parfum': { t: ['Du parfum ! Josiane, c\'est toi qui leur as dit ?'], m: ['Je n\'ai rien dit, coach. Promis.'] },
+    'des confettis': { t: ['Des confettis ! Qui va balayer le terrain ? Pas moi !'] },
+    'un petit chien': { t: ['Un petit chien ! Il court plus vite que mon attaquant !'] }
+  };
+  const C = window.REPLIQUES.cadeaux;
+  for (const [fr, p] of Object.entries(plus)) {
+    const g = C.find(x => x.fr === fr);
+    if (!g) continue;
+    g.t.push(...(p.t || [])); if (p.m) g.m = p.m; if (p.porte) g.porte = p.porte; if (p.emojiPorte) g.emojiPorte = p.emojiPorte;
+  }
+  // Cadeaux qui n'avaient pas leur phrase (placés avant les autres : le premier qui correspond gagne)
+  C.unshift(
+    { fr: 'du feu', mots: 'fire|feu|flamme', emoji: '🔥', t: ['Le feu ! Le stade s\'enflamme !', 'Du feu ! Attention à ma moustache !'] },
+    { fr: 'un haut-parleur', mots: 'speaker|mini speaker|haut parleur|enceinte', emoji: '🔊', t: ['Un haut-parleur ? Josiane, voilà ta petite sœur !'], m: ['Enfin quelqu\'un qui me comprend.'] },
+    { fr: 'un collier', mots: 'necklace|friendship necklace|collier', emoji: '📿', t: ['Un collier de l\'amitié ! On est potes. Mais le verdict, c\'est toujours moi.'] },
+    { fr: 'un micro', mots: 'microphone|micro|mic', emoji: '🎤', t: ['Un micro ! Josiane, tu as de la concurrence !'], m: ['Je ne partage pas mon micro.'] }
+  );
+})();
 // Palestine : toujours sélectionnée (sauf gros mots, qui restent clashés comme pour tout le monde)
 window.REPLIQUES.palestine = [
   'La Palestine ? Même pas besoin de lire. Sélectionné, direct !',

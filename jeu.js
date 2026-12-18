@@ -212,10 +212,22 @@ function majDefi() { $('defi').innerHTML = ''; } // plus de brassard de capitain
 // Chaque cadeau : il apparaît au-dessus de Dédé (et s'il se mange, Dédé le mange)
 const cadeauConnu = nom => { const n = ' ' + norm(nom) + ' '; return (REPLIQUES.cadeaux || []).find(g => aMot(n, g.mots)) || null; };
 let popA = 0;
+// Dédé porte certains cadeaux pendant 15 s : lunettes de soleil, couronne, rose entre les dents…
+const PLACES_ACC = { tete: [200, 58, 118], yeux: [200, 196, 150], bouche: [244, 286, 84] };
+let accT = 0;
+function porter(emoji, ou) {
+  const a = $('acc');
+  if (!a) return;
+  const [x, y, f] = PLACES_ACC[ou] || PLACES_ACC.tete;
+  a.setAttribute('x', x); a.setAttribute('y', y); a.setAttribute('font-size', f);
+  a.textContent = emoji; a.classList.add('on');
+  clearTimeout(accT); accT = setTimeout(() => a.classList.remove('on'), 15000);
+}
 function popCadeau(nomCadeau, diamants) {
+  const g = cadeauConnu(nomCadeau);
+  if (g && g.porte) porter(g.emojiPorte || g.emoji, g.porte);
   if (Date.now() - popA < 600) return;
   popA = Date.now();
-  const g = cadeauConnu(nomCadeau);
   const el = document.createElement('div');
   el.className = 'kdo' + (g && g.mange ? ' mange' : '');
   el.textContent = g ? g.emoji : '🎁';
@@ -719,6 +731,9 @@ function surCadeauSimple(u, nomCadeau, diamants) {
     // Le merci passe avant les autres annonces ; s'il arrive trop tard (Dédé occupé), on le saute
     const m = cadeauConnu(nomCadeau) ? merciPour(v, nomCadeau) : { t: remplir(tirer(REPLIQUES.merciCadeau), parle, v.pays), expr: 'content', qui: v, micro: nomMicro(v) && `Cadeau de ${nomMicro(v)} !` };
     annonces.unshift(Object.assign(m, { expire: Date.now() + 25000 }));
+    // Josiane en rajoute une fois sur deux (après le merci de Dédé)
+    const kdo = cadeauConnu(nomCadeau), com = (kdo && kdo.m) || REPLIQUES.cadeauMicro;
+    if (com && Math.random() < 0.5 && annonces.length < 4) annonces.splice(1, 0, { microSeul: tirer(com), expire: Date.now() + 30000 });
   }
   sauverJour();
 }
@@ -949,6 +964,7 @@ async function boucle() {
       if (o.expire && Date.now() > o.expire) continue; // un merci arrivé trop tard : le message à l'écran a suffi
       if (o.siJuge && !(o.qui && o.qui.juge && o.qui.juge.verdict === o.siJuge)) continue;
       if (o.faire) o.faire();
+      if (o.microSeul) { await speakerineDit(o.microSeul); await attendre(300); continue; } // Josiane seule (un commentaire)
       prechargerMicro();
       let opt = o;
       if (o.accueil) { expression('content'); bulle(o.t); } // le nom s'affiche pendant que le speaker parle
@@ -2334,5 +2350,5 @@ etat(DEMO ? 'mode démo' : 'en attente', DEMO);
 if (DEMO) lancer();
 
 // Pour les tests
-window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, lancerQuiz, quizCode: () => quiz && quiz.code, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
+window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, lancerQuiz, quizCode: () => quiz && quiz.code, porter, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
 }

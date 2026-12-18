@@ -114,6 +114,8 @@ body{background:#040b1c;color:#fff;font:16px/1.4 Rubik,Arial,sans-serif;overflow
 .crie #bouche-o{opacity:1;transform:scale(1.45)}
 .crie #bouche-f{opacity:0}
 #coach.crie{animation:tremble .14s linear infinite}
+#acc{opacity:0;transition:opacity .35s;pointer-events:none}
+#acc.on{opacity:1}
 #sifflet-b,#ondes{opacity:0}
 .siffle #sifflet-b,.siffle #ondes{opacity:1}
 .siffle #sifflet{opacity:0}
@@ -464,6 +466,7 @@ body.paysage #verdict.on{transform:none}
       <g id="exclam" font-family="Bungee, Impact, sans-serif" font-size="92" fill="#ffd23f" stroke="#1d1b2e" stroke-width="6" paint-order="stroke"><text x="40" y="96" transform="rotate(-14 60 60)">!</text><text x="318" y="90" transform="rotate(14 340 60)">!</text></g>
       <g id="etoiles" font-size="44" fill="#ffd23f" stroke="#1d1b2e" stroke-width="3" paint-order="stroke"><text x="96" y="40">★</text><text x="186" y="18">★</text><text x="276" y="40">★</text></g>
       <g id="ondes" stroke="#1d1b2e" stroke-width="6" stroke-linecap="round" fill="none"><path d="M234 290 L262 296"/><path d="M228 304 L252 322"/><path d="M214 310 L222 336"/></g>
+      <text id="acc" x="200" y="70" text-anchor="middle" dominant-baseline="central" font-size="120"></text>
     </svg>
   </div>
 
@@ -647,11 +650,11 @@ body.paysage #verdict.on{transform:none}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12182036"></script>
-<script src="repliques.js?v=12182036"></script>
+<script src="pays.js?v=12182042"></script>
+<script src="repliques.js?v=12182042"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12182036" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12182036" onerror="void 0"></script>
-<script src="jeu.js?v=12182036"></script>
+<script src="voix/voix.js?v=12182042" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12182042" onerror="void 0"></script>
+<script src="jeu.js?v=12182042"></script>
 </body>
 </html>
