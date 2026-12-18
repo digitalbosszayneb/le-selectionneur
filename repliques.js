@@ -295,7 +295,23 @@ window.REPLIQUES = {
     [{ m: "Quelqu'un regarde le live depuis son lit." }, { d: 'Je te vois sous ta couette ! Sors une main et écris ton pays !', ton: 'crie' }],
     [{ d: 'Josiane, fais une annonce qui fait peur.', ton: 'normal' }, { m: "Attention : le coach s'ennuie." }, { d: 'Voilà. Maintenant, tremblez. Et écrivez.', ton: 'fache' }],
     [{ m: 'Le coach demande un peu de respect.' }, { d: 'Beaucoup de respect ! Et des commentaires !', ton: 'crie' }],
-    [{ d: "Josiane, c'est quoi le score ?", ton: 'normal' }, { m: 'Zéro à zéro, coach. Comme le tchat.' }, { d: 'Elle se moque de moi en direct ! Tu es virée !', ton: 'crie' }, { m: 'Je suis un micro, coach.' }, { d: 'Alors tu es débranchée !', ton: 'crie' }]
+    [{ d: "Josiane, c'est quoi le score ?", ton: 'normal' }, { m: 'Zéro à zéro, coach. Comme le tchat.' }, { d: 'Elle se moque de moi en direct ! Tu es virée !', ton: 'crie' }, { m: 'Je suis un micro, coach.' }, { d: 'Alors tu es débranchée !', ton: 'crie' }],
+    // Dédé drague Josiane (elle le recale à chaque fois)
+    [{ d: 'Josiane, tu fais quoi après le live ?', ton: 'normal' }, { m: "Je m'éteins, coach." }, { d: 'Ah. Moi, je regarde un match. Tout seul. Comme d\'habitude.', ton: 'normal' }],
+    [{ d: "Josiane, ta voix, c'est la plus belle du stade.", ton: 'content' }, { m: 'Je suis la seule voix du stade, coach.' }, { d: 'Raison de plus !', ton: 'content' }],
+    [{ m: "Le coach s'est recoiffé la moustache pour moi." }, { d: "Josiane ! C'était un secret entre nous !", ton: 'crie' }],
+    [{ d: 'Josiane, si tu étais un pays, tu serais sélectionnée direct.', ton: 'content' }, { m: 'Je suis un haut-parleur, coach.' }, { d: "Personne n'est parfait.", ton: 'normal' }],
+    [{ d: 'Josiane, un dîner, toi et moi, après le match ?', ton: 'content' }, { m: 'Je ne mange pas, coach.' }, { d: 'Parfait, ça me coûtera moins cher !', ton: 'content' }],
+    [{ m: "Le coach m'a écrit un poème." }, { d: 'Josiane ! Ça devait rester dans le vestiaire !', ton: 'crie' }],
+    [{ d: "Josiane, tu me trouves comment, aujourd'hui ?", ton: 'normal' }, { m: 'Énervé, coach. Comme hier.' }, { d: 'Énervé, mais beau gosse !', ton: 'content' }],
+    // Ils se chambrent
+    [{ m: 'Question du public : le coach a-t-il déjà joué au foot ?' }, { d: "Évidemment ! Une fois. J'étais remplaçant.", ton: 'fache' }],
+    [{ d: 'Josiane, tu parles comme un GPS.', ton: 'fache' }, { m: "Et vous, coach, vous criez comme une alarme de voiture." }, { d: 'Elle a répondu ! Elle a osé !', ton: 'crie' }],
+    [{ m: 'Statistique du jour : le coach a crié quarante-sept fois.' }, { d: 'Quarante-huit ! Tu as raté celle-là !', ton: 'crie' }],
+    [{ d: 'Josiane, dis un truc drôle.', ton: 'normal' }, { m: 'Votre moustache, coach.' }, { d: 'Pas la moustache ! On touche pas à la moustache !', ton: 'crie' }],
+    [{ m: "Le coach dit qu'il est le meilleur sélectionneur du monde." }, { d: "J'ai jamais dit ça ! Je le pense très fort, c'est différent.", ton: 'fache' }],
+    [{ d: 'Josiane, tu es virée.', ton: 'fache' }, { m: "Encore ? C'est la troisième fois aujourd'hui." }, { d: "Et tu reviens toujours ! C'est ça qui m'énerve !", ton: 'crie' }],
+    [{ m: 'Le coach a perdu ses lunettes.' }, { d: 'Je porte pas de lunettes ! Attends. Elles sont où, mes lunettes ?', ton: 'fache' }]
   ],
   // Des gens regardent mais personne n'écrit : Josiane compte, Dédé clashe ceux qui passent
   passantsMicro: ["Il y a {n} dans le stade, et zéro commentaire !", 'Coach, {n} nous regardent en silence.', "Je compte {n} dans les tribunes. Et personne n'écrit."],
