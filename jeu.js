@@ -723,9 +723,10 @@ function remplir(t, nom, code) {
 function verdictModele(e, olaActive) {
   const Q = window.REPLIQUES;
   const r = (t, v, crie) => ({ verdict: v, reponse: remplir(t, e.parle, e.pays), ton: crie ? 'crie' : '' });
+  // Palestine : toujours sélectionnée, point (même avec un gros mot : le message reste censuré)
+  if (e.pays === 'ps' && Q.palestine) return r(tirer(Q.palestine), 'admis');
   if (e.grossier) return r(tirer(Q.clash), 'refoule', true);
   if (olaActive) return r(tirer(Q.amnistie), 'admis');
-  if (e.pays === 'ps' && Q.palestine) return r(tirer(Q.palestine), 'admis');
   if (!e.pays) {
     const n0 = ' ' + norm(e.raison) + ' ';
     const im = (Q.imaginaires || []).find(x => aMot(n0, x.mots));
@@ -910,7 +911,9 @@ async function boucle() {
 }
 const lecture = e => e.parle + ' : ' + e.raison;
 const tonVerdict = x => x.verdict === 'admis' ? 'content' : x.ton === 'crie' ? 'crie' : 'fache';
+const FREE_PALESTINE = 'Fri Palestine !'; // écrit comme ça pour que le speaker (voix française) le dise bien
 async function traiter(e) {
+  if (e.pays === 'ps' && speakerActif()) SPEAKER.preparer(FREE_PALESTINE).catch(() => {});
   if (quiz) { toast(`${imgDrapeau(quiz.code, 48, 36)}<span>Quiz drapeau : c'était <b>${esc(PAR_CODE[quiz.code])}</b></span>`); quizFini = { code: quiz.code, t: Date.now() }; quiz = null; }
   courant = e;
   const susp = !e.vip && suspendu(e.pays);
@@ -955,6 +958,11 @@ async function traiter(e) {
   await attendre(900);
   tamponner(admis);
   montrerVerdict(admis, e);
+  const palestine = admis && e.pays === 'ps';
+  if (palestine) {
+    confettis(60);
+    if (!enPaysage()) annonce('vert', 'ps', 'FREE PALESTINE', `${e.nom} est sélectionné !`, 3500);
+  }
   if (admis) {
     J.admis++;
     if (e.pays) ajouterPoints(e.pays, 10);
@@ -968,6 +976,7 @@ async function traiter(e) {
   }
   sauverJour(); majStats();
   await Promise.all([voix, attendre(2600)]);
+  if (palestine) await direMicro(FREE_PALESTINE, false, null, 'Free Palestine ! 🇵🇸'); // le speaker le crie à chaque fois
   await attendre(600);
   const v = SPECT.get(e.id);
   if (v) {
@@ -1076,7 +1085,7 @@ function montrerVerdict(admis, e) {
   v.className = admis ? 'admis' : 'refoule';
   $('v-drapeau').style.display = e.pays ? '' : 'none';
   if (e.pays) $('v-drapeau').src = drapeau(e.pays);
-  $('v-mot').textContent = admis ? 'SÉLECTIONNÉ' : 'RECALÉ';
+  $('v-mot').textContent = admis ? (e.pays === 'ps' ? 'FREE PALESTINE' : 'SÉLECTIONNÉ') : 'RECALÉ';
   $('v-nom').textContent = e.nom;
   void v.offsetWidth;
   v.classList.add('on');
@@ -1595,14 +1604,14 @@ function prechargerMicro(e) {
 }
 // Joue l'annonce si elle est prête à temps ; sinon on passe (Dédé dira le prénom s'il le connaît).
 // suite : d'autres bouts à dire juste après (chacun est fabriqué pendant que le précédent est joué)
-async function direMicro(texte, gong, suite) {
+async function direMicro(texte, gong, suite, ecrit) {
   if (!texte || !speakerActif()) return false;
   let pcm = null;
   try { pcm = await Promise.race([SPEAKER.preparer(texte), attendre(6000).then(() => null)]); } catch (e) { pcm = null; }
   if (!pcm) return false;
   (suite || []).forEach(t => SPEAKER.preparer(t).catch(() => {}));
   const m = $('micro');
-  m.querySelector('span').textContent = texte;
+  m.querySelector('span').textContent = ecrit || texte;
   m.classList.add('on');
   if (gong) { son('gong'); await attendre(650); }
   try { await SPEAKER.jouer(pcm, AC); } catch (e) { /* rien */ }
