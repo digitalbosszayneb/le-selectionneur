@@ -129,6 +129,12 @@ Pour tester sans live, utiliser le mode démo.
   - Dédé réagit avec des phrases fixes qui ont sa voix (`quizDebut`, `quizPendant`, `quizIndice`, `quizNon`, `quizBravo`, `quizPersonne`) ;
   - il fait une vanne pendant que les gens cherchent, et une autre après l'indice.
 
+- Noms à la fin :
+  - à la fin de chaque match, Josiane annonce le **meilleur joueur** du pays gagnant (celui qui lui a rapporté le plus de points) et remercie le **plus gros supporter** (le plus de likes, 30 au moins) ;
+  - l'écran de fin du live montre le champion, le meilleur joueur et le plus gros supporter ;
+  - les likes ne donnent **jamais** de points (règle TikTok) : c'est seulement un merci, jamais annoncé à l'avance.
+  - Voir `noterJoueur`, `meilleurJoueur`, `noterLikes` et `roiDesLikes`.
+
 ## 9. Idées pour la suite
 
 - Encore plus de sketchs Dédé ↔ speaker, et de réactions aux mots des messages.

@@ -190,7 +190,7 @@ function pseudoParle(nom, id) {
 // Le mode démo a son propre classement : ses faux spectateurs ne se mélangent jamais au vrai live
 const CLE_JOUR = DEMO ? 'selection.jour.demo' : 'selection.jour';
 const aujourdhui = () => new Date().toLocaleDateString('fr-CA');
-function jourVide() { return { v: 2, date: aujourdhui(), scores: {}, admis: 0, refoules: 0, rois: {}, trophees: {}, matchs: 0, vu: Date.now(), fini: false }; }
+function jourVide() { return { v: 2, date: aujourdhui(), scores: {}, admis: 0, refoules: 0, rois: {}, trophees: {}, joueurs: {}, likeurs: {}, matchs: 0, vu: Date.now(), fini: false }; }
 let J = jourVide();
 // Un nouveau live repart de zéro : si le dernier a été terminé, ou s'il n'y a rien eu depuis 2 h
 try { const s = JSON.parse(localStorage.getItem(CLE_JOUR) || 'null'); if (s && s.date === J.date && s.v === 2 && !s.fini && Date.now() - (s.vu || 0) < 2 * 3600000) J = Object.assign(jourVide(), s); } catch (e) { /* rien */ }
@@ -265,22 +265,46 @@ function ligneCoupe() {
   const t = classementCoupe().slice(0, 3);
   return t.length ? '🏆 Coupe du jour : ' + t.map(([c, n]) => imgDrapeau(c, 44, 33) + ' ' + n).join(' · ') : null;
 }
-function nouvelleManche(n) { return { n, fin: Date.now() + dureeManche(), scores: {}, rois: {}, rush: false, alerte: false }; }
+function nouvelleManche(n) { return { n, fin: Date.now() + dureeManche(), scores: {}, rois: {}, joueurs: {}, likeurs: {}, rush: false, alerte: false }; }
 let manche = nouvelleManche(J.matchs + 1);
 let finLive = 0; // 0 : jeu normal · 1 : dernier match en cours · 2 : live terminé
 let bloque = null; // pays suspendu par un carton rouge : { code, fin, par }
 const suspendu = code => !!(bloque && code && bloque.code === code && Date.now() < bloque.fin);
 
-function ajouterPoints(code, pts, montrer) {
+function ajouterPoints(code, pts, montrer, qui) {
   if (!code || pts <= 0) return 0;
   if (manche.rush) pts *= 2;
   manche.scores[code] = (manche.scores[code] || 0) + pts;
   J.scores[code] = (J.scores[code] || 0) + pts;
+  if (qui && qui.id) noterJoueur(qui, code, pts);
   if (montrer !== false) flotter('+' + court(pts), code);
   majGuerre();
   return pts;
 }
 function classement() { return Object.entries(manche.scores).sort((a, b) => b[1] - a[1]); }
+// Les points de chaque joueur (match et journée) : on peut annoncer le meilleur joueur du pays gagnant
+function noterJoueur(qui, code, pts) {
+  for (const t of [manche.joueurs, J.joueurs || (J.joueurs = {})]) {
+    const j = t[qui.id] || (t[qui.id] = { nom: qui.nom, pts: 0 });
+    j.pts += pts; j.pays = code; j.nom = qui.nom;
+  }
+}
+// Le meilleur joueur d'un pays (ou de tous) dans une table de joueurs
+function meilleurJoueur(table, code) {
+  const l = Object.entries(table || {}).map(([id, j]) => ({ id, ...j })).filter(j => j.pts > 0 && (!code || j.pays === code));
+  return l.sort((a, b) => b.pts - a.pts)[0] || null;
+}
+// Les likes de chacun : un simple merci au plus gros supporter (jamais de points ni d'avantage)
+function noterLikes(u, n) {
+  if (!u || !u.id) return;
+  for (const t of [manche.likeurs, J.likeurs || (J.likeurs = {})]) {
+    const l = t[u.id] || (t[u.id] = { nom: u.nom, n: 0 });
+    l.n += n; l.nom = u.nom;
+  }
+}
+function roiDesLikes(table) {
+  return Object.entries(table || {}).map(([id, l]) => ({ id, ...l })).sort((a, b) => b.n - a.n)[0] || null;
+}
 
 function tic() {
   if (finLive === 2) return;
@@ -310,7 +334,8 @@ function majChrono(reste) {
 }
 function finManche() {
   const top = classement();
-  const mvp = null; // le meilleur joueur n'est plus « celui qui a le plus donné »
+  const mvp = top.length ? meilleurJoueur(manche.joueurs, top[0][0]) : null; // celui qui a rapporté le plus de points à son pays
+  const likeur = roiDesLikes(manche.likeurs);
   son('final');
   if (top.length) {
     const [code, pts] = top[0];
@@ -321,8 +346,10 @@ function finManche() {
       (n > 1 ? ` · ${n}e victoire aujourd'hui` : '') + (mvp ? ` · MVP : ${mvp.nom}` : ''), 7000);
     confettis(90);
     ola();
-    annonces.unshift({ t: `Coup de sifflet final ! ${PAR_CODE[code]} gagne le ${finLive ? 'dernier ' : ''}match !` + (mvp ? ` Le MVP, c'est ${mvp.parle} !` : '') + (finLive ? '' : ' Nouveau match, tout le monde repart de zéro !'), expr: 'content',
-      micro: `Victoire : ${PAR_CODE[code]} !` + (mvp && nomMicro(mvp) ? ` Le meilleur joueur du match : ${nomMicro(mvp)} !` : '') });
+    annonces.unshift({ t: `Coup de sifflet final ! ${PAR_CODE[code]} gagne le ${finLive ? 'dernier ' : ''}match !` + (finLive ? '' : ' Nouveau match, tout le monde repart de zéro !'), expr: 'content',
+      micro: `Victoire : ${PAR_CODE[code]} !` + (mvp && nomMicro(mvp) ? ` Le meilleur joueur du match : ${nomMicro(mvp)} !` : '') +
+        (likeur && likeur.n >= 30 && nomMicro(likeur) ? ` Et merci à ${nomMicro(likeur)}, le plus gros supporter du match !` : '') });
+    if (likeur && likeur.n >= 30) toast(`<span>❤️ Plus gros supporter du match : <b>${esc(likeur.nom)}</b> · merci !</span>`);
     // Coupe du jour : le classement des victoires de la journée, montré après la victoire
     const coupe = classementCoupe();
     const [lead, nLead] = coupe[0];
@@ -386,8 +413,11 @@ function montrerFin() {
     ? `<span>🏆 Champion du jour :</span>${imgDrapeau(champ[0], 84, 63)}<span>${esc(PAR_CODE[champ[0]])}</span>`
     : '<span>🏆 Merci à tous d\'avoir joué !</span>';
   const top = topSupporters();
-  $('f-top').innerHTML = top.length ? '<div>Merci à nos supporters</div>' + top.map((r, i) =>
-    `<div>💛 <b>${esc(String(r.nom).slice(0, 24))}</b></div>`).join('') : '';
+  const mvp = champ ? meilleurJoueur(J.joueurs, champ[0]) : null, likeur = roiDesLikes(J.likeurs);
+  $('f-top').innerHTML = (mvp ? `<div>⚽ Meilleur joueur : <b>${esc(String(mvp.nom).slice(0, 24))}</b> · ${court(mvp.pts)} pts</div>` : '') +
+    (likeur && likeur.n >= 30 ? `<div>❤️ Plus gros supporter : <b>${esc(String(likeur.nom).slice(0, 24))}</b></div>` : '') +
+    (top.length ? '<div>Merci à nos supporters</div>' + top.map((r, i) =>
+    `<div>💛 <b>${esc(String(r.nom).slice(0, 24))}</b></div>`).join('') : '');
   const pl = (n, m) => `${n.toLocaleString('fr-FR')} ${m}${n > 1 ? 's' : ''}`;
   $('f-stats').textContent = [[J.matchs, 'match'], [J.admis, 'sélectionné'], [J.refoules, 'recalé']].filter(([n]) => n > 0).map(([n, m]) => pl(n, m)).join(' · ');
   document.body.classList.add('live-fini');
@@ -402,8 +432,11 @@ function cloturer() {
   const champ = classementCoupe()[0];
   const noms = topSupporters().map(r => nomMicro(r)).filter(Boolean);
   const liste = noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : noms[0];
+  const mvp = champ ? meilleurJoueur(J.joueurs, champ[0]) : null, likeur = roiDesLikes(J.likeurs);
+  const nomMvp = mvp && nomMicro(mvp), nomLikeur = likeur && likeur.n >= 30 && nomMicro(likeur);
   annonces.push({ t: tirer(FIN().merci || ['Merci à tous !']), expr: 'content', special: 'joie', faire: montrerFin,
-    micro: 'Mesdames et messieurs, c\'est la fin du live !' + (champ ? ` Champion du jour : ${PAR_CODE[champ[0]]} !` : '') + (liste ? ` Merci à nos supporters : ${liste} !` : '') });
+    micro: 'Mesdames et messieurs, c\'est la fin du live !' + (champ ? ` Champion du jour : ${PAR_CODE[champ[0]]} !` : '') +
+      (nomMvp ? ` Meilleur joueur : ${nomMvp} !` : '') + (nomLikeur ? ` Plus gros supporter : ${nomLikeur} !` : '') + (liste ? ` Merci à nos supporters : ${liste} !` : '') });
   if (attendaient && FIN().attente) annonces.push({ t: tirer(FIN().attente), expr: 'content' });
   annonces.push({ t: tirer(FIN().revoir || ['À très vite !']), expr: 'content' });
 }
@@ -466,7 +499,7 @@ function recevoir(ev, d) {
   if (!d) return;
   if (ev === 'chat') noter('chat', d, surCommentaire(lireUser(d), String(d.comment || d.content || '')));
   else if (ev === 'gift') surCadeau(d);
-  else if (ev === 'like') surLikes(Number(d.likeCount ?? d.count) || 1);
+  else if (ev === 'like') { const n = Number(d.likeCount ?? d.count) || 1; noterLikes(lireUser(d), n); surLikes(n); }
   else if (ev === 'follow') surSuivi(lireUser(d));
   else if (ev === 'share') surPartage(lireUser(d));
   else if (ev === 'subscribe') surCadeauSimple(lireUser(d), 'un abonnement', 100);
@@ -511,7 +544,7 @@ function surCommentaire(u, texte) {
   if (v.entree || maintenant - v.dernier < R.rejouer * 1000) {
     if (code && v.entree && v.entree !== courant && v.entree.pays !== code) { v.entree.pays = code; majFile(); }
     // Les supporters : écrire son pays rapporte 1 point (une fois toutes les 10 s)
-    if (code && maintenant - v.chant > 10000) { v.chant = maintenant; ajouterPoints(code, 1, false); }
+    if (code && maintenant - v.chant > 10000) { v.chant = maintenant; ajouterPoints(code, 1, false, v); }
     // Il répond au coach après son verdict : Dédé a de la répartie
     if (!v.entree && !repartie(v, texte) && code) attenteRejouer(v, maintenant);
     return v.entree ? 'déjà dans la file' : 'vient de passer : attend pour rejouer';
@@ -697,7 +730,7 @@ function mettreEnReserve(v, pts) {
 function verserReserve(v, code) {
   const r = v.reserve;
   v.reserve = null;
-  const pts = ajouterPoints(code, r.pts);
+  const pts = ajouterPoints(code, r.pts, undefined, v);
   toast(`${imgDrapeau(code, 48, 36)}<span><b>${esc(v.nom)}</b> joue pour ${esc(PAR_CODE[code])} : +${court(pts)} points du quiz</span>`);
   sauverJour();
 }
@@ -888,7 +921,7 @@ function quizGagne(v) {
   const t = $('tampon');
   t.className = ''; t.textContent = 'TROUVÉ'; void t.offsetWidth; t.className = 'admis frappe';
   son('tampon'); confettis(50);
-  if (v.pays) { ajouterPoints(v.pays, 10); sauverJour(); } else mettreEnReserve(v, 10);
+  if (v.pays) { ajouterPoints(v.pays, 10, undefined, v); sauverJour(); } else mettreEnReserve(v, 10);
   annonces.push({ t: tirer(REPLIQUES.quizBravo), expr: 'joie', qui: v,
     micro: `Bravo${nm ? ' ' + nm : ''} ! C'était : ${PAR_CODE[code]} !` + (v.pays ? ` Dix points pour ${PAR_CODE[v.pays]} !` : ' Écris ton pays pour encaisser tes dix points !') });
   finQuiz(9000);
@@ -1074,7 +1107,7 @@ async function traiter(e) {
   }
   if (admis) {
     J.admis++;
-    if (e.pays) ajouterPoints(e.pays, 10);
+    if (e.pays) ajouterPoints(e.pays, 10, undefined, e);
     ouvrirBarriere(2600);
     son('admis');
     sortir(e, true, 500);
