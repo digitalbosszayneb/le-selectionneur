@@ -677,3 +677,15 @@
 {"id": "qi_01", "ton": "fache", "texte": "Bon, je vous aide. Mais c'est la dernière fois !", "entendu": "Bon, je vous aide, mais c'est la dernière fois.", "score": 1.0}
 {"id": "qi_02", "ton": "fache", "texte": "L'indice, c'est cadeau. Si vous trouvez pas maintenant, je pleure.", "entendu": "L'indice, c'est cadeau. Si vous ne trouvez pas maintenant, je pleure.", "score": 0.98}
 {"id": "qn_00", "ton": "fache", "texte": "Non ! Regarde mieux ce drapeau !", "entendu": "Non, regarde mieux ce drapeau.", "score": 1.0}
+{"id": "qn_01", "ton": "fache", "texte": "Raté ! Qui dit mieux ?", "entendu": "Ah, t 'es qui de mieux?  [coupé]", "score": 0.79}
+{"id": "qn_02", "ton": "crie", "texte": "Mais non ! T'as regardé avec les yeux fermés ?", "entendu": "Mais non! T'as regardé avec les yeux fermés?", "score": 1.0}
+{"id": "qn_03", "ton": "fache", "texte": "Pas du tout ! Cherchez encore !", "entendu": "Pas du tout, cherchez encore.", "score": 1.0}
+{"id": "qb_00", "ton": "content", "texte": "Bravo ! Un cerveau dans ce live, enfin !", "entendu": "Bravo! Un servo dans ce live, enfin.", "score": 0.91}
+{"id": "qb_01", "ton": "content", "texte": "Trouvé ! Toi, tu as révisé. Respect.", "entendu": "Trouvez, toi, tu as révisé, respect, respect.", "score": 0.87}
+{"id": "qb_02", "ton": "content", "texte": "Bien joué ! Tu sais lire un drapeau, toi !", "entendu": "Bien joué, tu sais lire un drapeau, toi!", "score": 1.0}
+{"id": "qb_03", "ton": "content", "texte": "Ah ! Enfin quelqu'un qui écoutait en cours de géo !", "entendu": "Ah, enfin, quelqu'un qui écoutait en cours de géo.", "score": 1.0}
+{"id": "qr_00", "ton": "fache", "texte": "Personne ? Franchement. Je suis déçu. Très déçu.", "entendu": "Personne, franchement, je suis déçu, très déçu.", "score": 1.0}
+{"id": "qr_01", "ton": "crie", "texte": "Zéro ! Vous êtes tous recalés en géographie !", "entendu": "Zéro, vous êtes tous recalés en géographie.", "score": 1.0}
+{"id": "qr_02", "ton": "fache", "texte": "Même avec l'indice ! J'ai mal à ma moustache.", "entendu": "Même avec l'indice, j'ai mal à ma moustache.", "score": 1.0}
+{"id": "qr_03", "ton": "fache", "texte": "Bon. Écrivez votre pays en attendant le prochain quiz. Ça, vous savez faire.", "entendu": "Bon, écrivez votre pays en attendant le prochain quiz, ça vous savez faire.", "score": 1.0}
+{"id": "sd_00", "ton": "normal", "texte": "Josiane, tu fais quoi après le live ?", "entendu": "Josiane, tu fais quoi après le live?", "score": 1.0}
