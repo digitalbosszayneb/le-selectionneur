@@ -79,8 +79,8 @@ body{background:#040b1c;color:#fff;font:16px/1.4 Rubik,Arial,sans-serif;overflow
 #bulle::before{content:"";position:absolute;right:-30px;top:156px;border:16px solid transparent;border-left:30px solid #fff;z-index:1}
 #b-qui{font:800 24px Rubik,Arial,sans-serif;color:#c1121f;margin-bottom:6px}
 #b-texte{font:700 42px/1.18 Rubik,Arial,sans-serif;min-height:100px}
-#foule circle{transform-box:fill-box;transform-origin:center}
-#foule.ola circle{animation:hop .3s ease-in-out 8 alternate;animation-delay:var(--d)}
+.foule circle{transform-box:fill-box;transform-origin:center}
+.foule.ola circle{animation:hop .3s ease-in-out 8 alternate;animation-delay:var(--d)}
 @keyframes hop{to{transform:translateY(-16px)}}
 
 #fenetre{left:684px;top:942px;width:332px;height:350px;overflow:hidden;border-radius:6px}
@@ -326,13 +326,15 @@ body.demo #son-demo{display:block}
 #lancer.cache,body.demo #lancer.cache{display:none}
 
 @media (prefers-reduced-motion:reduce){#reaction.on{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#foule.ola circle,#coach,#coach.danse,#coach.joie,#coach.choc,#coach.malaise,#coach.hop,.kdo,.miam,#micro b,#scene.secousse,#reaction.on,#rx-mot,#flash.on,#yeux,#bulle,#fumee circle,.perso.marche svg,.perso.joie svg,.confetti,#f-abo{animation:none}}
+@media (prefers-reduced-motion:reduce){.foule.ola circle,#coach,#coach.danse,#coach.joie,#coach.choc,#coach.malaise,#coach.hop,.kdo,.miam,#micro b,#scene.secousse,#reaction.on,#rx-mot,#flash.on,#yeux,#bulle,#fumee circle,.perso.marche svg,.perso.joie svg,.confetti,#f-abo{animation:none}}
 /* Tablette à l'horizontale (Jeu mobile TikTok) : deux colonnes, la fiche à gauche, le stade à droite */
 body.haut{background:linear-gradient(#050f26 50%,#1d7a3c 50%)}
 body.paysage #scene{width:2160px;height:var(--hp,1080px)}
 body.paysage #decor-g{display:block}
 body.paysage :is(#titre,#consigne,#bandeau,#stats,#guerre,#passeport,#suivant,#micro,#annonce,#coupe,#mega,#reaction,.flotte){translate:0 calc(var(--ex,0px) / 2)}
-body.paysage #decor{left:1080px;top:calc(var(--ex,0px) - 840px);box-shadow:-14px 0 30px #000b}
+body.paysage #decor{left:1080px;top:calc(var(--ex,0px) - 840px)}
+body.paysage #decor .projo-g{display:none}
+body.paysage #decor .rond{cx:0}
 body.paysage #avant{left:1080px;top:calc(var(--ex,0px) - 840px)}
 body.paysage #fenetre{left:1764px;top:calc(var(--ex,0px) + 102px)}
 body.paysage #bulle{left:1110px;top:calc(var(--ex,0px) + 34px)}
@@ -353,6 +355,19 @@ body.paysage #stats{right:auto;width:1020px}
 body.paysage #suivant{right:auto;width:992px}
 body.paysage #mega{top:600px}
 body.paysage #reaction{left:540px}
+/* Tablette : le stade et la pelouse sur toute la largeur, les infos tout en haut, la fiche seulement quand quelqu'un passe */
+body.paysage #decor-g{top:calc(var(--ex,0px) - 840px)}
+body.paysage :is(#titre,#consigne,#bandeau,#stats,#guerre,#passeport,#suivant,#micro){translate:none}
+body.paysage #bandeau{top:6px}
+body.paysage #titre{top:40px;font-size:80px}
+body.paysage #consigne{top:140px}
+body.paysage #stats{top:232px}
+body.paysage #guerre{top:300px}
+body.paysage #micro{top:calc(var(--ex,0px) + 470px)}
+body.paysage #passeport{top:calc(var(--ex,0px) + 600px);transition:opacity .35s,transform .35s}
+body.paysage #passeport.vide{opacity:0;transform:translateY(50px) scale(.95)}
+body.paysage #suivant{top:calc(var(--ex,0px) + 884px);transition:opacity .35s}
+body.paysage #suivant.vide{opacity:0}
 </style>
 </head>
 <body>
@@ -365,20 +380,18 @@ body.paysage #reaction{left:540px}
     </defs>
     <rect width="1080" height="1400" fill="url(#ciel)"/>
     <g id="etoiles" fill="#fff"></g>
-    <path d="M40 560 L-160 1400 L420 1400Z" fill="url(#faisceau)"/>
-    <path d="M1040 560 L660 1400 L1240 1400Z" fill="url(#faisceau)"/>
-    <rect x="34" y="560" width="12" height="540" fill="#0a1736"/>
-    <rect x="1034" y="560" width="12" height="540" fill="#0a1736"/>
-    <rect x="0" y="526" width="80" height="44" rx="6" fill="#1b2a4f"/><g fill="#fff6d0"><circle cx="16" cy="548" r="9"/><circle cx="40" cy="548" r="9"/><circle cx="64" cy="548" r="9"/></g>
-    <rect x="1000" y="526" width="80" height="44" rx="6" fill="#1b2a4f"/><g fill="#fff6d0"><circle cx="1016" cy="548" r="9"/><circle cx="1040" cy="548" r="9"/><circle cx="1064" cy="548" r="9"/></g>
+    <g class="projo-g"><path d="M40 560 L-160 1400 L420 1400Z" fill="url(#faisceau)"/><rect x="34" y="560" width="12" height="540" fill="#0a1736"/></g>
+    <g class="projo-d"><path d="M1040 560 L660 1400 L1240 1400Z" fill="url(#faisceau)"/><rect x="1034" y="560" width="12" height="540" fill="#0a1736"/></g>
+    <g class="projo-g"><rect x="0" y="526" width="80" height="44" rx="6" fill="#1b2a4f"/><g fill="#fff6d0"><circle cx="16" cy="548" r="9"/><circle cx="40" cy="548" r="9"/><circle cx="64" cy="548" r="9"/></g></g>
+    <g class="projo-d"><rect x="1000" y="526" width="80" height="44" rx="6" fill="#1b2a4f"/><g fill="#fff6d0"><circle cx="1016" cy="548" r="9"/><circle cx="1040" cy="548" r="9"/><circle cx="1064" cy="548" r="9"/></g></g>
     <path d="M0 1090 L1080 1060 L1080 1400 L0 1400Z" fill="#0f1f42"/>
     <path d="M0 1090 L1080 1060 L1080 1074 L0 1104Z" fill="#26386a"/>
-    <g id="foule"></g>
+    <g id="foule" class="foule"></g>
     <rect y="1330" width="1080" height="70" fill="#0c1a38"/>
     <rect y="1395" width="1080" height="525" fill="#1d7a3c"/>
     <g fill="#22894a"><rect y="1455" width="1080" height="60"/><rect y="1575" width="1080" height="60"/><rect y="1695" width="1080" height="60"/><rect y="1815" width="1080" height="60"/></g>
     <rect y="1398" width="1080" height="8" fill="#f2f2f2"/>
-    <circle cx="540" cy="1980" r="230" fill="none" stroke="#f2f2f2" stroke-width="8" opacity=".85"/>
+    <circle class="rond" cx="540" cy="1980" r="230" fill="none" stroke="#f2f2f2" stroke-width="8" opacity=".85"/>
     <g class="cabine">
     <path d="M628 858 L1078 858 L1062 922 L644 922Z" fill="#20263a"/>
     <text x="853" y="905" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="40" fill="#ffd23f">SÉLECTION</text>
@@ -481,7 +494,7 @@ body.paysage #reaction{left:540px}
 
   <div id="guerre"><div id="g-lab">Match 1<span id="g-chrono">5:00</span></div></div>
 
-  <div id="passeport">
+  <div id="passeport" class="vide">
     <div id="page">
       <div id="p-gauche"><img id="p-drapeau" alt=""><div id="p-pays"></div></div>
       <div id="p-droite"><div id="p-type">FICHE JOUEUR</div><div id="p-nom"></div><div id="p-raison"></div></div>
@@ -490,7 +503,7 @@ body.paysage #reaction{left:540px}
     </div>
   </div>
 
-  <div id="suivant"><span id="s-file">Suivant : personne</span><span id="roi"></span></div>
+  <div id="suivant" class="vide"><span id="s-file">Suivant : personne</span><span id="roi"></span></div>
 
   <div id="bulle"><div id="b-qui">Coach Dédé · sélectionneur</div><div id="b-texte"></div></div>
   <div id="toasts"></div>
@@ -622,11 +635,11 @@ body.paysage #reaction{left:540px}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12181244"></script>
-<script src="repliques.js?v=12181244"></script>
+<script src="pays.js?v=12181324"></script>
+<script src="repliques.js?v=12181324"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12181244" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12181244" onerror="void 0"></script>
-<script src="jeu.js?v=12181244"></script>
+<script src="voix/voix.js?v=12181324" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12181324" onerror="void 0"></script>
+<script src="jeu.js?v=12181324"></script>
 </body>
 </html>

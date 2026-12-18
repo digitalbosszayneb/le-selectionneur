@@ -994,7 +994,12 @@ function ajuster() {
     const c = $('decor').cloneNode(true);
     c.id = 'decor-g';
     c.querySelectorAll('[id]').forEach(n => { if (!n.closest('defs')) n.removeAttribute('id'); });
-    c.querySelectorAll('.cabine').forEach(n => n.remove());
+    c.querySelectorAll('.cabine,.projo-d').forEach(n => n.remove());
+    // Un seul stade sur toute la largeur : la foule continue là où était la cabine, le rond central au milieu
+    const fg = c.querySelector('.foule');
+    if (fg) fg.append(...fouleRangs(660, 1090));
+    const rond = c.querySelector('.rond');
+    if (rond) rond.setAttribute('cx', '1080');
     $('scene').insertBefore(c, $('decor'));
   }
   const st = document.documentElement.style;
@@ -1054,11 +1059,12 @@ function majPasseport(e) {
   $('tampon').className = '';
   page.classList.toggle('est-vip', !!(e && e.vip));
   page.classList.toggle('ouvert', !e);
+  $('passeport').classList.toggle('vide', !e && finLive !== 2); // tablette : la fiche n'apparaît que quand quelqu'un passe
   if (!e) {
     $('p-pays').textContent = '';
     $('p-type').textContent = finLive === 2 ? 'VESTIAIRE FERMÉ' : 'DÉTECTION OUVERTE';
     $('p-nom').textContent = finLive === 2 ? 'Merci à tous !' : 'À qui le tour ?';
-    $('p-raison').textContent = finLive === 2 ? 'On se retrouve au prochain live. Abonne-toi pour ne pas le rater !' : '« Maroc, je dribble mieux que mon grand frère »';
+    $('p-raison').textContent = finLive === 2 ? 'On se retrouve au prochain live. Abonne-toi pour ne pas le rater !' : 'Écris ton pays en commentaire 👇';
     return;
   }
   $('p-drapeau').style.visibility = e.pays ? 'visible' : 'hidden';
@@ -1172,6 +1178,7 @@ function majFile() {
   $('plus').textContent = reste > 0 ? '+' + reste.toLocaleString('fr-FR') + ' dans la file' : '';
   const noms = file.slice(0, 3).map(e => e.nom);
   $('s-file').textContent = 'Suivant : ' + (noms.length ? noms.join(' · ') : 'personne');
+  $('suivant').classList.toggle('vide', !noms.length);
 }
 function sortir(e, admis, delai) {
   const el = PERSOS.get(e.n);
@@ -1247,12 +1254,10 @@ function annonce(style, code, titre, texte, duree) {
   annonceT = setTimeout(() => a.classList.remove('on'), duree || 4000);
 }
 function ola() {
-  const f = $('foule');
-  f.classList.remove('ola');
-  void f.getBoundingClientRect();
-  f.classList.add('ola');
+  const fs = document.querySelectorAll('.foule');
+  fs.forEach(f => { f.classList.remove('ola'); void f.getBoundingClientRect(); f.classList.add('ola'); });
   son('foule');
-  setTimeout(() => f.classList.remove('ola'), 4200);
+  setTimeout(() => fs.forEach(f => f.classList.remove('ola')), 4200);
 }
 function lancerOla() {
   olaReste = 5;
@@ -2029,20 +2034,26 @@ for (let i = 0; i < 70; i++) {
 }
 const foule = $('foule');
 const TEINTES = ['#e63946', '#ffd23f', '#22b35e', '#3a86ff', '#fff', '#ff7a1a', '#ff006e', '#8ecae6', '#c77dff'];
-for (let rang = 0; rang < 9; rang++) {
-  for (let x = 8 + (rang % 2) * 12; x < 660; x += 24) {
-    const y = 1118 - x * 30 / 1080 + rang * 24;
-    if (y > 1322) continue;
-    const g = document.createElementNS(NS, 'circle');
-    g.setAttribute('cx', (x + Math.random() * 6).toFixed(0));
-    g.setAttribute('cy', (y + Math.random() * 5).toFixed(0));
-    g.setAttribute('r', (8 + Math.random() * 3).toFixed(1));
-    g.setAttribute('fill', tirer(TEINTES));
-    g.setAttribute('opacity', (0.55 + Math.random() * 0.4).toFixed(2));
-    g.setAttribute('style', `--d:${(x / 660 * 0.9).toFixed(2)}s`);
-    foule.appendChild(g);
+// Les supporters dans les tribunes, de x0 à x1 (la tablette en ajoute là où la cabine était)
+function fouleRangs(x0, x1) {
+  const l = [];
+  for (let rang = 0; rang < 9; rang++) {
+    for (let x = x0 + 8 + (rang % 2) * 12; x < x1; x += 24) {
+      const y = 1118 - x * 30 / 1080 + rang * 24;
+      if (y > 1322) continue;
+      const g = document.createElementNS(NS, 'circle');
+      g.setAttribute('cx', (x + Math.random() * 6).toFixed(0));
+      g.setAttribute('cy', (y + Math.random() * 5).toFixed(0));
+      g.setAttribute('r', (8 + Math.random() * 3).toFixed(1));
+      g.setAttribute('fill', tirer(TEINTES));
+      g.setAttribute('opacity', (0.55 + Math.random() * 0.4).toFixed(2));
+      g.setAttribute('style', `--d:${(x / 660 * 0.9).toFixed(2)}s`);
+      l.push(g);
+    }
   }
+  return l;
 }
+foule.append(...fouleRangs(0, 660));
 addEventListener('resize', ajuster);
 ajuster();
 majStats(); majGuerre(true); majRoi(); majDefi(); majObjectif(); majPasseport(null); majChrono(dureeManche());
