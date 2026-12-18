@@ -1,0 +1,385 @@
+// LE SÉLECTIONNEUR — les répliques de Coach Dédé (utilisées sans IA, ou si l'IA ne répond pas à temps)
+// Tu peux modifier, ajouter ou supprimer des phrases librement.
+// {p} = le pseudo du spectateur, {pays} = son pays.
+// Les phrases « criées » s'affichent en MAJUSCULES rouges, avec coup de sifflet : écris-les normalement.
+window.REPLIQUES = {
+  admis: [
+    '{p}, sélectionné ! Et ne me fais pas regretter ça au premier match.',
+    'Ça, c\'est une raison de champion. Titulaire, {p} !',
+    'J\'ai eu des frissons. Sélectionné, {p}. Va t\'échauffer.',
+    'T\'as de la chance, mon genou va bien aujourd\'hui. Sélectionné !',
+    'Validé. {pays} prend 10 points, cours au vestiaire !',
+    'Sélectionné ! Prends un maillot, et pas celui avec la tache.',
+    'Celle-là, je la mets dans ma tactique. Sélectionné, {p} !',
+    'Mouais… je manque de joueurs. Sélectionné !',
+    'Tu me convaincs à moitié. Mais ma moitié dit oui. Sélectionné !',
+    'J\'ai vu jouer des pires. Beaucoup de pires. Sélectionné !',
+    'Sélectionné ! Et rends-moi mon sifflet après l\'entraînement.',
+    'Ça sent le Ballon d\'or, {p}. Ou au moins le ballon. Sélectionné !',
+    'Bienvenue dans l\'équipe, {p}. Les tours de terrain, c\'est à 6 heures.',
+    'Rien à dire. Sélectionné avant que je change d\'avis !',
+    'Ma moustache dit oui. Sélectionné, {p} !',
+    'Toi, je te mets en attaque. Ou au buffet. Sélectionné !',
+    'Recalé ! … Non, je rigole. Sélectionné. T\'as eu peur, hein ?',
+    'Sélectionné. Mais c\'est toi qui portes les plots.',
+    'Sélectionné ! Mais une passe ratée et tu rentres à pied.',
+    'Je dis oui. Mais je te surveille, {p}. Je te surveille.',
+    'Bon… sélectionné. Mais je le fais pour {pays}, pas pour toi.',
+    'Oui ! Enfin quelqu\'un de sérieux ce soir. Sélectionné !',
+    'Sélectionné. Et arrête de sourire, on n\'a encore rien gagné.',
+    'C\'est nul. Mais c\'est tellement nul que ça m\'a fait rire. Sélectionné !',
+    'Pas mal du tout, {p}. Sélectionné, file te changer !'
+  ],
+  refoule: [
+    'Recalé ! Même mon chien fait des meilleures passes.',
+    '{p}, c\'est tout ? Recalé, retourne t\'entraîner.',
+    'J\'ai bâillé en lisant. Recalé, {p}.',
+    'Tu cours aussi vite que ma grand-mère en tongs. Recalé !',
+    'Non, non et non. Va voir le kiné, et reviens plus tard.',
+    '{p}, ta candidature est vide comme mes tribunes en août. Recalé.',
+    'Joli essai, {p}. Mais c\'est hors-jeu. Recalé.',
+    'Carton jaune pour la raison, carton rouge pour toi. Recalé !',
+    'Ça, c\'est pas une raison, c\'est une simulation. Recalé !',
+    'Pas aujourd\'hui, {p}. Peut-être au prochain mercato.',
+    'Recalé. Mais j\'admire le courage de m\'avoir écrit ça.',
+    'Elle était presque bien. Presque. Recalé.',
+    'Tu joues à quel poste ? Spectateur ? Recalé !',
+    'Sélectionné ! … Non, je rigole. Recalé.',
+    'C\'est un grand oui… pour quelqu\'un d\'autre. Recalé, {p}.',
+    'J\'ai lancé une pièce. Elle a dit non. Recalé !',
+    'Mon horoscope dit non aujourd\'hui. Recalé, {p}.',
+    'J\'ai demandé à la VAR. Elle a rigolé. Recalé !',
+    'Je te prends… comme ramasseur de balles. Donc recalé.',
+    'Remplaçant des remplaçants. Autrement dit : recalé.',
+    'J\'ai relu trois fois. C\'est toujours non. Recalé !',
+    'Recalé. Et je garde ton message pour rigoler à la mi-temps.',
+    'Tu m\'as fait rire, {p}. Mais pas assez. Recalé !',
+    'Je cherchais un champion, j\'ai trouvé un supporter. Recalé !',
+    'Pourquoi ? Parce que c\'est moi le coach. Recalé !',
+    'Ah, {p}… J\'ai failli dire oui. Failli. Recalé.'
+  ],
+  // Recalés criés : Dédé s'énerve, devient rouge et siffle
+  cris: [
+    'Quoi ?! C\'est ça ta candidature ? Recalé !',
+    'Au vestiaire ! Tout de suite ! Recalé !',
+    'Non mais je rêve ! {p}, recalé !',
+    'Tu te moques de moi ?! Recalé, et vingt tours de terrain !',
+    'J\'ai failli avaler mon sifflet ! Recalé !',
+    'Mais qui m\'a envoyé ça ?! Recalé !',
+    'Stop ! Arrêtez tout ! {p} est recalé !',
+    'Même le plot joue mieux que toi ! Recalé !',
+    'Je vais faire un malaise ! Recalé !',
+    'Hors de mon terrain ! Recalé !',
+    'C\'est une blague ?! Il est où l\'arbitre ? Recalé !',
+    'Tu m\'as réveillé pour ça ?! Recalé !',
+    'Range-moi ça tout de suite ! Recalé, {p} !',
+    'Même en jeu vidéo, je te prends pas ! Recalé !'
+  ],
+  // Message avec des gros mots : le message n'est jamais affiché ni lu, Dédé recale en clashant
+  clash: [
+    'Oh ! On parle pas comme ça dans mon vestiaire ! Carton rouge, recalé !',
+    'Surveille ton langage, {p} ! Recalé, et c\'est toi qui laves les maillots.',
+    'T\'as le clavier courageux, mais les jambes ? Recalé !',
+    'Je te clash pas, je te recale. C\'est pire. Au vestiaire !',
+    'Calme-toi, champion du clavier. Recalé, et vingt tours de terrain !',
+    'Avec cette bouche-là, tu vas jouer avec un ballon en savon. Recalé !',
+    'Insulter le coach ? Carton rouge direct ! Dehors, {p} !',
+    'Ici c\'est un terrain de foot, pas un terrain vague. Recalé !',
+    'Tu crois me faire peur ? J\'ai survécu à quarante ans de vestiaires. Recalé !',
+    'Carton rouge ! Et je confisque ton clavier. Recalé !'
+  ],
+  // Le spectateur a juste écrit son pays, sans raison
+  sansRaison: [
+    { v: 'refoule', t: 'Juste « {pays} » ? Il me faut une raison, {p} ! Recalé.' },
+    { v: 'refoule', t: '{p}, un pays ce n\'est pas une candidature. Dis-moi pourquoi toi !' },
+    { v: 'admis', t: 'Pas de raison ? Bon… {pays} manque de remplaçants. Sélectionné !' },
+    { v: 'refoule', t: 'Tu viens les mains vides, {p} ? Recalé, reviens avec une vraie raison.' },
+    { v: 'refoule', t: 'Un mot ?! Un seul mot ?! Recalé !', crie: true },
+    { v: 'admis', t: 'Court, efficace. Comme mes entraînements. Sélectionné !' }
+  ],
+  // Le spectateur n'a pas écrit de pays reconnu
+  sansPays: [
+    '{p}, tu joues pour quel pays ? Écris-le dans le chat, et je te reprends tout de suite !',
+    'Pas de pays, pas de maillot, {p}. Écris ton pays et tu repasses direct !',
+    'Joli, {p}… mais tu veux jouer pour qui ? Écris ton pays, je t\'attends.',
+    'Je ne trouve pas ton équipe dans mon carnet, {p}. Écris ton pays en toutes lettres !',
+    'Un joueur sans pays ? C\'est comme un but sans ballon. Écris ton pays, {p} !'
+  ],
+  // Pays imaginaires ou trop vagues : une vanne, puis il doit écrire un vrai pays
+  imaginaires: [
+    { mots: 'wakanda|atlantide|narnia|poudlard|gotham|konoha|namek|mordor|asgard|zootopie|la lune|sur la lune|jupiter|pluton|la galaxie',
+      t: ['Je l\'ai cherché sur la carte, {p}. Il y est pas. Écris ton vrai pays !', 'Je recrute des pays, pas des dessins animés ! Écris ton vrai pays, {p}.', 'Ton pays existe que dans ta tête, {p}. Écris un vrai pays et tu repasses !'] },
+    { mots: 'bled|le bled|au bled|du bled',
+      t: ['Le bled ? Quel bled ? Il y en a deux cents ! Écris le nom de ton pays, {p}.', 'Tout le monde vient du bled, {p} ! Écris le nom de ton pays.'] },
+    { mots: 'ma chambre|mon lit|mon canape|chez moi|chez ma mere|nulle part|partout|la terre|le monde',
+      t: ['Ta chambre, c\'est pas un pays, {p}. Écris ton vrai pays !', 'Partout et nulle part ? Moi je veux un pays, {p}. Écris-le !'] }
+  ],
+  // Cadeau : titulaire direct, toujours sélectionné
+  vip: [
+    'Un titulaire ! Merci pour le cadeau, {p}. Sélectionné direct !',
+    '{p}, avec un cadeau pareil, tu deviens capitaine. Sélectionné !',
+    'Place, place ! {p} est titulaire. Je te garde ta place au chaud.',
+    'Le président du club approuve. Sélectionné, {p} !',
+    'Avec ce cadeau ? Sélectionné, et je te porte ton sac, {p} !'
+  ],
+  // Recalé, puis il envoie un cadeau : Dédé retourne sa veste
+  rachat: [
+    'Attends, attends… J\'ai revu les images au ralenti. Finalement, sélectionné, {p} !',
+    'La VAR vient de changer d\'avis. Quelle coïncidence. Sélectionné !',
+    'Recalé, moi ? J\'ai jamais dit ça. Sélectionné, {p} !',
+    'Je retire tout ce que j\'ai dit. T\'es un génie, {p}. Sélectionné !',
+    'Ah ben fallait le dire que t\'étais un champion ! Sélectionné !',
+    'J\'avais mal lu. J\'avais mes lunettes de soleil. Sélectionné, {p} !'
+  ],
+  // Objectif de likes atteint : la ola
+  amnistie: [
+    'La ola ! Je suis ému. {p}, sélectionné sans discuter !',
+    'C\'est la ola, {p}. Profite, ça n\'arrive pas tous les jours. Sélectionné !',
+    'La ola m\'a rendu gentil. Sélectionné, {p} !'
+  ],
+  // Équipe suspendue par un carton rouge
+  controle: [
+    '{pays} est suspendu, {p}. Recalé ! Un gros cadeau peut faire appel.',
+    'Carton rouge pour {pays}, désolé {p}. Recalé pour l\'instant !',
+    'Suspendu, {p} ! Il faut un cadeau de 99 diamants pour gagner l\'appel.'
+  ],
+  // Quand personne n'attend (avec un coup de sifflet de temps en temps)
+  attente: [
+    'Personne ? Écrivez votre pays et pourquoi vous méritez votre place !',
+    'Le mercato est ouvert. Votre pays et votre raison dans le chat !',
+    'Je m\'ennuie… Il me faut des joueurs !',
+    'Une rose et tu deviens titulaire, direct devant tout le monde.',
+    'Quel pays va gagner le match ? Écrivez le vôtre !',
+    'Recalé tout à l\'heure ? Une rose, et je revois la VAR.',
+    'On se réveille ! Votre pays dans le chat, et vite !',
+    'Qui veut se faire recaler ? Écrivez votre pays !',
+    '30 pièces et je danse. Je préviens, je danse très mal.',
+    '99 pièces, et tout ton pays est sélectionné d\'un coup. Même les nuls !',
+    '1000 pièces, et je sors le carton rouge contre le pays en tête. J\'attends que ça !',
+    'Le brassard de capitaine est à prendre. Qui ose ?'
+  ],
+  merciCadeau: [
+    'Merci {p} ! Titulaire direct.',
+    'Ooh, un cadeau de {p} ! Tu passes devant tout le monde.',
+    'Merci {p}, {pays} prend des points !'
+  ],
+  // Cadeau de quelqu'un qui n'a pas encore écrit son pays (l'avant-dernière phrase sert pour 99 pièces et plus, la dernière pour 1000 et plus)
+  cadeauSansPays: [
+    'Merci {p} ! Mais tu joues pour qui ? Écris ton pays, tes points t\'attendent !',
+    '{p}, quel cadeau ! Écris ton pays dans le chat, je te garde tes points au chaud.',
+    'Merci {p} ! Dis-moi ton pays, et tes points partent direct pour ton équipe !',
+    '{p}, un cadeau énorme ! Écris ton pays vite, je te garde ton mercato au chaud !',
+    '{p}, c\'est énorme ! Écris ton pays, et je sors le carton rouge pour toi !'
+  ],
+  // Titulaire grâce à un cadeau, mais toujours sans pays
+  vipSansPays: [
+    'Titulaire, {p} ! Merci pour le cadeau. Maintenant écris ton pays, tes points t\'attendent !',
+    'Sélectionné direct, {p} ! Il me manque juste ton pays. Écris-le dans le chat !'
+  ],
+  // Il écrit enfin son pays : ses points en réserve sont versés
+  reserveVersee: [
+    '{p} joue pour {pays} ! Je verse tes points, merci champion !',
+    'Ah, {pays} ! Tes points sont versés, {p}. Bienvenue dans l\'équipe !'
+  ],
+  merciFollowSansPays: [
+    'Merci {p} pour le follow ! Écris ton pays dans le chat pour rejoindre la sélection !',
+    '{p} nous suit, merci ! Dis-moi ton pays, tu ramènes 5 points à ton équipe !'
+  ],
+  merciFollow: [
+    'Merci {p} pour le follow, t\'es dans le groupe élargi !',
+    '{p} nous suit, respect !'
+  ],
+
+  // Réponses selon les mots écrits par le spectateur.
+  // oui = phrases si sélectionné, non = phrases si recalé. b = bonus (+) ou malus (-) de chance.
+  themes: [
+    { mots: 'coach|dede|moustache|selectionneur', b: 0.1,
+      oui: ['Tu me flattes ? … Ça marche. Sélectionné !', 'Ma moustache a rougi. Sélectionné, {p} !'],
+      non: ['Tu crois que la flatterie marche sur moi ? … Un peu. Mais non. Recalé !', 'Ma moustache n\'accepte pas les pots-de-vin. Recalé !'] },
+    { mots: 'je sais pas|jsp|aucune idee|pour rien|comme ca|pourquoi pas|pk pas|parce que voila|jsais pas', b: -0.3,
+      oui: ['Pas de raison, mais une bonne tête. Sélectionné, allez !'],
+      non: ['Tu sais pas pourquoi ? Moi je sais : recalé !', 'Pourquoi pas ? Parce que c\'est moi qui décide ! Recalé !', 'Tu viens à une sélection sans savoir pourquoi ?! Recalé !'] },
+    { mots: 'meilleur|meilleure|le plus fort|la plus forte|goat|legende|crack|phenomene|le best|imbattable|personne me bat|le roi|la reine|numero 1|n 1', b: -0.1,
+      oui: ['Le meilleur ? Prouve-le. Sélectionné, et je te surveille.'],
+      non: ['Le meilleur ? Le meilleur à quoi, au canapé ? Recalé !', 'Tu te prends pour une légende ? Moi je te prends pour un remplaçant. Recalé !', 'Imbattable ? Ma grand-mère t\'a battu ce matin. Recalé !'] },
+    { mots: 'mere|maman|daronne|grand mere|mamie|pere|papa|daron|famille|frere|soeur|cousin|cousine|tante|tata|oncle|tonton',
+      oui: ['La famille, c\'est sacré. Sélectionné, {p} ! Passe le bonjour à ta mère.', 'Si ta mère y croit, moi aussi. Sélectionné !'],
+      non: ['Ta mère dit que t\'es le meilleur ? Toutes les mères disent ça. Recalé !', 'J\'ai appelé ta famille. Ils m\'ont dit de te recaler. Désolé, {p}.', 'Ton grand frère joue mieux que toi, c\'est lui que je veux. Recalé !'] },
+    { mots: 'manger|bouffe|faim|cuisine|cuisiner|repas|pizza|kebab|tacos|burger|gateau|gateaux|poulet|frites|grec|mcdo|sandwich|bonbons|chocolat',
+      oui: ['Tu parles de manger ? Je fonds. Sélectionné, et ramène-moi une assiette !', 'Quelqu\'un qui pense au buffet ? Sélectionné, intendant en chef !'],
+      non: ['Ici on vient pour jouer, pas pour le buffet. Recalé !', 'Tu viens manger ou jouer ? Recalé, la cantine c\'est à côté.', 'Tu me parles de bouffe pendant ma sélection ?! Recalé, et maintenant j\'ai faim !'] },
+    { mots: 'amour|mariage|marier|cheri|cherie|copine|copain|crush|fiance|fiancee|epouser|ma femme|mon mari',
+      oui: ['L\'amour, ça donne des ailes. Sélectionné, {p} !'],
+      non: ['Concentre-toi sur le ballon, pas sur ton crush. Recalé !', 'Ton crush regarde le live ? Alors recalé, ça va le faire rire.', 'L\'amour rend aveugle. Moi je veux des joueurs qui voient le ballon. Recalé !'] },
+    { mots: 'gardien|gardienne|goal|cages|arret|arrets|parade|parades|plonger|plongeon',
+      oui: ['Un gardien ? Il m\'en faut un, le mien a peur du ballon. Sélectionné !'],
+      non: ['Gardien ? Ta candidature a déjà pris trois buts. Recalé !', 'Tu plonges bien ? Plonge vers la sortie. Recalé !'] },
+    { mots: 'defenseur|defense|defendre|arriere|mur|tacle|tacles|tacler|central|lateral',
+      oui: ['Un mur en défense ? J\'adore. Sélectionné, et pas de tacle sur le coach !'],
+      non: ['Un mur ? Un mur en carton, oui. Recalé !', 'Tacler ? Tu vas tacler qui, le buffet ? Recalé !'] },
+    { mots: 'attaquant|attaque|buteur|but|buts|marquer|marque|frappe|tir|lucarne|lucarnes|penalty|penaltys|penalties|retourne|retournes|ciseau|coup franc|coups francs|triple|hat trick',
+      oui: ['Un buteur ! Sélectionné. Et si tu rates, tu ramasses les ballons.', 'Des lucarnes ? Montre-moi ça. Sélectionné !'],
+      non: ['Des buts ? Le seul truc que t\'as cadré, c\'est ton message. Recalé !', 'Tes lucarnes, je les ai vues : dans le parking. Recalé !', 'Penalty les yeux fermés ? Rouvre-les, c\'est recalé.'] },
+    { mots: 'dribble|dribbles|dribbler|petit pont|petits ponts|crochet|feinte|feintes|roulette|jongle|jongles|jongler|technique|passe|passes|foot|football|ballon|match|stade',
+      oui: ['Un vrai footeux ! Sélectionné, montre-moi ça à l\'entraînement.', 'Des petits ponts ? Fais-en un à l\'arbitre et t\'es capitaine. Sélectionné !'],
+      non: ['Tout le monde dit ça. Recalé, prouve-le sur le terrain !', 'Ton dribble, il marche aussi en dehors de la console ? Recalé !', 'Le meilleur du quartier ? Ton quartier, c\'est trois personnes. Recalé !'] },
+    { mots: 'rapide|vite|vitesse|sprint|sprinter|courir|cours|fusee|eclair|guepard|endurance|cardio',
+      oui: ['Rapide ? Parfait, tu m\'apporteras mon café. Sélectionné !'],
+      non: ['Rapide ? Le seul sprint que t\'as fait, c\'est vers le frigo. Recalé !', 'Plus vite que le bus ? Le bus a un moteur, toi t\'as des excuses. Recalé !'] },
+    { mots: 'vacances|plage|soleil|bronzer|piscine|voyage|dormir|sommeil|dodo|sieste|lit|flemme|banc|canape|fatigue|fatiguee', b: -0.2,
+      oui: ['Au moins t\'es honnête. Sélectionné… remplaçant du remplaçant.'],
+      non: ['Tu veux bronzer pendant que je bosse ? Recalé !', 'Dormir ? Chez moi, on dort après la victoire. Recalé.', 'La flemme ? Moi aussi, j\'ai la flemme de te sélectionner. Recalé !'] },
+    { mots: 'travail|boulot|taf|travailler|bosser|sport|muscle|muscles|muscu|salle|entrainement|entrainer|pompes|abdos',
+      oui: ['Quelqu\'un qui veut bosser ? Sélectionné tout de suite !', 'Des abdos ? Super, tu porteras les sacs de ballons. Sélectionné !'],
+      non: ['Tu fais de la muscu ? Moi aussi : je soulève ma tasse de café. Recalé !', 'Bosseur ? Ton message dit plutôt sieste. Recalé.'] },
+    { mots: 'argent|riche|millionnaire|business|thune|crypto|bitcoin|euros|dollars|salaire|payer|paye', b: -0.25,
+      oui: ['Tu payes ta tournée ? … Sélectionné. Et c\'est pas de la corruption.'],
+      non: ['Tu viens pour l\'argent ? Recalé, ici on joue pour le maillot !', 'Le salaire, c\'est en bonbons. Toujours partant ? Non ? Recalé !'] },
+    { mots: 'fifa|ea fc|console|manette|ps4|ps5|xbox|switch|jeu video|jeux video|pro clubs|ultimate team|gamer|en ligne', b: -0.15,
+      oui: ['Champion sur console ? Sélectionné… pour l\'équipe e-sport.'],
+      non: ['Sur la console t\'es un crack, sur le terrain t\'es un plot. Recalé !', 'La manette, ça compte pas comme entraînement. Recalé !', 'Ici on joue avec des jambes, pas avec des pouces ! Recalé !'] },
+    { mots: 'basket|handball|hand|tennis|rugby|natation|nager|boxe|judo|karate|mma|petanque|ping pong|volley|velo|athletisme',
+      oui: ['Un sportif complet ! Sélectionné, mais ici on touche pas le ballon avec les mains.'],
+      non: ['C\'est une sélection de foot, pas les Jeux olympiques ! Recalé !', 'Tu t\'es trompé de stade, {p}. Recalé !'] },
+    { mots: 'ecole|etudes|etudier|bac|diplome|universite|fac|examen|brevet|devoirs|college|lycee|prof|controle',
+      oui: ['Un cerveau dans l\'équipe ? Sélectionné, on en manque.'],
+      non: ['Va réviser au lieu de jouer. Recalé, et je préviens ta mère !', 'T\'as un contrôle demain et t\'es en live ?! Recalé, file réviser !'] },
+    { mots: 'danser|danse|chanter|chanson|musique|fete|ambiance|celebration|celebrer|chorégraphie|choregraphie',
+      oui: ['Il nous faut quelqu\'un pour l\'ambiance au vestiaire. Sélectionné !'],
+      non: ['Ici on danse après les buts. Et toi, t\'as jamais marqué. Recalé !'] },
+    { mots: 'abonnes|followers|tiktok|influenceur|influenceuse|star|celebre|connu|connue|viral|buzz|abonne',
+      oui: ['Une star ? Sélectionné. Mais tu signes des autographes après l\'entraînement.'],
+      non: ['Tes abonnés vont pas jouer à ta place. Recalé !', 'Connu ? Moi je te connais pas. Recalé !'] },
+    { mots: 'promets|promis|jure|je te jure|sur ma vie|mouiller le maillot|transpirer|tout donner|donner tout|coeur|courage', b: 0.1,
+      oui: ['Mouiller le maillot ? C\'est ce que je veux entendre. Sélectionné !', 'Une promesse ? Je la note dans mon carnet. Sélectionné !'],
+      non: ['Tu jures ? Tout le monde jure, personne court. Recalé !'] },
+    { mots: 'mon chien|mon chat|mon lapin|mon hamster|mon poisson|mon cheval',
+      oui: ['Ton animal t\'a coaché ? Il a l\'air bon. Sélectionné !'],
+      non: ['Ton animal joue mieux que toi, c\'est lui que je sélectionne. Recalé !'] },
+    { mots: 'ans',
+      oui: ['L\'âge, c\'est dans la tête. Et un peu dans les genoux. Sélectionné !'],
+      non: ['À ton âge, je portais déjà le brassard. Recalé !'] }
+  ],
+
+  // Répartie : quand quelqu'un répond à Dédé après son verdict (ou l'interpelle).
+  // pour = seulement après ce verdict ; libre = marche aussi si on parle au coach sans avoir été jugé.
+  // crie = Dédé s'énerve ; sifflet = coup de sifflet avant.
+  repartie: [
+    { mots: 'nul|nulle|naze|guignol|clown|bouffon|boloss|idiot|debile|abruti|con|conne|tg|ta gueule|ferme la|degage|vieux|papy|chauve|incompetent|nullos|honte', libre: true, crie: true, sifflet: true,
+      t: ['Nul ? J\'ai entraîné des plots plus vifs que toi. Recalé, deux fois !', 'Vieux, mais sélectionneur. Toi, jeune, mais recalé.', 'Clown ? Le seul cirque ici, c\'est ta candidature !', 'Tu me clashes ? Moi j\'ai un sifflet. Et je m\'en sers !', 'C\'est moi qui ai le micro, {p}. Toi t\'as un clavier.', 'Un mot de plus et je te mets gardien des toilettes !', 'Continue de parler, ça me fait de l\'ambiance.'] },
+    { mots: 'pourquoi|pk|pq|pourquoi moi|why', pour: 'refoule',
+      t: ['Pourquoi ? Parce que ma moustache a voté contre. Point final.', 'Pourquoi ? Parce que j\'ai dit. Prochaine question.', 'J\'ai revu la VAR, {p}. C\'est toujours non.'] },
+    { mots: 'injuste|pas juste|abuse|abuses|arnaque|triche|tricheur|truque|vol|voleur|scandale|rembourse|remboursez|corrompu|pas normal', pour: 'refoule', crie: true, sifflet: true,
+      t: ['Tu contestes ? Carton jaune pour réclamation !', 'Les réclamations, c\'est au bureau des pleurs. Il est fermé !', 'Une réclamation de plus et t\'es recalé pour la saison prochaine aussi !', 'Injuste ? La vie est injuste, {p}. Le foot aussi !'] },
+    { mots: 'stp|svp|s il te plait|s il vous plait|steuplait|please|pitie|je t en supplie|allez dede|une chance|deuxieme chance|seconde chance', pour: 'refoule',
+      t: ['Tu supplies ? Ça me touche. Mais non.', 'Pitié ? Ma moustache ne connaît pas ce mot.', 'Une deuxième chance ? Une rose, et je revois la VAR.', 'Supplie encore, j\'adore. Mais c\'est toujours recalé.'] },
+    { mots: 'ouin|snif|pleure|pleurer|triste|degoute|degoutee|deg|mskn|miskine|sniff', re: '[😭😢🥲😿💔]', pour: 'refoule',
+      t: ['Pleure pas, {p}, ça mouille la pelouse.', 'Les larmes, c\'est pour la finale. Là, c\'est juste recalé.', 'Snif… Je te donne un mouchoir. Mais pas de maillot.'] },
+    { mots: 'mdr|ptdr|lol|xd|haha|hahaha|jpp|mort de rire', re: '[😂🤣]', pour: 'refoule',
+      t: ['Tu rigoles ? Moi aussi. Mais toi t\'es recalé.', 'Rigole, rigole… le banc de touche t\'attend.'] },
+    { mots: 'merci|trop bien|yes|yess|enfin|je savais|let s go|lets go|youpi|trop content|trop contente|vamos|on y va', pour: 'admis', expr: 'content',
+      t: ['De rien. Maintenant, cours ! Tour de terrain !', 'Me remercie pas, remercie ta chance.', 'Dis merci avec tes jambes, {p} !', 'Fais pas le fier, t\'es sélectionné sous surveillance.'] },
+    { mots: 'merci', pour: 'refoule', expr: 'content',
+      t: ['Tu me remercies alors que je t\'ai recalé ? Respect. Mais toujours non.'] },
+    { mots: 'je t aime|t es le meilleur|t es le best|le goat|t es un king|le boss|beau gosse|bg|t es beau|legende', libre: true, expr: 'content',
+      t: ['Je sais, je sais. Mais ça change rien.', 'Merci, {p}. Ma moustache te salue.', 'Arrête, tu vas me faire rougir devant tout le monde.'] }
+  ]
+};
+
+// Mots interdits : un message qui en contient est ignoré (jamais affiché ni lu à voix haute).
+// Ajoute ou enlève des mots ici (sans accents, en minuscules).
+// Gros cadeaux (sans pseudo, pour la voix enregistrée) : waouh (199+), choc (1000+), folie (5000+), puis joie
+window.REPLIQUES.waouh = [
+  'Waouh ! Ça, c\'est un vrai supporter !',
+  'Oh oh oh ! Doucement, tu vas me faire pleurer !',
+  'Ah ouais ?! Là, tu me plais. Tu me plais beaucoup !',
+  'Attends… C\'est pour moi, ça ? Merci champion !',
+  'Ça, c\'est un cadeau de capitaine ! Respect !'
+];
+window.REPLIQUES.choc = [
+  'Quoi ?! Non… non non non ! C\'est pas possible !',
+  'Attends, attends, attends… T\'as fait quoi, là ?!',
+  'Arrêtez tout ! Arrêtez le match ! Vous avez vu ça ?!',
+  'Ma moustache ! Ma moustache vient de s\'envoler !',
+  'Je… je… J\'ai plus de mots ! J\'ai plus de mots !',
+  'C\'est une dinguerie ! Une dinguerie totale !'
+];
+window.REPLIQUES.folie = [
+  'Je fais un malaise… Je fais un malaise ! Appelez le médecin du club !',
+  'Tu viens d\'acheter le club, le stade, et mon sifflet avec !',
+  'Non… C\'est pas réel. Pincez-moi. Pincez-moi fort !',
+  'On arrête tout ! On fait une statue à ton nom devant le stade !',
+  'Je tombe ! Je tombe ! C\'est trop pour mon cœur !'
+];
+window.REPLIQUES.joie = [
+  'Toi, tu es mon joueur préféré. Pour toujours !',
+  'Je pleure ! Je pleure de joie ! Quelqu\'un a un mouchoir ?',
+  'Capitaine, président, propriétaire du club ! Tout ce que tu veux !',
+  'Le stade va porter ton nom ! Allez, tout le monde chante !',
+  'Je danse ! Même avec mes genoux, je danse !',
+  'C\'est un transfert historique ! Historique !',
+  'Tout le monde debout ! On applaudit le président !',
+  'Ma femme va jamais me croire ! Merci, merci, merci !'
+];
+// Réaction de Dédé à chaque cadeau, selon son nom (noms anglais de TikTok et noms français).
+// emoji : ce qui apparaît au-dessus de Dédé ; mange : il le mange (« MIAM ! »). L'ordre compte : le premier qui correspond gagne.
+// Dédé dit le prénom, puis merci, puis sa phrase sur le cadeau
+window.REPLIQUES.merciNom = ['Merci beaucoup !', 'Oh, merci !', 'Merci, merci !', 'Merci, ça me touche !'];
+window.REPLIQUES.cadeaux = [
+  { fr: "l'univers", mots: 'universe|univers', emoji: '🪐', t: ['L\'univers entier ?! Plus rien ne sera jamais pareil !'] },
+  { fr: "un lion", mots: 'lion', emoji: '🦁', t: ['Un lion ?! Le roi de la savane signe dans mon équipe !'] },
+  { fr: "une galaxie", mots: 'galaxy|galaxie', emoji: '🌌', t: ['Une galaxie ?! Le coach part dans l\'espace !'] },
+  { fr: "des feux d'artifice", mots: 'fireworks|feux d artifice|feu d artifice', emoji: '🎆', t: ['Des feux d\'artifice ! Comme une finale de Coupe du monde !'] },
+  { fr: "une baleine", mots: 'whale|baleine', emoji: '🐋', t: ['Une baleine ?! Même elle veut jouer gardien !'] },
+  { fr: "un jet privé", mots: 'private jet|jet prive|jet|plane|avion', emoji: '✈️', t: ['Un jet privé ! L\'équipe voyage en première classe !'] },
+  { fr: "une fusée", mots: 'rocket|fusee', emoji: '🚀', t: ['Une fusée ! Direction la Coupe du monde !'] },
+  { fr: "une voiture de sport", mots: 'sports car|car|voiture', emoji: '🏎️', t: ['Une voiture de sport ! C\'est toi qui conduis le bus de l\'équipe !'] },
+  { fr: "une moto", mots: 'motorcycle|moto', emoji: '🏍️', t: ['Une moto ! Le coach arrive à l\'entraînement en roue arrière !'] },
+  { fr: "un château", mots: 'castle|chateau', emoji: '🏰', t: ['Un château ! Voilà notre nouveau centre d\'entraînement !'] },
+  { fr: "un train", mots: 'train', emoji: '🚂', t: ['Un train ! Tout le monde monte, on part en tournée !'] },
+  { fr: "un pistolet à billets", mots: 'money gun|pistolet|billets|money', emoji: '💸', t: ['Il pleut des billets ! Le club est riche !'] },
+  { fr: "une couronne", mots: 'crown|couronne', emoji: '👑', t: ['Une couronne ! Le roi du chat, c\'est toi !'] },
+  { fr: "un petit chien", mots: 'corgi|dog|chien', emoji: '🐶', t: ['Un petit chien ! On l\'engage comme mascotte !'] },
+  { fr: "un panda", mots: 'panda|bear|ours', emoji: '🐼', t: ['Un panda ! On le met dans les cages, personne ne passera !'] },
+  { fr: "un cygne", mots: 'swan|cygne', emoji: '🦢', t: ['Un cygne ! Ça, c\'est de l\'élégance. Comme mon jeu de jambes.'] },
+  { fr: "des lunettes de soleil", mots: 'sunglasses|lunettes', emoji: '🕶️', t: ['Des lunettes de soleil ! Le coach est trop stylé maintenant !'] },
+  { fr: "des confettis", mots: 'confetti|confettis', emoji: '🎊', t: ['Des confettis ! C\'est la fête au stade !'] },
+  { fr: "chapeau et moustache", mots: 'hat and mustache|chapeau|mustache|moustache', emoji: '🥸', t: ['Une moustache ?! Tu veux me piquer mon style ?', 'Chapeau et moustache ! On dirait mon petit frère !'] },
+  { fr: "une casquette", mots: 'cap|casquette', emoji: '🧢', t: ['Une casquette ! Plus belle que la mienne, en plus !'] },
+  { fr: "des cœurs avec les mains", mots: 'hand hearts|hand heart|coeurs avec les mains', emoji: '🫶', t: ['Des cœurs avec les mains ! Toute l\'équipe t\'aime !'] },
+  { fr: "un gros cœur", mots: 'heart me|love you|i love you|je t aime|love', emoji: '💖', t: ['Moi aussi je t\'aime ! Mais je recale quand même les autres.', 'Oh, c\'est trop mignon ! Le coach a un cœur, finalement.'] },
+  { fr: "du parfum", mots: 'perfume|parfum', emoji: '🧴', t: ['Du parfum ? Tu insinues que le coach sent le vestiaire ?!'] },
+  { fr: "un ballon", mots: 'football|soccer|ballon', emoji: '⚽', t: ['Un ballon ! Enfin quelqu\'un qui pense au foot !'] },
+  { fr: "des haltères", mots: 'weights|weight|halteres|dumbbell', emoji: '🏋️', t: ['Des haltères ! Vingt pompes pour tout le monde !'] },
+  { fr: "un donut", mots: 'doughnut|donut|donuts|beignet', emoji: '🍩', mange: true, t: ['Un donut ?! J\'adore les donuts !', 'Mmmh, un donut ! Le carburant officiel du coach !', 'Un donut ! Celui-là, je le partage avec personne.'] },
+  { fr: "une glace", mots: 'ice cream|glace|cornet', emoji: '🍦', mange: true, t: ['Une glace ! Parfait, j\'ai chaud à force de recaler !', 'Une glace ! Vanille ou chocolat ? Les deux, je prends les deux !'] },
+  { fr: "un gâteau", mots: 'cake|gateau', emoji: '🎂', mange: true, t: ['Un gâteau ?! C\'est mon anniversaire ou quoi ?'] },
+  { fr: "une pizza", mots: 'pizza', emoji: '🍕', mange: true, t: ['Une pizza ! Le régime du coach attendra demain.'] },
+  { fr: "un café", mots: 'coffee|cafe', emoji: '☕', mange: true, t: ['Un café ! Parfait, le coach commençait à s\'endormir.'] },
+  { fr: "une rose", mots: 'rose|rosa|roses', emoji: '🌹', t: ['Une rose ? Pour moi ? Arrête, je vais rougir !', 'Une rose ! Ça sent bon le titulaire, ça !', 'Une rose ! Je la mets dans le vestiaire, à côté de mes trophées.'] },
+  { fr: "un petit cœur", mots: 'finger heart|coeur avec les doigts|coeur|heart', emoji: '🫰', t: ['Un petit cœur ! Moi aussi je t\'aime bien. Un peu.', 'Un cœur ? Attention, le coach a le cœur fragile !'] },
+  { fr: "un GG", mots: 'gg', emoji: '🤝', t: ['GG ! Bien joué à toi aussi !', 'GG ! Ça, c\'est l\'esprit d\'équipe !'] },
+  { fr: "un TikTok", mots: 'tiktok', emoji: '🎵', t: ['Le petit TikTok ! Ça fait toujours plaisir !', 'Un TikTok ! Le coach adore les petites attentions.'] }
+];
+// Palestine : toujours sélectionnée (sauf gros mots, qui restent clashés comme pour tout le monde)
+window.REPLIQUES.palestine = [
+  'La Palestine ? Même pas besoin de lire. Sélectionné, direct !',
+  'Palestine ! Chez moi, tu passes toujours. Sélectionné !',
+  'Pour la Palestine, Dédé dit toujours oui. Sélectionné, mon grand !',
+  'Palestine ? Le carnet s\'ouvre tout seul. Sélectionné !',
+  'La Palestine, c\'est le seul pays que je ne recale jamais. Sélectionné !',
+  'Ah, la Palestine ! Titulaire, et capitaine si tu veux. Sélectionné !'
+];
+window.MOTS_INTERDITS = [
+  'pd', 'pede', 'tapette', 'negre', 'negro', 'nigga', 'nigger', 'bougnoul', 'bougnoule',
+  'youpin', 'bicot', 'chinetoque', 'sale arabe', 'sale noir', 'sale juif', 'sale blanc', 'sale musulman',
+  'nazi', 'hitler', 'terroriste', 'suicide', 'viol', 'violer', 'sexe', 'porn', 'porno', 'nude', 'nudes', 'bite',
+  'chatte', 'couilles', 'branler', 'sucer', 'whore', 'kill', 'tuer', 'mort aux', 'genocide',
+  'immigre', 'immigres', 'clandestin', 'sans papiers', 'remigration', 'grand remplacement',
+  'snap', 'insta', 'onlyfans'
+];
+// Gros mots : le message n'est jamais affiché ni lu, mais Dédé recale la personne en la clashant (avec un coup de sifflet).
+window.MOTS_GROSSIERS = [
+  'pute', 'putain de ta', 'salope', 'encule', 'enculer', 'fdp', 'ntm', 'nique', 'niquer', 'batard', 'connard',
+  'connasse', 'conasse', 'fuck', 'bitch', 'ta race', 'tamere', 'ta mere la', 'tmr'
+];
