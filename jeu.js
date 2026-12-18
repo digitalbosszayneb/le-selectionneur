@@ -451,7 +451,7 @@ function lireUser(d) {
 }
 function recevoir(ev, d) {
   if (!d) return;
-  if (ev === 'chat') surCommentaire(lireUser(d), String(d.comment ?? d.content ?? ''));
+  if (ev === 'chat') noter('chat', d, surCommentaire(lireUser(d), String(d.comment || d.content || '')));
   else if (ev === 'gift') surCadeau(d);
   else if (ev === 'like') surLikes(Number(d.likeCount ?? d.count) || 1);
   else if (ev === 'follow') surSuivi(lireUser(d));
@@ -461,13 +461,14 @@ function recevoir(ev, d) {
 }
 let dernierClash = 0;
 function surCommentaire(u, texte) {
-  if (!texte.trim() || !propre(texte) || ignore(texte)) return;
+  if (!texte.trim()) return 'message vide';
+  if (!propre(texte) || ignore(texte)) return 'filtré (lien ou mot interdit)';
   const v = spect(u);
-  if (finLive === 2) { vestiaireFerme(v); return; }
+  if (finLive === 2) { vestiaireFerme(v); return 'live terminé'; }
   const code = trouverPays(texte);
   if (code) v.pays = code;
   const maintenant = Date.now();
-  if (grossier(texte)) { clasher(v); return; }
+  if (grossier(texte)) { clasher(v); return 'gros mot : clash'; }
   if (code && v.reserve) verserReserve(v, code);
   // Recalé faute de pays, puis il écrit son pays : il repasse tout de suite avec sa raison du début
   if (code && v.attentePays && (!v.entree || v.entree === courant) && maintenant - v.attentePays.t < 180000) {
@@ -475,7 +476,7 @@ function surCommentaire(u, texte) {
     v.attentePays = null;
     ajouterFile(v, raison, false);
     toast(`${imgDrapeau(code, 48, 36)}<span><b>${esc(v.nom)}</b> a donné son pays : retour dans la file</span>`);
-    return;
+    return 'retour dans la file ✔';
   }
   if (v.entree || maintenant - v.dernier < R.rejouer * 1000) {
     if (code && v.entree && v.entree !== courant && v.entree.pays !== code) { v.entree.pays = code; majFile(); }
@@ -483,15 +484,16 @@ function surCommentaire(u, texte) {
     if (code && maintenant - v.chant > 10000) { v.chant = maintenant; ajouterPoints(code, 1, false); }
     // Il répond au coach après son verdict : Dédé a de la répartie
     if (!v.entree && !repartie(v, texte) && code) attenteRejouer(v, maintenant);
-    return;
+    return v.entree ? 'déjà dans la file' : 'vient de passer : attend pour rejouer';
   }
   // Il interpelle le coach sans écrire de pays : répartie au lieu d'une candidature
-  if (!code && repartie(v, texte)) return;
+  if (!code && repartie(v, texte)) return 'répartie de Dédé';
   if (!code) {
     // Pas de pays dans ce message : on ne reprend pas un ancien pays ; on ne prend que les vraies phrases, quand la file est courte
-    if (texte.trim().length < 15 || file.length > 4) return;
+    if (texte.trim().length < 15 || file.length > 4) return 'pas de pays (message trop court)';
   }
   ajouterFile(v, texte, false, code || null);
+  return code ? 'dans la file ✔ ' + PAR_CODE[code] : 'dans la file ✔ (sans pays)';
 }
 // Il réécrit son pays alors qu'il vient de passer : on lui dit quand il pourra rejouer (pour qu'il reste)
 let dernierToastRejouer = 0;
@@ -933,7 +935,8 @@ async function traiter(e) {
   $('b-qui').textContent = R.nom + ' lit la fiche de ' + e.nom;
   $('b-texte').textContent = '…';
   await attendre(700);
-  const appele = await direMicro(texteAppel(e), true);
+  const [appel, ...suite] = morceauxAppel(e);
+  const appele = await direMicro(appel, true, suite);
   if (appele) await attendre(250);
   else if (R.lire && e.raison && !e.grossier) await parler(lecture(e), !voixIAPrete(), 'lit');
   else await attendre(1600);
@@ -1555,29 +1558,50 @@ function raisonDite(r) {
   if (t.length > 110) t = t.slice(0, 110).replace(/\s+\S*$/, '') + '…';
   return t;
 }
-function texteAppel(e) {
+// L'appel du joueur : une phrase courte (prête vite), puis sa candidature lue en petits bouts.
+// Sur une tablette lente, une longue phrase d'un coup mettait trop de temps à être fabriquée : rien n'était lu.
+function decouper(t) {
+  const out = [];
+  for (let p of t.match(/[^.!?…]+[.!?…]*/g) || [t]) {
+    p = p.trim();
+    while (p.length > 75) { const i = p.lastIndexOf(' ', 60); const k = i > 20 ? i : 60; out.push(p.slice(0, k).trim()); p = p.slice(k).trim(); }
+    if (!p) continue;
+    if (out.length && out[out.length - 1].length + p.length < 60) out[out.length - 1] += ' ' + p; else out.push(p);
+  }
+  return out;
+}
+function morceauxAppel(e) {
   const nm = nomMicro(e);
-  if (!nm) return '';
-  let t = `Joueur suivant : ${nm}` + (e.pays ? `. ${PAR_CODE[e.pays]} !` : ' !');
-  if (R.lire && e.raison && !e.grossier) { const r = raisonDite(e.raison); if (r) t += ` Sa candidature : ${r}`; }
-  return t;
+  const appel = (nm ? `Joueur suivant : ${nm}` : 'Joueur suivant') + (e.pays ? `. ${PAR_CODE[e.pays]} !` : ' !');
+  const r = R.lire && e.raison && !e.grossier ? raisonDite(e.raison) : '';
+  // Il n'a écrit que son pays : pas besoin de le relire
+  const lecture = r && motsHorsPays(r) > 0 ? decouper('Sa candidature : ' + r) : [];
+  return [appel, ...lecture];
 }
 function prechargerMicro(e) {
   if (!speakerActif()) return;
-  if (e) { const t = texteAppel(e); if (t) SPEAKER.preparer(t).catch(() => {}); }
+  if (e) for (const t of morceauxAppel(e)) SPEAKER.preparer(t).catch(() => {});
   for (const a of annonces.slice(0, 2)) if (a && a.micro) SPEAKER.preparer(a.micro).catch(() => {});
 }
-// Joue l'annonce si elle est prête à temps ; sinon on passe (Dédé dira le prénom s'il le connaît)
-async function direMicro(texte, gong) {
+// Joue l'annonce si elle est prête à temps ; sinon on passe (Dédé dira le prénom s'il le connaît).
+// suite : d'autres bouts à dire juste après (chacun est fabriqué pendant que le précédent est joué)
+async function direMicro(texte, gong, suite) {
   if (!texte || !speakerActif()) return false;
   let pcm = null;
-  try { pcm = await Promise.race([SPEAKER.preparer(texte), attendre(4500).then(() => null)]); } catch (e) { pcm = null; }
+  try { pcm = await Promise.race([SPEAKER.preparer(texte), attendre(6000).then(() => null)]); } catch (e) { pcm = null; }
   if (!pcm) return false;
+  (suite || []).forEach(t => SPEAKER.preparer(t).catch(() => {}));
   const m = $('micro');
-  m.querySelector('span').textContent = texte.replace(/ Sa candidature : .*/, '');
+  m.querySelector('span').textContent = texte;
   m.classList.add('on');
   if (gong) { son('gong'); await attendre(650); }
   try { await SPEAKER.jouer(pcm, AC); } catch (e) { /* rien */ }
+  for (const t of suite || []) {
+    let p = null;
+    try { p = await Promise.race([SPEAKER.preparer(t), attendre(9000).then(() => null)]); } catch (e) { p = null; }
+    if (!p) break;
+    try { await SPEAKER.jouer(p, AC); } catch (e) { /* rien */ }
+  }
   m.classList.remove('on');
   return true;
 }
@@ -1717,6 +1741,24 @@ const TYPES = {
   WebcastChatMessage: 'chat', WebcastGiftMessage: 'gift', WebcastLikeMessage: 'like', WebcastMemberMessage: 'member',
   WebcastSubNotifyMessage: 'subscribe', WebcastRoomUserSeqMessage: 'roomUser', roomUserSeq: 'roomUser'
 };
+// Journal des messages reçus (dans les réglages) : pour vérifier que tout le monde arrive bien jusqu'au jeu
+const JOURNAL = [], TYPES_RECUS = {};
+function noter(type, d, res) {
+  const u = (d && (d.user || d)) || {};
+  const qui = String(u.nickname || u.uniqueId || u.userId || '?').slice(0, 28);
+  const txt = type === 'chat' ? String(d.comment || d.content || '') : type === 'gift' ? String(d.giftName || (d.giftDetails || {}).giftName || 'cadeau') : '';
+  JOURNAL.unshift({ h: new Date().toLocaleTimeString('fr-FR'), type, qui, txt: txt.slice(0, 60), res: res || '' });
+  if (JOURNAL.length > 40) JOURNAL.pop();
+  if ($('reglages').classList.contains('on')) majJournal();
+}
+const NOMS_TYPES = { chat: 'commentaire', member: 'arrivée', gift: 'cadeau', follow: 'abonné', share: 'partage', subscribe: 'abonnement' };
+function majJournal() {
+  const el = $('r-journal');
+  if (!el) return;
+  const types = Object.entries(TYPES_RECUS).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${NOMS_TYPES[t] || t} ×${n}`).join(' · ');
+  el.textContent = (types ? 'Reçu : ' + types + '\n\n' : '') + (JOURNAL.length ? JOURNAL.map(j =>
+    `${j.h}  ${NOMS_TYPES[j.type] || j.type} · ${j.qui}${j.txt ? ' : « ' + j.txt + ' »' : ''}${j.res ? '\n        → ' + j.res : ''}`).join('\n') : 'Rien reçu pour l\'instant.');
+}
 function recevoirBrut(o) {
   if (!o) return;
   if (Array.isArray(o)) { o.forEach(recevoirBrut); return; }
@@ -1733,6 +1775,9 @@ function recevoirBrut(o) {
   }
   if (!type) return;
   recus++;
+  TYPES_RECUS[type] = (TYPES_RECUS[type] || 0) + 1;
+  // Tout ce qui n'est ni un like ni le compteur de spectateurs est noté (un commentaire est noté avec ce que le jeu en a fait)
+  if (type !== 'chat' && type !== 'like' && type !== 'roomUser' && (NOMS_TYPES[type] || /chat|comment|emote/i.test(type))) noter(type, d);
   recevoir(type, d);
 }
 
@@ -1854,7 +1899,7 @@ $('reglages').addEventListener('change', e => {
   if (adresseLive() !== ancien) reconnecter();
   $('b-qui').textContent = R.nom + ' · sélectionneur';
 });
-$('engrenage').addEventListener('click', () => { remplirReglages(); chargerVoix(); $('reglages').classList.add('on'); });
+$('engrenage').addEventListener('click', () => { remplirReglages(); chargerVoix(); majJournal(); $('reglages').classList.add('on'); });
 $('r-fermer').addEventListener('click', () => $('reglages').classList.remove('on'));
 $('r-essai').addEventListener('click', async () => {
   sonActif = true; lireReglages(); son('sifflet');

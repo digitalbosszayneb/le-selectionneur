@@ -296,6 +296,7 @@ body.live-fini #file,body.live-fini #plus,body.live-fini #objectif,body.live-fin
 body.souris #engrenage,#engrenage:focus-visible{opacity:.9}
 #reglages{position:fixed;top:0;right:0;height:100%;width:min(440px,100vw);background:#fff;color:#16161d;overflow:auto;padding:20px 22px 40px;z-index:30;transform:translateX(105%);transition:transform .3s;font:16px/1.45 Rubik,Arial,sans-serif;box-shadow:-10px 0 30px #0006}
 #reglages.on{transform:none}
+#reglages .journal{font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#f1f3f8;border:1px solid #dde;border-radius:10px;padding:8px 10px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 #reglages h2{font:800 24px Rubik,Arial,sans-serif;margin:0 0 4px}
 #reglages h3{font:800 17px Rubik,Arial,sans-serif;margin:22px 0 8px;color:#c1121f}
 #reglages label{display:block;margin:10px 0 4px;font-weight:700}
@@ -519,6 +520,10 @@ body.paysage #reaction{left:540px}
   <button id="r-reprendre" class="fin doux" type="button" hidden>Reprendre le jeu</button>
   <p id="r-fin-etat" class="aide"></p>
 
+  <h3>Messages reçus</h3>
+  <p class="aide">Ce qui arrive vraiment dans le jeu, et ce que Dédé en a fait. Si un commentaire n'apparaît pas ici, c'est que TikTok ne l'a pas envoyé.</p>
+  <div id="r-journal" class="journal">Rien reçu pour l'instant.</div>
+
   <h3>Connexion au live</h3>
   <label for="r-source">D'où viennent le chat et les cadeaux ?</label>
   <select id="r-source">
@@ -617,11 +622,11 @@ body.paysage #reaction{left:540px}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12181238"></script>
-<script src="repliques.js?v=12181238"></script>
+<script src="pays.js?v=12181244"></script>
+<script src="repliques.js?v=12181244"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12181238" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12181238" onerror="void 0"></script>
-<script src="jeu.js?v=12181238"></script>
+<script src="voix/voix.js?v=12181244" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12181244" onerror="void 0"></script>
+<script src="jeu.js?v=12181244"></script>
 </body>
 </html>
