@@ -458,6 +458,7 @@ function recevoir(ev, d) {
   else if (ev === 'share') surPartage(lireUser(d));
   else if (ev === 'subscribe') surCadeauSimple(lireUser(d), 'un abonnement', 100);
   else if (ev === 'member') surArrivee(lireUser(d));
+  else if (ev === 'roomUser') surSpectateurs(Number(d.viewerCount ?? d.totalUser ?? d.total) || 0);
 }
 let dernierClash = 0;
 function surCommentaire(u, texte) {
@@ -753,6 +754,23 @@ function cartonRouge(v, nomCadeau) {
   toast(`${imgDrapeau(code, 48, 36)}<span><b>${esc(PAR_CODE[code])}</b> suspendu 60 s · un cadeau de 99 fait appel</span>`, 'rouge');
   annonces.push({ t: `Carton rouge pour ${PAR_CODE[code]} ! Suspendu une minute. Merci ${parle} pour ${nomCadeau} !`, crie: true, expr: 'crie', qui: v, micro: `Carton rouge pour : ${PAR_CODE[code]} !` + (nomMicro(v) ? ` Offert par ${nomMicro(v)} !` : '') });
 }
+// Nombre de spectateurs : l'objectif de likes s'adapte aux petits lives, et le speaker fête le stade qui se remplit
+let spectateurs = 0, recordSpect = 0, dernierPalier = 0;
+const PALIERS = [5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1000];
+function surSpectateurs(n) {
+  if (!n || DEMO) return;
+  spectateurs = n;
+  const cible = Math.min(R.likes, Math.max(200, Math.round(n * 80 / 50) * 50));
+  if (objectif > cible && likes < cible) { objectif = cible; majObjectif(); }
+  const palier = PALIERS.filter(p => n >= p).pop();
+  if (!palier || palier <= recordSpect || finLive === 2) return;
+  recordSpect = palier;
+  if (Date.now() - dernierPalier < 45000 || annonces.length > 1) return;
+  dernierPalier = Date.now();
+  toast(`<span>🏟️ Le stade se remplit : <b>${palier} supporters</b> !</span>`, 'suivi');
+  annonces.push({ t: `Le stade se remplit ! On est déjà ${palier} ! Écrivez votre pays, je vous attends !`, expr: 'content',
+    micro: `Mesdames et messieurs, le stade se remplit ! Déjà ${palier} supporters ! Écrivez votre pays !` });
+}
 function surLikes(n) {
   likes += n;
   if (likes >= objectif) {
@@ -1025,6 +1043,7 @@ async function traiter(e) {
   const voix = parler(x.reponse, false, tonVerdict(x), 'verdict', appele ? {} : { qui: e });
   await attendre(900);
   tamponner(admis);
+  montrerVerdict(admis, e);
   if (admis) {
     J.admis++;
     if (e.pays) ajouterPoints(e.pays, 10);
@@ -1140,6 +1159,21 @@ function majPasseport(e) {
   $('p-type').textContent = 'FICHE JOUEUR · N° ' + numero(e);
   $('p-nom').textContent = e.nom;
   $('p-raison').textContent = e.grossier ? '« Message censuré par l\'arbitre »' : e.raison ? '« ' + e.raison + ' »' : e.vip ? '« Titulaire grâce à son cadeau »' : '« … »';
+}
+// Tablette : un grand bandeau sur la pelouse, lisible même sur un petit écran de téléphone
+let verdictT = 0;
+function montrerVerdict(admis, e) {
+  const v = $('verdict');
+  if (!v || !enPaysage()) return;
+  v.className = admis ? 'admis' : 'refoule';
+  $('v-drapeau').style.display = e.pays ? '' : 'none';
+  if (e.pays) $('v-drapeau').src = drapeau(e.pays);
+  $('v-mot').textContent = admis ? 'SÉLECTIONNÉ' : 'RECALÉ';
+  $('v-nom').textContent = e.nom;
+  void v.offsetWidth;
+  v.classList.add('on');
+  clearTimeout(verdictT);
+  verdictT = setTimeout(() => v.classList.remove('on'), 2800);
 }
 function tamponner(admis) {
   const t = $('tampon');

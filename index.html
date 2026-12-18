@@ -368,6 +368,14 @@ body.paysage #passeport{top:calc(var(--ex,0px) + 600px);transition:opacity .35s,
 body.paysage #passeport.vide{opacity:0;transform:translateY(50px) scale(.95)}
 body.paysage #suivant{top:calc(var(--ex,0px) + 884px);transition:opacity .35s}
 body.paysage #suivant.vide{opacity:0}
+#verdict{display:none}
+body.paysage #verdict{display:flex;left:0;width:2160px;top:calc(var(--ex,0px) + 890px);height:170px;align-items:center;justify-content:center;gap:34px;z-index:6;color:#fff;
+  background:#18904a;box-shadow:0 10px 0 #0006,0 -6px 0 #fff3 inset;transform:scaleY(0);transition:transform .3s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+body.paysage #verdict.refoule{background:#c1121f}
+body.paysage #verdict.on{transform:none}
+#verdict img{width:150px;height:112px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 5px #fff;flex:none}
+#v-mot{font:120px/1 Bungee,Impact,sans-serif;text-shadow:0 7px 0 #0005;white-space:nowrap}
+#v-nom{font:800 70px/1 Rubik,Arial,sans-serif;max-width:700px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95}
 </style>
 </head>
 <body>
@@ -513,6 +521,7 @@ body.paysage #suivant.vide{opacity:0}
   <div id="defi"></div>
 
   <div id="mega"><img id="m-drapeau" alt=""><div><div id="m-titre">MERCATO</div><div id="m-texte"></div></div></div>
+  <div id="verdict"><img id="v-drapeau" alt=""><span id="v-mot"></span><span id="v-nom"></span></div>
   <div id="annonce"><img id="a-drapeau" alt=""><div><div id="a-titre"></div><div id="a-texte"></div></div></div>
   <div id="fin"><div id="f-titre">Fin du live</div><div id="f-champion"></div><div id="f-top"></div><div id="f-stats"></div><div id="f-abo">➕ Abonne-toi pour le prochain live !</div></div>
   <div id="coupe"><div id="c-titre">🏆 Coupe du jour</div><div id="c-liste"></div><div id="c-pied"></div></div>
@@ -635,11 +644,11 @@ body.paysage #suivant.vide{opacity:0}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12181328"></script>
-<script src="repliques.js?v=12181328"></script>
+<script src="pays.js?v=12181351"></script>
+<script src="repliques.js?v=12181351"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12181328" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12181328" onerror="void 0"></script>
-<script src="jeu.js?v=12181328"></script>
+<script src="voix/voix.js?v=12181351" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12181351" onerror="void 0"></script>
+<script src="jeu.js?v=12181351"></script>
 </body>
 </html>
