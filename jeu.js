@@ -466,6 +466,7 @@ function surCommentaire(u, texte) {
   const v = spect(u);
   if (finLive === 2) { vestiaireFerme(v); return 'live terminé'; }
   const code = trouverPays(texte);
+  if (quiz && code === quiz.code && !grossier(texte)) { quizGagne(v); return 'quiz drapeau gagné ✔'; }
   if (code) v.pays = code;
   const maintenant = Date.now();
   if (grossier(texte)) { clasher(v); return 'gros mot : clash'; }
@@ -862,6 +863,68 @@ function verdictPour(e, olaActive) {
 }
 
 // ---------- Déroulement ----------
+// ---------- Quiz drapeau ----------
+// Quand le live est calme : un drapeau à deviner. Le premier qui écrit le bon pays gagne 10 points pour son équipe.
+// Ça fait commenter les gens qui passent (et TikTok montre davantage un live où ça commente).
+const QUIZ_PAYS = ['br', 'jp', 'ca', 'it', 'de', 'es', 'pt', 'ar', 'mx', 'us', 'gb', 'fr', 'be', 'nl', 'ch', 'se', 'no', 'dk', 'fi', 'gr', 'tr',
+  'ma', 'dz', 'tn', 'eg', 'sn', 'ci', 'cm', 'ng', 'gh', 'za', 'ke', 'et', 'cd', 'ml', 'kr', 'cn', 'in', 'pk', 'sa', 'qa', 'lb', 'ps', 'ir', 'iq',
+  'ru', 'ua', 'pl', 'hr', 'rs', 'al', 'co', 'uy', 'cl', 'pe', 've', 'jm', 'cu', 'ht', 'au', 'vn', 'th', 'ph', 'bd', 'np', 'kz', 'ga', 'bf', 'mr', 'km', 'cv', 'ao']
+  .filter(c => PAR_CODE[c]);
+let quiz = null, quizAffiche = false, dernierQuiz = Date.now();
+const QUIZ_RECENTS = [];
+function lancerQuiz() {
+  const choix = QUIZ_PAYS.filter(c => !QUIZ_RECENTS.includes(c));
+  const code = tirer(choix.length ? choix : QUIZ_PAYS);
+  QUIZ_RECENTS.push(code); if (QUIZ_RECENTS.length > 25) QUIZ_RECENTS.shift();
+  quiz = { code, t: Date.now() };
+  dernierQuiz = Date.now();
+  const page = $('page');
+  $('tampon').className = '';
+  page.classList.remove('est-vip', 'ouvert');
+  $('passeport').classList.remove('vide');
+  $('p-drapeau').style.visibility = 'visible';
+  $('p-drapeau').src = drapeau(code);
+  $('p-pays').textContent = '? ? ?';
+  $('p-type').textContent = 'QUIZ DRAPEAU 🧠';
+  $('p-nom').textContent = 'Quel est ce pays ?';
+  $('p-raison').textContent = 'Le premier qui trouve gagne 10 points. Écris-le en commentaire 👇';
+  quizAffiche = true;
+  son('sifflet');
+  annonces.push({ t: 'Quiz drapeau ! Quel est ce pays ? Le premier qui trouve gagne 10 points pour son équipe !', expr: 'content',
+    micro: 'Quiz drapeau ! Quel est ce pays ? Le premier qui trouve gagne dix points !' });
+}
+function finQuiz(apres) {
+  setTimeout(() => { if (quizAffiche && !quiz) majPasseport(null); }, apres);
+}
+function quizGagne(v) {
+  const code = quiz.code;
+  quiz = null;
+  dernierQuiz = Date.now();
+  const parle = pseudoParle(v.nom, v.id), nm = nomMicro(v);
+  $('p-pays').textContent = PAR_CODE[code];
+  $('p-type').textContent = 'QUIZ DRAPEAU · TROUVÉ !';
+  $('p-nom').textContent = v.nom;
+  $('p-raison').textContent = v.pays ? `+10 points pour ${PAR_CODE[v.pays]} !` : 'Écris ton pays pour encaisser tes 10 points !';
+  const t = $('tampon');
+  t.className = ''; t.textContent = 'TROUVÉ'; void t.offsetWidth; t.className = 'admis frappe';
+  son('tampon'); confettis(50);
+  if (v.pays) { ajouterPoints(v.pays, 10); sauverJour(); } else mettreEnReserve(v, 10);
+  annonces.push({ t: `Bravo ${parle} ! C'était ${PAR_CODE[code]} ! ` + (v.pays ? `10 points pour ${PAR_CODE[v.pays]} !` : 'Écris ton pays pour encaisser tes 10 points !'),
+    expr: 'joie', qui: v, micro: `Bravo${nm ? ' ' + nm : ''} ! C'était : ${PAR_CODE[code]} !` });
+  finQuiz(9000);
+}
+function quizRate() {
+  const code = quiz.code;
+  quiz = null;
+  dernierQuiz = Date.now();
+  $('p-pays').textContent = PAR_CODE[code];
+  $('p-type').textContent = 'QUIZ DRAPEAU';
+  $('p-nom').textContent = 'Personne ?';
+  $('p-raison').textContent = `C'était ${PAR_CODE[code]} ! Prochain quiz dans un moment…`;
+  annonces.push({ t: `Personne ? C'était ${PAR_CODE[code]} ! Écrivez votre pays en attendant le prochain quiz !`, expr: 'fache',
+    micro: `Personne n'a trouvé ! C'était : ${PAR_CODE[code]} !` });
+  finQuiz(7000);
+}
 async function boucle() {
   let calme = 0;
   for (;;) {
@@ -896,8 +959,10 @@ async function boucle() {
     const e = file.shift();
     if (!e) {
       calme++;
-      if (calme === 1) majPasseport(null);
-      if (calme % 22 === 8) {
+      if (calme === 1 && !quizAffiche) majPasseport(null);
+      if (quiz && Date.now() - quiz.t > 45000) quizRate();
+      else if (!quiz && calme >= 20 && finLive === 0 && Date.now() - dernierQuiz > 75000) { lancerQuiz(); continue; }
+      if (calme % 22 === 8 && !quiz) {
         let t = tirer(REPLIQUES.attente);
         const cap = capitaine();
         let mic = '';
@@ -917,6 +982,7 @@ async function boucle() {
 const lecture = e => e.parle + ' : ' + e.raison;
 const tonVerdict = x => x.verdict === 'admis' ? 'content' : x.ton === 'crie' ? 'crie' : 'fache';
 async function traiter(e) {
+  if (quiz) { toast(`${imgDrapeau(quiz.code, 48, 36)}<span>Quiz drapeau : c'était <b>${esc(PAR_CODE[quiz.code])}</b></span>`); quiz = null; }
   courant = e;
   const susp = !e.vip && suspendu(e.pays);
   const olaActive = !susp && !e.vip && olaReste > 0;
@@ -1055,6 +1121,7 @@ function majObjectif() {
   $('o-rempli').style.width = Math.min(100, likes / objectif * 100) + '%';
 }
 function majPasseport(e) {
+  quizAffiche = false;
   const page = $('page');
   $('tampon').className = '';
   page.classList.toggle('est-vip', !!(e && e.vip));
