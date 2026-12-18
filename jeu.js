@@ -75,8 +75,10 @@ function variantes(t) {
 // Codes à 2 lettres qu'on ne reconnaît pas seuls (« re » veut souvent dire « re-bonjour »)
 const SANS_CODE = new Set(['re', 'gp', 'gf', 'yt', 'mq', 'pf']);
 // Fautes de frappe : un mot de 7 lettres ou plus à une lettre près d'un pays (« algerei », « senagal »)
+const arabe = t => String(t).replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا');
+const ARABE = (window.PAYS_ARABE || []).flatMap(([code, mots]) => mots.split('|').map(m => [arabe(m), code])).sort((a, b) => b[0].length - a[0].length);
 const LONGS = [...INDEX].filter(([k]) => !k.includes(' ') && k.length >= 7 && !/[0-9+]/.test(k));
-const PAS_DES_PAYS = new Set(['malaise', 'malaises']);
+const PAS_DES_PAYS = new Set(['malaise', 'malaises', 'maghrib']);
 function aUneLettrePres(a, b) {
   if (a === b) return true;
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -99,7 +101,7 @@ function trouverPays(texte) {
   }
   if (/\u{1F3F4}\u{E0067}\u{E0062}/u.test(texte)) return 'gb';
   const n = norm(texte);
-  if (!n) return null;
+  if (!n && !/[\u0600-\u06FF]/.test(texte)) return null;
   if (/^[a-z]{2}$/.test(n) && PAR_CODE[n] && !SANS_CODE.has(n)) return n;
   const mots = n.split(' ');
   for (let i = 0; i < mots.length; i++) {
@@ -109,6 +111,7 @@ function trouverPays(texte) {
     }
     for (const v of variantes(mots[i])) if (INDEX.has(v)) return INDEX.get(v);
   }
+  if (/[\u0600-\u06FF]/.test(texte)) { const t = arabe(texte); for (const [k, code] of ARABE) if (t.includes(k)) return code; }
   for (const w of mots) {
     if (w.length < 7 || /[0-9]/.test(w) || PAS_DES_PAYS.has(w)) continue;
     for (const [k, code] of LONGS) if (aUneLettrePres(w, k)) return code;
@@ -474,7 +477,7 @@ function surCommentaire(u, texte) {
     // Les supporters : écrire son pays rapporte 1 point (une fois toutes les 10 s)
     if (code && maintenant - v.chant > 10000) { v.chant = maintenant; ajouterPoints(code, 1, false); }
     // Il répond au coach après son verdict : Dédé a de la répartie
-    if (!v.entree) repartie(v, texte);
+    if (!v.entree && !repartie(v, texte) && code) attenteRejouer(v, maintenant);
     return;
   }
   // Il interpelle le coach sans écrire de pays : répartie au lieu d'une candidature
@@ -484,6 +487,14 @@ function surCommentaire(u, texte) {
     if (texte.trim().length < 15 || file.length > 4) return;
   }
   ajouterFile(v, texte, false);
+}
+// Il réécrit son pays alors qu'il vient de passer : on lui dit quand il pourra rejouer (pour qu'il reste)
+let dernierToastRejouer = 0;
+function attenteRejouer(v, maintenant) {
+  const reste = Math.ceil((R.rejouer * 1000 - (maintenant - v.dernier)) / 1000);
+  if (reste < 3 || maintenant - (v.toastRejouer || 0) < 30000 || maintenant - dernierToastRejouer < 3000) return;
+  v.toastRejouer = maintenant; dernierToastRejouer = maintenant;
+  toast(`<span>⏳ <b>${esc(v.nom)}</b> déjà passé : tu rejoues dans ${reste} s</span>`, 'suivi');
 }
 // Gros mots : le message est censuré, la personne passe vite devant Dédé et se fait recaler en mode clash
 function clasher(v) {
