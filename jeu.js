@@ -118,6 +118,18 @@ function trouverPays(texte) {
   }
   return null;
 }
+// Tous les pays cités dans un message (pour savoir si un joueur cite aussi son équipe)
+function tousLesPays(texte) {
+  const s = new Set();
+  const c1 = trouverPays(texte); if (c1) s.add(c1);
+  for (const m of texte.matchAll(/[\u{1F1E6}-\u{1F1FF}]{2}/gu)) { const c = String.fromCharCode(...[...m[0]].map(x => x.codePointAt(0) - 0x1F1E6 + 97)); if (PAR_CODE[c]) s.add(c); }
+  const mots = norm(texte).split(' ');
+  for (let i = 0; i < mots.length; i++) {
+    for (let L = Math.min(MAXMOTS, mots.length - i); L >= 2; L--) { const k = mots.slice(i, i + L).join(' '); if (INDEX.has(k)) s.add(INDEX.get(k)); }
+    for (const v of variantes(mots[i])) if (INDEX.has(v)) s.add(INDEX.get(v));
+  }
+  return s;
+}
 // Nombre de mots du message qui ne sont pas le pays lui-même
 function motsHorsPays(texte) {
   const mots = norm(texte).split(' ').filter(Boolean);
@@ -445,12 +457,18 @@ function surCommentaire(u, texte) {
   if (!propre(texte) || ignore(texte)) return 'filtré (lien ou mot interdit)';
   const v = spect(u);
   if (finLive === 2) { vestiaireFerme(v); return 'live terminé'; }
-  const code = trouverPays(texte);
+  let code = trouverPays(texte);
   if (quiz && code === quiz.code && !grossier(texte)) { quizGagne(v); return 'quiz drapeau gagné ✔'; }
   // Pendant le quiz (et juste après), un message qui n'est qu'un nom de pays est une réponse au quiz, pas une candidature
   if (code && !grossier(texte) && estReponseQuiz(texte)) {
     if (quiz) { quizMauvaise(v, code); return 'quiz : mauvaise réponse'; }
     if (quizFini && Date.now() - quizFini.t < 20000 && code === quizFini.code) { quizTropTard(v); return 'quiz : trop tard'; }
+  }
+  // Un joueur = une équipe pour tout le live : son premier pays reste le sien (et les points du quiz aussi)
+  if (code && v.pays && code !== v.pays) {
+    if (tousLesPays(texte).has(v.pays)) code = v.pays; // il cite aussi son équipe : c'est bon
+    else if (!grossier(texte)) { transfertRefuse(v, code); return 'autre pays : reste avec ' + PAR_CODE[v.pays]; }
+    else code = v.pays;
   }
   if (code) v.pays = code;
   const maintenant = Date.now();
@@ -480,6 +498,17 @@ function surCommentaire(u, texte) {
   }
   ajouterFile(v, texte, false, code || null);
   return code ? 'dans la file ✔ ' + PAR_CODE[code] : 'dans la file ✔ (sans pays)';
+}
+// Il écrit un autre pays que son équipe : pas de changement d'équipe pendant le live
+let dernierTransfert = 0;
+function transfertRefuse(v, autre) {
+  const maintenant = Date.now();
+  if (autre === 'ps' || maintenant - (v.transfert || 0) < 60000) return; // un message pour la Palestine : pas de remarque
+  v.transfert = maintenant;
+  toast(`${imgDrapeau(v.pays, 48, 36)}<span><b>${esc(v.nom)}</b> · équipe : ${esc(PAR_CODE[v.pays])} (une seule par live)</span>`, 'suivi');
+  if (maintenant - dernierTransfert < 12000 || annonces.length >= 2 || !REPLIQUES.transfert) return;
+  dernierTransfert = maintenant;
+  annonces.push({ t: remplir(tirer(REPLIQUES.transfert), pseudoParle(v.nom, v.id), v.pays), expr: 'fache', qui: v });
 }
 // Il réécrit son pays alors qu'il vient de passer : on lui dit quand il pourra rejouer (pour qu'il reste)
 let dernierToastRejouer = 0;
@@ -1262,6 +1291,7 @@ const CONSIGNES = [
   'Écris ton pays + pourquoi tu mérites ta place',
   'Sélectionné = 10 points pour ton pays',
   'Le pays avec le plus de points gagne le match',
+  'Un joueur = un seul pays pour tout le live',
   'Écris ton pays pour encourager : +1 point',
   'Quiz drapeau : trouve le pays = 10 points',
   'Dédé est sévère : sois drôle pour le convaincre 😤'
@@ -2086,5 +2116,5 @@ etat(DEMO ? 'mode démo' : 'en attente', DEMO);
 if (DEMO) lancer();
 
 // Pour les tests
-window.SELECTION = { finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive };
+window.SELECTION = { quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive };
 }

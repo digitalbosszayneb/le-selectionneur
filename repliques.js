@@ -137,6 +137,13 @@ window.REPLIQUES = {
     'Ooh, un cadeau de {p} ! Merci beaucoup !',
     'Merci {p}, t\'es un vrai supporter !'
   ],
+  // Il écrit un autre pays que son équipe : une seule équipe par live
+  transfert: [
+    '{p}, tu as déjà signé ! Ton équipe : {pays}. Pas de transfert en plein live.',
+    'Holà {p} ! Ton maillot : {pays}. Tu le gardes jusqu\'à la fin.',
+    '{p}, on ne change pas d\'équipe comme de chaussettes ! Ton équipe : {pays}.',
+    'Le mercato est fermé, {p}. Équipe : {pays}, point final.'
+  ],
   merciFollowSansPays: [
     'Merci {p} pour le follow ! Écris ton pays en commentaire pour rejoindre la sélection !',
     '{p} nous suit, merci ! Écris ton pays et viens tenter ta chance !'
