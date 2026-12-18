@@ -145,13 +145,10 @@ window.REPLIQUES = {
   ],
   // Quand personne n'attend (avec un coup de sifflet de temps en temps)
   attente: [
-    'Personne ? Écrivez votre pays et pourquoi vous méritez votre place !',
     'Le mercato est ouvert. Votre pays et votre raison en commentaire !',
-    'Je m\'ennuie… Il me faut des joueurs !',
     'Une rose et tu deviens titulaire, direct devant tout le monde.',
     'Quel pays va gagner le match ? Écrivez le vôtre !',
     'Recalé tout à l\'heure ? Une rose, et je revois la VAR.',
-    'On se réveille ! Votre pays en commentaire, et vite !',
     'Qui veut se faire recaler ? Écrivez votre pays !',
     '30 pièces et je danse. Je préviens, je danse très mal.',
     '99 pièces, et tout ton pays est sélectionné d\'un coup. Même les nuls !',

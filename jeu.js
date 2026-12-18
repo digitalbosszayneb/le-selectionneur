@@ -2006,7 +2006,7 @@ function remplirReglages() {
   $('r-source').value = R.source; $('r-pseudo').value = R.pseudo; $('r-clelive').value = R.cleLive;
   $('r-voixia').checked = R.voixIA; $('r-clevoix').value = R.cleVoix; $('r-voixid').value = R.voixId; $('r-modelevoix').value = R.modeleVoix;
   montrerBlocs();
-  $('r-voix').checked = R.voix; $('r-voixdede').checked = R.voixDede; $('r-speaker').checked = R.speaker !== false; $('r-lire').checked = R.lire; $('r-vitesse').value = R.vitesse; $('r-sons').checked = R.sons;
+  $('r-voix').checked = R.voix; $('r-voixdede').checked = R.voixDede; $('r-speaker').checked = R.speaker !== false; $('r-lire').checked = R.lire; $('r-vitesse').value = R.vitesse; $('r-sons').checked = R.sons; $('r-ambiance').checked = R.ambiance !== false;
   $('r-cle').value = R.cle; $('r-modele').value = R.modele; $('r-nom').value = R.nom; $('r-manche').value = R.manche;
   $('r-likes').value = R.likes; $('r-rejouer').value = R.rejouer; $('r-taux').value = R.taux;
 }
@@ -2020,7 +2020,7 @@ function lireReglages() {
   R.voixId = $('r-voixid').value.trim();
   R.modeleVoix = $('r-modelevoix').value;
   if (R.voixIA) { voixIAPause = 0; voixRapide = false; }
-  R.voix = $('r-voix').checked; R.voixDede = $('r-voixdede').checked; R.speaker = $('r-speaker').checked; R.lire = $('r-lire').checked; R.sons = $('r-sons').checked;
+  R.voix = $('r-voix').checked; R.voixDede = $('r-voixdede').checked; R.speaker = $('r-speaker').checked; R.lire = $('r-lire').checked; R.sons = $('r-sons').checked; R.ambiance = $('r-ambiance').checked; if (lance) { if (R.ambiance && R.sons) lancerAmbiance(); else couperAmbiance(); }
   R.vitesse = Math.min(1.6, Math.max(0.6, Number($('r-vitesse').value) || 1.05));
   R.voixNom = $('r-voixnom').value;
   R.cle = $('r-cle').value.trim(); R.modele = $('r-modele').value;
@@ -2136,6 +2136,49 @@ function activerSon() {
   try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { /* rien */ }
   if (window.speechSynthesis) { chargerVoix(); speechSynthesis.speak(new SpeechSynthesisUtterance('')); }
 }
+// Ambiance de stade : un murmure de foule continu et bas, avec des vagues de temps en temps.
+// Un live calme sonne quand même vivant (désactivable dans les réglages).
+let ambiance = null;
+function lancerAmbiance() {
+  if (ambiance || !AC || R.ambiance === false || !R.sons) return;
+  try {
+    const n = AC.sampleRate * 6, buf = AC.createBuffer(2, n, AC.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = buf.getChannelData(c);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < n; i++) { // bruit rose
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + w * 0.099046; b1 = 0.963 * b1 + w * 0.2965164; b2 = 0.57 * b2 + w * 1.0526913;
+        d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.18;
+      }
+    }
+    const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 650; bp.Q.value = 0.45;
+    const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+    const brouhaha = AC.createGain(); brouhaha.gain.value = 1; // le « bla-bla » de la foule : un léger tremblement
+    const lfo = AC.createOscillator(), prof = AC.createGain(); lfo.frequency.value = 4.3; prof.gain.value = 0.18;
+    lfo.connect(prof).connect(brouhaha.gain);
+    const g = AC.createGain(); g.gain.value = 0.0001;
+    src.connect(bp).connect(lp).connect(brouhaha).connect(g).connect(AC.destination);
+    src.start(); lfo.start();
+    g.gain.exponentialRampToValueAtTime(0.16, AC.currentTime + 3);
+    ambiance = { src, lfo, g };
+    const vague = () => {
+      if (!ambiance) return;
+      const t = AC.currentTime, haut = 0.24 + Math.random() * 0.1;
+      g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t);
+      g.gain.linearRampToValueAtTime(haut, t + 1.4); g.gain.linearRampToValueAtTime(0.16, t + 4);
+      ambiance.t = setTimeout(vague, 7000 + Math.random() * 12000);
+    };
+    ambiance.t = setTimeout(vague, 6000);
+  } catch (e) { ambiance = null; }
+}
+function couperAmbiance() {
+  if (!ambiance) return;
+  clearTimeout(ambiance.t);
+  try { ambiance.src.stop(); ambiance.lfo.stop(); } catch (e) { /* rien */ }
+  ambiance = null;
+}
 let lance = false;
 function lancer() {
   if (lance) return;
@@ -2147,6 +2190,7 @@ function lancer() {
   if (DEMO) demoAuto();
   setInterval(tic, 1000);
   setInterval(tournerConsigne, 6000);
+  lancerAmbiance();
   boucle();
 }
 let verrou = null;
