@@ -149,11 +149,12 @@ function pseudoParle(nom, id) {
 }
 
 // ---------- État de la journée ----------
-const CLE_JOUR = 'selection.jour';
+// Le mode démo a son propre classement : ses faux spectateurs ne se mélangent jamais au vrai live
+const CLE_JOUR = DEMO ? 'selection.jour.demo' : 'selection.jour';
 const aujourdhui = () => new Date().toLocaleDateString('fr-CA');
-function jourVide() { return { date: aujourdhui(), scores: {}, admis: 0, refoules: 0, rois: {}, trophees: {}, matchs: 0 }; }
+function jourVide() { return { v: 2, date: aujourdhui(), scores: {}, admis: 0, refoules: 0, rois: {}, trophees: {}, matchs: 0 }; }
 let J = jourVide();
-try { const s = JSON.parse(localStorage.getItem(CLE_JOUR) || 'null'); if (s && s.date === J.date) J = Object.assign(jourVide(), s); } catch (e) { /* rien */ }
+try { const s = JSON.parse(localStorage.getItem(CLE_JOUR) || 'null'); if (s && s.date === J.date && s.v === 2) J = Object.assign(jourVide(), s); } catch (e) { /* rien */ }
 function sauverJour() {
   if (J.date !== aujourdhui()) J = jourVide();
   try { localStorage.setItem(CLE_JOUR, JSON.stringify(J)); } catch (e) { /* rien */ }
