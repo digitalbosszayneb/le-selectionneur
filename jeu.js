@@ -155,13 +155,16 @@ function pseudoParle(nom, id) {
 // Le mode démo a son propre classement : ses faux spectateurs ne se mélangent jamais au vrai live
 const CLE_JOUR = DEMO ? 'selection.jour.demo' : 'selection.jour';
 const aujourdhui = () => new Date().toLocaleDateString('fr-CA');
-function jourVide() { return { v: 2, date: aujourdhui(), scores: {}, admis: 0, refoules: 0, rois: {}, trophees: {}, matchs: 0 }; }
+function jourVide() { return { v: 2, date: aujourdhui(), scores: {}, admis: 0, refoules: 0, rois: {}, trophees: {}, matchs: 0, vu: Date.now(), fini: false }; }
 let J = jourVide();
-try { const s = JSON.parse(localStorage.getItem(CLE_JOUR) || 'null'); if (s && s.date === J.date && s.v === 2) J = Object.assign(jourVide(), s); } catch (e) { /* rien */ }
+// Un nouveau live repart de zéro : si le dernier a été terminé, ou s'il n'y a rien eu depuis 2 h
+try { const s = JSON.parse(localStorage.getItem(CLE_JOUR) || 'null'); if (s && s.date === J.date && s.v === 2 && !s.fini && Date.now() - (s.vu || 0) < 2 * 3600000) J = Object.assign(jourVide(), s); } catch (e) { /* rien */ }
 function sauverJour() {
   if (J.date !== aujourdhui()) J = jourVide();
+  J.vu = Date.now();
   try { localStorage.setItem(CLE_JOUR, JSON.stringify(J)); } catch (e) { /* rien */ }
 }
+setInterval(sauverJour, 60000); // garde l'heure du live à jour
 
 // ---------- Matchs ----------
 const dureeManche = () => Math.max(1, Number(R.manche) || 5) * 60000 * (DEMO ? 0.4 : 1);
@@ -365,6 +368,7 @@ function montrerFin() {
 }
 function cloturer() {
   finLive = 2; majBoutonsFin();
+  J.fini = true; sauverJour(); // le prochain live repartira de zéro
   const attendaient = file.length;
   const champ = classementCoupe()[0];
   const noms = topSupporters().map(r => nomMicro(r)).filter(Boolean);
@@ -384,6 +388,7 @@ function reprendre() {
   if (!finLive) return;
   const etaitFini = finLive === 2;
   finLive = 0;
+  J.fini = false; sauverJour();
   $('reglages').classList.remove('on');
   document.body.classList.remove('live-fini');
   majPasseport(null);
@@ -410,8 +415,8 @@ function spect(u) {
   return v;
 }
 const placeVip = () => { const i = file.findIndex(x => !x.vip); return i < 0 ? file.length : i; };
-function ajouterFile(v, raison, vip) {
-  const e = { n: ++compteurId, id: v.id, nom: v.nom, parle: pseudoParle(v.nom, v.id), pays: v.pays, raison: (raison || '').trim().slice(0, 150), vip: !!vip, t: Date.now() };
+function ajouterFile(v, raison, vip, pays) {
+  const e = { n: ++compteurId, id: v.id, nom: v.nom, parle: pseudoParle(v.nom, v.id), pays: pays === undefined ? v.pays : pays, raison: (raison || '').trim().slice(0, 150), vip: !!vip, t: Date.now() };
   if (finLive === 2) return e; // live terminé : plus personne n'entre dans la file
   v.entree = e;
   if (vip) file.splice(placeVip(), 0, e); else file.push(e);
@@ -482,11 +487,11 @@ function surCommentaire(u, texte) {
   }
   // Il interpelle le coach sans écrire de pays : répartie au lieu d'une candidature
   if (!code && repartie(v, texte)) return;
-  if (!code && !v.pays) {
-    // Pas de pays : on ne prend que les vraies phrases, quand la file est courte
+  if (!code) {
+    // Pas de pays dans ce message : on ne reprend pas un ancien pays ; on ne prend que les vraies phrases, quand la file est courte
     if (texte.trim().length < 15 || file.length > 4) return;
   }
-  ajouterFile(v, texte, false);
+  ajouterFile(v, texte, false, code || null);
 }
 // Il réécrit son pays alors qu'il vient de passer : on lui dit quand il pourra rejouer (pour qu'il reste)
 let dernierToastRejouer = 0;
