@@ -14,6 +14,16 @@ const duMoment = l => {
 const bienvenue = () => (leSoir() ? 'Bonsoir' : 'Bonjour') + ' ! Écrivez votre pays et pourquoi vous méritez votre place. Je lis tout.';
 // Avec la voix enregistrée, Dédé choisit d'abord parmi les phrases qu'il sait dire
 let AVEC_VOIX = null;
+// Une liste de phrases, réduite à celles qui ont la voix de Dédé (null s'il n'y en a aucune : on prend une autre liste)
+function avecVoix(l) {
+  if (!l || !l.length) return null;
+  try {
+    if (!window.VOIX_DEDE || !voixDedePrete()) return l;
+    if (!AVEC_VOIX) AVEC_VOIX = new Set(window.VOIX_DEDE.phrases.map(x => x[0]));
+    const ok = l.filter(x => AVEC_VOIX.has(typeof x === 'string' ? x : x && x.t));
+    return ok.length ? ok : null;
+  } catch (e) { return l; }
+}
 const tirer = l => {
   if (l && l.length > 1) l = duMoment(l);
   if (l && l.length > 1 && window.VOIX_DEDE) {
@@ -654,7 +664,9 @@ function surCadeauSimple(u, nomCadeau, diamants) {
   // « prénom, merci ! » + sa phrase sur le cadeau (les très gros cadeaux ont leur propre réaction)
   if (diamants < 199 && Date.now() - v.merci > 15000 && annonces.length < 3) {
     v.merci = Date.now();
-    annonces.push(cadeauConnu(nomCadeau) ? merciPour(v, nomCadeau) : { t: remplir(tirer(REPLIQUES.merciCadeau), parle, v.pays), expr: 'content', qui: v, micro: nomMicro(v) && `Cadeau de ${nomMicro(v)} !` });
+    // Le merci passe avant les autres annonces ; s'il arrive trop tard (Dédé occupé), on le saute
+    const m = cadeauConnu(nomCadeau) ? merciPour(v, nomCadeau) : { t: remplir(tirer(REPLIQUES.merciCadeau), parle, v.pays), expr: 'content', qui: v, micro: nomMicro(v) && `Cadeau de ${nomMicro(v)} !` };
+    annonces.unshift(Object.assign(m, { expire: Date.now() + 25000 }));
   }
   sauverJour();
 }
@@ -753,11 +765,14 @@ function verdictModele(e, olaActive) {
     if (aMot(n, th.mots) && Math.random() < 0.9) {
       const oui = Math.random() < base + (th.b || 0);
       if (oui) return r(tirer(th.oui), 'admis');
-      return r(tirer(th.non), 'refoule', Math.random() < 0.25);
+      return r(tirer(th.non), 'refoule', Math.random() < 0.5);
     }
   }
-  if (Math.random() < base) return r(tirer(Q.admis), 'admis');
-  return Math.random() < 0.35 ? r(tirer(Q.cris), 'refoule', true) : r(tirer(Q.refoule), 'refoule');
+  if (Math.random() < base) {
+    const furax = avecVoix(Q.admisFurax);
+    return furax && Math.random() < 0.4 ? r(tirer(furax), 'admis', true) : r(tirer(Q.admis), 'admis');
+  }
+  return Math.random() < 0.55 ? r(tirer(Q.cris), 'refoule', true) : r(tirer(Q.refoule), 'refoule');
 }
 let iaPause = 0;
 function verdictPour(e, olaActive) {
@@ -879,6 +894,7 @@ async function boucle() {
     if (annonces.length) {
       const a = annonces.shift();
       const o = typeof a === 'string' ? { t: a } : a;
+      if (o.expire && Date.now() > o.expire) continue; // un merci arrivé trop tard : le message à l'écran a suffi
       if (o.faire) o.faire();
       prechargerMicro();
       let opt = o;
@@ -896,8 +912,10 @@ async function boucle() {
       if (o.special === 'choc') son('choc');
       if (o.special === 'malaise') son('malaise');
       if (o.special === 'joie') { son('fanfare'); confettis(90); }
+      const tonA = o.ton || (o.crie ? 'crie' : (o.expr || 'content'));
+      const idsA = await pretAParler(o.t, tonA, null, opt);
       bulle(o.t, o.crie || o.gros);
-      await parler(o.t, false, o.ton || (o.crie ? 'crie' : (o.expr || 'content')), null, opt);
+      await parler(o.t, false, tonA, null, idsA ? Object.assign({}, opt, { ids: idsA }) : opt);
       await attendre(500);
       continue;
     }
@@ -911,9 +929,16 @@ async function boucle() {
       else if (quiz && !quiz.indice && Date.now() - quiz.t > 22000 && !annonces.length) quizIndice();
       else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000) { lancerQuiz(); continue; }
       if (calme % 12 === 6 && !quiz) {
-        let t = tirer(REPLIQUES.attente);
-        if (Math.random() < 0.4) await coupDeSifflet();
-        expression(''); bulle(t); await parler(t);
+        const coleres = avecVoix(REPLIQUES.coleres);
+        if (coleres && Math.random() < 0.5) {
+          const t = tirer(coleres), ids = await pretAParler(t, 'crie');
+          await coupDeSifflet(); son('colere'); expression('crie'); bulle(t, true);
+          await parler(t, false, 'crie', null, ids ? { ids } : undefined);
+        } else {
+          const t = tirer(REPLIQUES.attente), ids = await pretAParler(t);
+          if (Math.random() < 0.4) await coupDeSifflet();
+          expression(''); bulle(t); await parler(t, false, undefined, null, ids ? { ids } : undefined);
+        }
       }
       await attendre(1000);
       continue;
@@ -924,7 +949,7 @@ async function boucle() {
   }
 }
 const lecture = e => e.parle + ' : ' + e.raison;
-const tonVerdict = x => x.verdict === 'admis' ? 'content' : x.ton === 'crie' ? 'crie' : 'fache';
+const tonVerdict = x => x.ton === 'crie' ? 'crie' : x.verdict === 'admis' ? 'content' : 'fache';
 const FREE_PALESTINE = 'Fri Palestine !'; // écrit comme ça pour que le speaker (voix française) le dise bien
 async function traiter(e) {
   if (e.pays === 'ps' && speakerActif()) SPEAKER.preparer(FREE_PALESTINE).catch(() => {});
@@ -957,7 +982,9 @@ async function traiter(e) {
   // Recalé faute de pays : s'il écrit son pays maintenant, il repassera avec sa raison
   const sv = SPECT.get(e.id);
   if (sv) sv.attentePays = !e.pays && !e.grossier && e.raison && !admis ? { raison: e.raison, t: Date.now() } : null;
-  const crie = !admis && x.ton === 'crie';
+  const crie = x.ton === 'crie';
+  const tonV = tonVerdict(x), optV = appele ? {} : { qui: e };
+  const pret = pretAParler(x.reponse, tonV, 'verdict', optV);
   if (crie) { await coupDeSifflet(); son('colere'); }
   else {
     son('roulement');
@@ -966,9 +993,10 @@ async function traiter(e) {
     expression('fache');
     await attendre(900);
   }
-  expression(admis ? 'content' : crie ? 'crie' : 'fache');
+  optV.ids = await pret;
+  expression(crie ? 'crie' : admis ? 'content' : 'fache');
   bulle(x.reponse, crie);
-  const voix = parler(x.reponse, false, tonVerdict(x), 'verdict', appele ? {} : { qui: e });
+  const voix = parler(x.reponse, false, tonV, 'verdict', optV);
   await attendre(900);
   tamponner(admis);
   montrerVerdict(admis, e);
@@ -1499,12 +1527,27 @@ function chargerClip(id) {
   if (!id) return null;
   if (AUDIO_PRET.has(id)) return AUDIO_PRET.get(id);
   const c = { url: 'voix/' + id + '.mp3' + VERSION_VOIX, buf: null };
-  c.pret = fetch(c.url).then(r => { if (!r.ok) throw new Error('clip absent'); return r.arrayBuffer(); })
-    .then(ab => new Promise((ok, ko) => { if (!AC) return ko(new Error('pas de son')); AC.decodeAudioData(ab, ok, ko); }))
-    .then(b => (c.buf = b)).catch(() => null);
+  const essai = () => fetch(c.url).then(r => { if (!r.ok) throw new Error('clip absent'); return r.arrayBuffer(); })
+    .then(ab => new Promise((ok, ko) => { if (!AC) return ko(new Error('pas de son')); AC.decodeAudioData(ab, ok, ko); }));
+  // Une deuxième tentative si la première échoue (réseau qui hoquette)
+  c.pret = essai().catch(() => attendre(300).then(essai))
+    .then(b => (c.buf = b)).catch(err => { console.warn('voix de Dédé : ' + id + ' illisible', err && err.message); return null; });
   AUDIO_PRET.set(id, c);
   if (AUDIO_PRET.size > 24) AUDIO_PRET.delete(AUDIO_PRET.keys().next().value);
   return c;
+}
+function idsPour(texte, ton, genre, opt) {
+  const morceaux = (opt && opt.morceaux) || [texte];
+  const phrase = morceaux.map(m => clipPour(m, ton, genre)).filter(Boolean);
+  const nom = opt && opt.qui && ton !== 'lit' ? clipNom(opt.qui) : null;
+  return phrase.length ? (nom ? [nom, ...phrase] : phrase) : [];
+}
+// Charge la voix d'une phrase (3,5 s au plus) : la bulle s'affiche quand Dédé est prêt à la dire
+async function pretAParler(texte, ton, genre, opt) {
+  if (!voixDedePrete()) return null;
+  const ids = idsPour(texte, ton, genre, opt);
+  await Promise.race([Promise.all(ids.map(id => chargerClip(id).pret)), attendre(3500)]);
+  return ids;
 }
 function preparerClip(texte, ton, genre, qui) { if (voixDedePrete()) { chargerClip(clipNom(qui)); chargerClip(clipPour(texte, ton, genre)); } }
 async function jouerClips(ids, texte) {
@@ -1548,10 +1591,7 @@ function parler(texte, spectateur, ton, genre, opt) {
   const crie = ton === 'crie' || ton === 'choc';
   if (voixDedePrete()) {
     // Quand il crie : il devient rouge, tremble et siffle, et lit sa réponse avec sa voix normale
-    const morceaux = (opt && opt.morceaux) || [texte];
-    const phrase = morceaux.map(m => clipPour(m, ton, genre)).filter(Boolean);
-    const nom = opt && opt.qui && ton !== 'lit' ? clipNom(opt.qui) : null;
-    const ids = phrase.length ? (nom ? [nom, ...phrase] : phrase) : [];
+    const ids = opt && opt.ids ? opt.ids : idsPour(texte, ton, genre, opt);
     if (ids.length) return jouerClips(ids, texte);
     return parlerAppareil(texte, false, crie, true); // pas d'enregistrement : texte seulement, jamais la voix robot
   }
@@ -1676,6 +1716,7 @@ async function direMicro(texte, gong, suite, ecrit) {
     let p = null;
     try { p = await Promise.race([SPEAKER.preparer(t), attendre(9000).then(() => null)]); } catch (e) { p = null; }
     if (!p) break;
+    m.querySelector('span').textContent = t;
     try { await SPEAKER.jouer(p, AC); } catch (e) { /* rien */ }
   }
   m.classList.remove('on');

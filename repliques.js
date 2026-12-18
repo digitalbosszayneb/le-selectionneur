@@ -73,7 +73,16 @@ window.REPLIQUES = {
     'C\'est une blague ?! Il est où l\'arbitre ? Recalé !',
     'Tu m\'as réveillé pour ça ?! Recalé !',
     'Range-moi ça tout de suite ! Recalé, {p} !',
-    'Même en jeu vidéo, je te prends pas ! Recalé !'
+    'Même en jeu vidéo, je te prends pas ! Recalé !',
+    'Recalé ! J\'ai lu ta candidature, j\'ai dû m\'allonger cinq minutes !',
+    'Non, non et non ! Même mon sifflet a honte pour toi. Recalé !',
+    'Recalé ! Tu cours comment, toi ? En marche arrière ?',
+    'C\'est quoi cette candidature ? Mon poisson rouge écrit mieux que ça ! Recalé !',
+    'Recalé ! Va t\'échauffer… dans un autre stade !',
+    'Arbitre ! Carton rouge pour cette candidature ! Recalé !',
+    'J\'ai vu des plots d\'entraînement plus motivés que toi. Recalé !',
+    'Quarante ans de carrière pour lire ça. Quarante ans ! Recalé !',
+    'Recalé ! Et ramasse les ballons en partant !'
   ],
   // Message avec des gros mots : le message n'est jamais affiché ni lu, Dédé recale en clashant
   clash: [
@@ -154,6 +163,26 @@ window.REPLIQUES = {
     'Holà {p} ! Ton maillot : {pays}. Tu le gardes jusqu\'à la fin.',
     '{p}, on ne change pas d\'équipe comme de chaussettes ! Ton équipe : {pays}.',
     'Le mercato est fermé, {p}. Tu restes avec {pays}, point final.'
+  ],
+  // Dédé sélectionne… mais il est furieux de dire oui (il devient rouge, siffle, puis tamponne SÉLECTIONNÉ)
+  admisFurax: [
+    'Sélectionné ! Et ne me remercie pas, je suis furieux d\'avoir dit oui !',
+    'Bon… sélectionné ! Mais si tu rates une passe, je te renvoie en tribune !',
+    'Ça m\'énerve, mais c\'est bon. Sélectionné ! Va courir avant que je change d\'avis !',
+    'Oui ! Oui ! Sélectionné ! Pourquoi je crie ? Parce que je suis content, voilà !',
+    'Ma moustache dit non, mon cœur dit oui. Mon cœur a gagné, et ça m\'énerve ! Sélectionné !',
+    'Je déteste dire oui. Sélectionné ! Voilà, t\'es content ? Moi non.'
+  ],
+  // Coups de gueule quand personne n'écrit (il devient rouge et siffle)
+  coleres: [
+    'Qui a encore volé mes plots ?! Bon. Écrivez votre pays, vous !',
+    'Mon arbitre m\'a dit de me calmer. Je suis calme ! Écrivez votre pays !',
+    'Le dernier joueur que j\'ai pris jouait avec les mains. Au foot ! Écrivez votre pays, et soyez meilleurs !',
+    'J\'ai cassé trois sifflets cette semaine. Ne me faites pas casser le quatrième !',
+    'On m\'a demandé d\'être gentil. J\'ai dit non. Votre pays, en commentaire !',
+    'Ma femme dit que je crie trop. Je ne crie pas ! Écrivez votre pays !',
+    'Hier, un joueur m\'a dit qu\'il était fatigué. Fatigué ! Il était remplaçant !',
+    'Je veux des champions ! Pas des touristes ! Votre pays, et pourquoi vous !'
   ],
   // Petits messages sans pays : « salut », « mdr »… Dédé répond de temps en temps
   salut: [
