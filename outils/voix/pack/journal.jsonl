@@ -623,3 +623,40 @@
 {"id": "cri2_06", "ton": "crie", "texte": "J'ai vu des plots d'entraînement plus motivés que toi. Recalé !", "entendu": "J'ai vu des plots d'entraînement plus motivés que toi, recalé.", "score": 1.0}
 {"id": "cri2_07", "ton": "crie", "texte": "Quarante ans de carrière pour lire ça. Quarante ans ! Recalé !", "entendu": "40 ans de carrière pour lire ça, 40 ans, recalé.", "score": 0.8}
 {"id": "cri2_08", "ton": "crie", "texte": "Recalé ! Et ramasse les ballons en partant !", "entendu": "recalaient et ramassent les ballons en partant.", "score": 0.93}
+{"id": "sk_00", "ton": "fache", "texte": "Merci Josiane, j'avais pas remarqué ! Tu veux une médaille ?", "entendu": "Merci, Josiane. J'allais t'en renarquer. Tu veux une médaille?", "score": 0.88}
+{"id": "sk_01", "ton": "crie", "texte": "Je parle pas tout seul, je parle aux timides ! Ils sont là, ils lisent, ils se cachent !", "entendu": "Je parle pas tout seul, je parle au timide, ils sont là, ils lesent, ils se cachent.", "score": 0.97}
+{"id": "sk_02", "ton": "fache", "texte": "Voilà ! Même Josiane a compris, et c'est un micro !", "entendu": "Voilà, même Josiane a compris, et c'est un micro.", "score": 1.0}
+{"id": "sk_03", "ton": "normal", "texte": "Josiane, combien de candidatures ?", "entendu": "Chosiane, combien de candidatures?  [coupé]", "score": 0.95}
+{"id": "sk_04", "ton": "crie", "texte": "Zéro ? Même mon poisson rouge a postulé !", "entendu": "Zéro, même mon poisson rouge a postulé.", "score": 1.0}
+{"id": "sk_05", "ton": "crie", "texte": "Je suis calme ! Je suis très, très calme !", "entendu": "Je suis calme. Je suis très, très calme.", "score": 1.0}
+{"id": "sk_06", "ton": "normal", "texte": "Josiane, mets-nous un peu de musique.", "entendu": "Chosiane, mets-nous un peu de musique.", "score": 0.96}
+{"id": "sk_07", "ton": "normal", "texte": "Alors chante ! Non. Chante pas, s'il te plaît.", "entendu": "Alors chante, non, chante pas s'il te plaît.", "score": 1.0}
+{"id": "sk_08", "ton": "crie", "texte": "Josiane ! Arrête de raconter ma vie au micro !", "entendu": "Josiane, arrête de raconter ma vie au micro.", "score": 1.0}
+{"id": "sk_09", "ton": "fache", "texte": "Pas des mauvais ! Bon. D'accord, des mauvais. Mais motivés !", "entendu": "Pas des mauvais. Bon, d'accord, des mauvais, mais motivé.", "score": 0.99}
+{"id": "sk_10", "ton": "normal", "texte": "Josiane, tu crois qu'ils m'aiment ?", "entendu": "Josiane, tu crois qu'il est même?", "score": 0.86}
+{"id": "sk_11", "ton": "content", "texte": "Parfait. C'est le but.", "entendu": "Parfait, c'est le but.", "score": 1.0}
+{"id": "sk_12", "ton": "fache", "texte": "Écrivez, ça réchauffe ! Un pays, une raison, et il fait trente degrés !", "entendu": "Écrivez sa réchauffe. Un pays, une raison, et il fait 30 degrés.", "score": 0.92}
+{"id": "sk_13", "ton": "normal", "texte": "Josiane, dis-leur que je suis gentil.", "entendu": "Josiane, dit l'heure que je suis gentil.", "score": 0.93}
+{"id": "sk_14", "ton": "content", "texte": "Elle ment très bien, hein ? Écrivez quand même !", "entendu": "Elle ment très bien, écrivez quand même.", "score": 0.94}
+{"id": "sk_15", "ton": "crie", "texte": "C'est faux ! J'en ai mangé six. Bon, sept.", "entendu": "C'est faux. J'en ai mangé six. Bon, sept.", "score": 1.0}
+{"id": "sk_16", "ton": "crie", "texte": "Je te vois sous ta couette ! Sors une main et écris ton pays !", "entendu": "Je te vois sous ta couette, sors une main et écris ton pays.", "score": 1.0}
+{"id": "sk_17", "ton": "normal", "texte": "Josiane, fais une annonce qui fait peur.", "entendu": "Josiane fait une annonce qui fait peur.", "score": 0.97}
+{"id": "sk_18", "ton": "fache", "texte": "Voilà. Maintenant, tremblez. Et écrivez.", "entendu": "Voilà, maintenant tremblez et écrivez.", "score": 1.0}
+{"id": "sk_19", "ton": "crie", "texte": "Beaucoup de respect ! Et des commentaires !", "entendu": "beaucoup de respect et des commentaires,  [coupé]", "score": 1.0}
+{"id": "sk_20", "ton": "normal", "texte": "Josiane, c'est quoi le score ?", "entendu": "Josiane, c'est quoi le score?", "score": 1.0}
+{"id": "sk_21", "ton": "crie", "texte": "Elle se moque de moi en direct ! Tu es virée !", "entendu": "Elle se moque de moi en direct? Tu es viré?", "score": 0.99}
+{"id": "sk_22", "ton": "crie", "texte": "Alors tu es débranchée !", "entendu": "Alors tu es débranché.", "score": 0.98}
+{"id": "pas_00", "ton": "crie", "texte": "Je vous vois ! Vous passez, vous rentrez pas, vous dites même pas bonjour. Ok. Ça marche !", "entendu": "Je vous vois, vous passez, vous rentrez pas, vous dites même pas bonjour, ok, ça marche!", "score": 1.0}
+{"id": "pas_01", "ton": "fache", "texte": "Eh toi, là, qui regardes sans rien dire ! Oui, toi ! Écris ton pays !", "entendu": "Et toi, là, qui regarde sans rien dire? Oui, toi, écris ton pays!", "score": 0.97}
+{"id": "pas_02", "ton": "crie", "texte": "Vous regardez et vous écrivez rien ? C'est un match ici, pas un musée !", "entendu": "Vous regardez et vous écrivez des rien, c'est un match ici, pas amusé?", "score": 0.93}
+{"id": "pas_03", "ton": "fache", "texte": "Ceux qui passent sans commenter, je note vos têtes. Un sélectionneur, ça oublie rien !", "entendu": "Ceux qui passent sont commentés, je note vos têtes. Un sélectionneur, ça oublie rien!", "score": 0.96}
+{"id": "pas_04", "ton": "crie", "texte": "Tu scrolles, tu t'arrêtes, tu repars ? Reviens ici tout de suite !", "entendu": "Tu se calls, tu t'arrêtes, tu repas, reviens ici tout de suite!", "score": 0.94}
+{"id": "pas_05", "ton": "fache", "texte": "Vous me regardez comme à la télé ! Ici, on participe ! Un pays, une raison !", "entendu": "Vous me regardez comme à la télé, ici, on participe. Un pays, une raison.", "score": 1.0}
+{"id": "pas_06", "ton": "crie", "texte": "Vous êtes là, je vous entends respirer ! Écrivez !", "entendu": "Vous êtes là, je vous entends respirer et écriver.", "score": 0.95}
+{"id": "solo_00", "ton": "content", "texte": "Ha ha ha ! Je me fais rire tout seul. C'est grave, docteur ?", "entendu": "Ah, ah, ah, je me fais rire tout seul. C'est grave, docteur!", "score": 0.93}
+{"id": "solo_01", "ton": "content", "texte": "Hier, j'ai fait une sélection. J'ai recalé mon reflet. Il avait pas de raison.", "entendu": "Hier, j'ai fait une sélection. J'ai recalé mon reflet. Il avait pas de raison.", "score": 1.0}
+{"id": "solo_02", "ton": "content", "texte": "Mon sifflet, c'est mon meilleur ami. Lui au moins, il me répond.", "entendu": "mon sifflé, c'est mon meilleur ami, lui, au moins, il me répond.", "score": 0.99}
+{"id": "solo_03", "ton": "content", "texte": "Si personne n'écrit dans trente secondes, je sélectionne la plante verte !", "entendu": "Si personne écrit dans 30 secondes, je sélectionne la piande verte.", "score": 0.9}
+{"id": "solo_04", "ton": "content", "texte": "Mon équipe est tellement vide que le ballon joue tout seul !", "entendu": "Mon équipe est tellement vide que le ballon joue tout seul.", "score": 1.0}
+{"id": "solo_05", "ton": "content", "texte": "Je m'entraîne. Sélectionné ! Recalé ! Sélectionné ! Ça fait du bien, même dans le vide.", "entendu": "Je m'entraîne. Sélectionner, recaler, sélectionner, ça fait du bien, même dans le vide.", "score": 0.98}
+{"id": "solo_06", "ton": "content", "texte": "Ha ha ! J'ai pensé à un truc drôle. Je vous le dis pas, vous écrivez pas.", "entendu": "Ah ah, j'ai pensé à un truc drôle. Je vous dis pas, vous écrivez pas.", "score": 0.95}
