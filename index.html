@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- Ajouté à l'écran d'accueil (iPhone, Android) : le jeu s'ouvre en plein écran, sans la barre du navigateur -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -276,7 +276,8 @@ body{background:#040b1c;color:#fff;font:16px/1.4 Rubik,Arial,sans-serif;overflow
 /* Interface du streamer (hors de l'écran du jeu) */
 /* Fin du live */
 #scene{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#guerre{touch-action:manipulation;cursor:pointer}
+html,body,#scene,#guerre{touch-action:manipulation}
+#guerre{cursor:pointer}
 #guerre.dernier{border-color:var(--orange);box-shadow:0 0 0 4px #ff8c4266}
 #guerre.dernier #g-lab{color:var(--orange)}
 #fin{top:1290px;left:40px;width:1000px;background:#14122a;border:6px solid var(--jaune);border-radius:30px;padding:24px 34px 26px;z-index:6;box-shadow:0 12px 0 #0007;transform:translateY(720px);visibility:hidden;transition:transform .6s cubic-bezier(.2,1.3,.4,1),visibility 0s .6s;text-align:center;color:#fff}
@@ -646,11 +647,11 @@ body.paysage #verdict.on{transform:none}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12181517"></script>
-<script src="repliques.js?v=12181517"></script>
+<script src="pays.js?v=12181525"></script>
+<script src="repliques.js?v=12181525"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12181517" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12181517" onerror="void 0"></script>
-<script src="jeu.js?v=12181517"></script>
+<script src="voix/voix.js?v=12181525" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12181525" onerror="void 0"></script>
+<script src="jeu.js?v=12181525"></script>
 </body>
 </html>

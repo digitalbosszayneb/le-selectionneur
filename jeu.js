@@ -1945,6 +1945,11 @@ $('r-tester').addEventListener('click', async () => {
   });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => g.addEventListener(ev, stop));
 })();
+// iPhone : taper vite plusieurs fois zoomait l'écran. Pendant le jeu, pas de zoom (sauf dans les réglages).
+const horsReglages = e => lance && !(e.target.closest && e.target.closest('#reglages'));
+$('guerre').addEventListener('touchend', e => e.preventDefault(), { passive: false });
+document.addEventListener('dblclick', e => { if (horsReglages(e)) e.preventDefault(); }, { passive: false });
+['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => { if (horsReglages(e)) e.preventDefault(); }, { passive: false }));
 // Pendant le jeu, pas de menu de Chrome sur un appui long (il se verrait dans le live) ; les réglages le gardent pour coller la clé
 document.addEventListener('contextmenu', e => { if (lance && !(e.target.closest && e.target.closest('#reglages'))) e.preventDefault(); });
 $('r-dernier').addEventListener('click', () => dernierMatch(false));
