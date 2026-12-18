@@ -834,7 +834,7 @@ function quizMauvaise(v, code) {
   if (maintenant - dernierToastNon > 1500) { dernierToastNon = maintenant; toast(`${imgDrapeau(code, 48, 36)}<span>❌ <b>${esc(v.nom)}</b> : ${esc(PAR_CODE[code])} ? Non !</span>`, 'rouge'); }
   if (maintenant - dernierNon > 9000 && !annonces.length) {
     dernierNon = maintenant;
-    annonces.push({ t: tirer([`${PAR_CODE[code]} ? Non ! Regarde mieux ce drapeau !`, `Non, ce n'est pas ${PAR_CODE[code]} ! Qui dit mieux ?`, `${PAR_CODE[code]} ? Raté ! Cherchez encore !`]), expr: 'fache', qui: v });
+    annonces.push({ t: tirer(REPLIQUES.quizNon), expr: 'fache', qui: v });
   }
 }
 function quizTropTard(v) {
@@ -861,8 +861,8 @@ function lancerQuiz() {
   $('p-raison').textContent = 'Le premier qui trouve gagne 10 points. Écris juste le nom du pays 👇';
   quizAffiche = true;
   son('sifflet');
-  annonces.push({ t: 'Quiz drapeau ! Quel est ce pays ? Le premier qui trouve gagne 10 points pour son équipe !', expr: 'content',
-    micro: 'Quiz drapeau ! Quel est ce pays ? Le premier qui trouve gagne dix points !' });
+  annonces.push({ t: tirer(REPLIQUES.quizDebut), expr: 'content',
+    micro: 'Quiz drapeau ! Quel est ce pays ? Le premier qui trouve gagne dix points pour son équipe !' });
 }
 // Personne n'a trouvé au bout de 22 s : un indice (la première lettre)
 function quizIndice() {
@@ -870,7 +870,7 @@ function quizIndice() {
   const nom = PAR_CODE[quiz.code], l = norm(nom)[0].toUpperCase();
   $('p-pays').textContent = l + ' …';
   $('p-raison').textContent = `Indice : ça commence par « ${l} ». Écris juste le nom du pays 👇`;
-  annonces.push({ t: `Indice : ça commence par ${l} ! Allez, cherchez !`, expr: 'content', micro: `Petit indice : ça commence par la lettre ${l} !` });
+  annonces.push({ t: tirer(REPLIQUES.quizIndice), expr: 'fache', micro: `Petit indice : ça commence par la lettre ${l} !` });
 }
 function finQuiz(apres) {
   setTimeout(() => { if (quizAffiche && !quiz) majPasseport(null); }, apres);
@@ -880,7 +880,7 @@ function quizGagne(v) {
   quiz = null;
   quizFini = { code, t: Date.now() };
   dernierQuiz = Date.now();
-  const parle = pseudoParle(v.nom, v.id), nm = nomMicro(v);
+  const nm = nomMicro(v);
   $('p-pays').textContent = PAR_CODE[code];
   $('p-type').textContent = 'QUIZ DRAPEAU · TROUVÉ !';
   $('p-nom').textContent = v.nom;
@@ -889,8 +889,8 @@ function quizGagne(v) {
   t.className = ''; t.textContent = 'TROUVÉ'; void t.offsetWidth; t.className = 'admis frappe';
   son('tampon'); confettis(50);
   if (v.pays) { ajouterPoints(v.pays, 10); sauverJour(); } else mettreEnReserve(v, 10);
-  annonces.push({ t: `Bravo ${parle} ! C'était ${PAR_CODE[code]} ! ` + (v.pays ? `10 points pour ${PAR_CODE[v.pays]} !` : 'Écris ton pays pour encaisser tes 10 points !'),
-    expr: 'joie', qui: v, micro: `Bravo${nm ? ' ' + nm : ''} ! C'était : ${PAR_CODE[code]} !` });
+  annonces.push({ t: tirer(REPLIQUES.quizBravo), expr: 'joie', qui: v,
+    micro: `Bravo${nm ? ' ' + nm : ''} ! C'était : ${PAR_CODE[code]} !` + (v.pays ? ` Dix points pour ${PAR_CODE[v.pays]} !` : ' Écris ton pays pour encaisser tes dix points !') });
   finQuiz(9000);
 }
 function quizRate() {
@@ -902,7 +902,7 @@ function quizRate() {
   $('p-type').textContent = 'QUIZ DRAPEAU';
   $('p-nom').textContent = 'Personne ?';
   $('p-raison').textContent = `C'était ${PAR_CODE[code]} ! Prochain quiz dans un moment…`;
-  annonces.push({ t: `Personne ? C'était ${PAR_CODE[code]} ! Écrivez votre pays en attendant le prochain quiz !`, expr: 'fache',
+  annonces.push({ t: tirer(REPLIQUES.quizPersonne), expr: 'fache',
     micro: `Personne n'a trouvé ! C'était : ${PAR_CODE[code]} !` });
   finQuiz(7000);
 }
@@ -947,6 +947,11 @@ async function boucle() {
       if (calme === 1 && !quizAffiche) majPasseport(null);
       if (quiz && Date.now() - quiz.t > 45000) quizRate();
       else if (quiz && !quiz.indice && Date.now() - quiz.t > 22000 && !annonces.length) quizIndice();
+      else if (quiz && !annonces.length && (!quiz.vanne && Date.now() - quiz.t > 10000 || quiz.indice && quiz.vanne === 1 && Date.now() - quiz.t > 33000)) {
+        quiz.vanne = (quiz.vanne || 0) + 1; // une vanne pendant qu'ils cherchent, une autre après l'indice
+        await jouerSketch(tirer(REPLIQUES.quizPendant), () => !quiz || file.length > 0 || annonces.length > 0);
+        continue;
+      }
       else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000) { lancerQuiz(); continue; }
       if (calme % 10 === 5 && !quiz) await momentCalme();
       await attendre(1000);
@@ -977,10 +982,10 @@ async function speakerineDit(t, gong) {
   m.classList.remove('on');
 }
 const nbPersonnes = n => n === 1 ? 'une personne' : n + ' personnes';
-async function jouerSketch(sk) {
+async function jouerSketch(sk, arreter = plusRien) {
   let premierCri = true;
   for (let i = 0; i < sk.length; i++) {
-    if (i && plusRien()) return; // quelqu'un écrit : le sketch s'arrête, le jeu passe avant
+    if (i && arreter()) return; // quelqu'un écrit : le sketch s'arrête, le jeu passe avant
     const etape = sk[i];
     if (etape.m) { await speakerineDit(etape.m.replace('{n}', nbPersonnes(NB_SPECT)), i === 0); await attendre(250); }
     else { await dedeDit(etape.d, etape.ton || 'fache', etape.ton === 'crie' && premierCri); if (etape.ton === 'crie') premierCri = false; await attendre(400); }
@@ -2296,5 +2301,5 @@ etat(DEMO ? 'mode démo' : 'en attente', DEMO);
 if (DEMO) lancer();
 
 // Pour les tests
-window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
+window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, lancerQuiz, quizCode: () => quiz && quiz.code, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
 }

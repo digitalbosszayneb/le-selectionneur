@@ -318,6 +318,47 @@ window.REPLIQUES = {
     "Je m'entraîne. Sélectionné ! Recalé ! Sélectionné ! Ça fait du bien, même dans le vide.",
     "Ha ha ! J'ai pensé à un truc drôle. Je vous le dis pas, vous écrivez pas."
   ],
+  // Quiz drapeau : Josiane annonce (pays, lettre, nom du gagnant), Dédé réagit avec des phrases fixes (toutes avec sa voix)
+  quizDebut: [
+    'Celui-là, il est facile. Si vous trouvez pas, je vous recale tous !',
+    'Allez, les cerveaux ! Montrez-moi que vous avez pas séché la géographie !',
+    "Tu crois qu'ils vont vraiment trouver, Josiane ? Moi, j'y crois pas.",
+    "Un drapeau, un pays. Ça va, c'est pas sorcier !",
+    'Regardez bien ce drapeau. Moi, je sais. Mais je dis rien.',
+    'Le premier qui trouve, je l\'aime. Les autres, je les surveille.'
+  ],
+  // Pendant que les gens cherchent (m = Josiane, d = Dédé)
+  quizPendant: [
+    [{ m: 'Toujours aucune bonne réponse.' }, { d: "C'est trop facile ! Ceux qui trouvent pas, franchement, retournez à l'école !", ton: 'crie' }],
+    [{ d: 'Josiane, tu le sais, toi ?', ton: 'normal' }, { m: 'Je suis un micro, coach.' }, { d: 'Même le micro hésite moins que vous !', ton: 'fache' }],
+    [{ d: 'Je vous laisse encore un peu. Mais je souffle fort, hein !', ton: 'fache' }],
+    [{ d: "Vous réfléchissez ou vous dormez ? Écrivez un pays, n'importe lequel !", ton: 'crie' }],
+    [{ m: 'Le temps file, coach.' }, { d: "Comme mes joueurs à l'entraînement. Allez, trouvez !", ton: 'fache' }],
+    [{ d: 'Je vois des gens qui cherchent sur Google ! Je vous vois !', ton: 'crie' }]
+  ],
+  quizIndice: [
+    "Avec l'indice, même mon poisson rouge trouve ! Allez !",
+    "Bon, je vous aide. Mais c'est la dernière fois !",
+    "L'indice, c'est cadeau. Si vous trouvez pas maintenant, je pleure."
+  ],
+  quizNon: [
+    'Non ! Regarde mieux ce drapeau !',
+    'Raté ! Qui dit mieux ?',
+    "Mais non ! T'as regardé avec les yeux fermés ?",
+    'Pas du tout ! Cherchez encore !'
+  ],
+  quizBravo: [
+    'Bravo ! Un cerveau dans ce live, enfin !',
+    'Trouvé ! Toi, tu as révisé. Respect.',
+    'Bien joué ! Tu sais lire un drapeau, toi !',
+    'Ah ! Enfin quelqu\'un qui écoutait en cours de géo !'
+  ],
+  quizPersonne: [
+    'Personne ? Franchement. Je suis déçu. Très déçu.',
+    'Zéro ! Vous êtes tous recalés en géographie !',
+    "Même avec l'indice ! J'ai mal à ma moustache.",
+    'Bon. Écrivez votre pays en attendant le prochain quiz. Ça, vous savez faire.'
+  ],
   repartie: [
     { mots: 'nul|nulle|naze|guignol|clown|bouffon|boloss|idiot|debile|abruti|con|conne|tg|ta gueule|ferme la|degage|vieux|papy|chauve|incompetent|nullos|honte', libre: true, crie: true, sifflet: true,
       t: ['Nul ? J\'ai entraîné des plots plus vifs que toi. Recalé, deux fois !', 'Vieux, mais sélectionneur. Toi, jeune, mais recalé.', 'Clown ? Le seul cirque ici, c\'est ta candidature !', 'Tu me clashes ? Moi j\'ai un sifflet. Et je m\'en sers !', 'C\'est moi qui ai le micro, {p}. Toi t\'as un clavier.', 'Un mot de plus et je te mets gardien des toilettes !', 'Continue de parler, ça me fait de l\'ambiance.'] },

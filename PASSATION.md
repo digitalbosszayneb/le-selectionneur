@@ -124,6 +124,10 @@ Pour tester sans live, utiliser le mode démo.
   - sketchs entre Dédé et la speakerine Josiane ;
   - clash de ceux qui regardent sans écrire (avec le nombre de spectateurs donné par TikTok) ;
   - blagues en solo, coups de colère, quiz.
+- Quiz drapeau :
+  - Josiane annonce le pays, la lettre de l'indice et le nom du gagnant ;
+  - Dédé réagit avec des phrases fixes qui ont sa voix (`quizDebut`, `quizPendant`, `quizIndice`, `quizNon`, `quizBravo`, `quizPersonne`) ;
+  - il fait une vanne pendant que les gens cherchent, et une autre après l'indice.
 
 ## 9. Idées pour la suite
 
