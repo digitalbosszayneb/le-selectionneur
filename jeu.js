@@ -1337,6 +1337,8 @@ function jouerVoix(p, texte) {
 // Toutes les phrases toutes faites sont enregistrées à l'avance dans le dossier voix/ (voix/voix.js donne la liste).
 // Les prénoms courants sont enregistrés aussi : Dédé les dit avant sa phrase. Les autres pseudos restent écrits dans la bulle.
 const PACK = window.VOIX_DEDE || null;
+// Même numéro de version que voix.js : un enregistrement corrigé est rechargé tout de suite, pas l'ancien gardé en cache
+const VERSION_VOIX = (() => { try { const sc = document.querySelector('script[src*="voix/voix.js"]'); return sc && new URL(sc.src).search || ''; } catch (e) { return ''; } })();
 const NOMS_VOIX = (PACK && PACK.noms) || {};
 const SUFFIXES_NOM = new Set(['dz', 'off', 'offi', 'officiel', 'officielle', 'official', 'tv', 'yt', 'ytb', 'bzh', 'lpb', 'mrc', 'tn', 'ma', 'sn', 'ci', 'cm', 'du', 'pro', 'music', 'vlog', 'bb', 'love', 'fr', 'be', 'x', 'xx', 'xxx', 'gaming', 'gamer', 'tiktok', 'tkt', 'the', 'ttv', 'live', 'off', 'ofc', 'real', 'vrai', 'vraie', 'mlle', 'mr', 'mme', 'bae', 'baby', 'chou', 'dzz']);
 const motsNom = s => String(s || '').normalize('NFKD').replace(/([a-z\u0300-\u036f])([A-Z])/g, '$1 $2').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter(Boolean);
@@ -1395,7 +1397,7 @@ const AUDIO_PRET = new Map();
 function chargerClip(id) {
   if (!id) return null;
   if (AUDIO_PRET.has(id)) return AUDIO_PRET.get(id);
-  const a = new Audio('voix/' + id + '.mp3');
+  const a = new Audio('voix/' + id + '.mp3' + VERSION_VOIX);
   a.preload = 'auto';
   AUDIO_PRET.set(id, a);
   if (AUDIO_PRET.size > 16) AUDIO_PRET.delete(AUDIO_PRET.keys().next().value);

@@ -99,7 +99,7 @@ window.REPLIQUES = {
   ],
   // Le spectateur n'a pas écrit de pays reconnu
   sansPays: [
-    '{p}, tu joues pour quel pays ? Écris-le dans le chat, et je te reprends tout de suite !',
+    '{p}, tu joues pour quel pays ? Écris-le en commentaire, et je te reprends tout de suite !',
     'Pas de pays, pas de maillot, {p}. Écris ton pays et tu repasses direct !',
     'Joli, {p}… mais tu veux jouer pour qui ? Écris ton pays, je t\'attends.',
     'Je ne trouve pas ton équipe dans mon carnet, {p}. Écris ton pays en toutes lettres !',
@@ -146,12 +146,12 @@ window.REPLIQUES = {
   // Quand personne n'attend (avec un coup de sifflet de temps en temps)
   attente: [
     'Personne ? Écrivez votre pays et pourquoi vous méritez votre place !',
-    'Le mercato est ouvert. Votre pays et votre raison dans le chat !',
+    'Le mercato est ouvert. Votre pays et votre raison en commentaire !',
     'Je m\'ennuie… Il me faut des joueurs !',
     'Une rose et tu deviens titulaire, direct devant tout le monde.',
     'Quel pays va gagner le match ? Écrivez le vôtre !',
     'Recalé tout à l\'heure ? Une rose, et je revois la VAR.',
-    'On se réveille ! Votre pays dans le chat, et vite !',
+    'On se réveille ! Votre pays en commentaire, et vite !',
     'Qui veut se faire recaler ? Écrivez votre pays !',
     '30 pièces et je danse. Je préviens, je danse très mal.',
     '99 pièces, et tout ton pays est sélectionné d\'un coup. Même les nuls !',
@@ -166,7 +166,7 @@ window.REPLIQUES = {
   // Cadeau de quelqu'un qui n'a pas encore écrit son pays (l'avant-dernière phrase sert pour 99 pièces et plus, la dernière pour 1000 et plus)
   cadeauSansPays: [
     'Merci {p} ! Mais tu joues pour qui ? Écris ton pays, tes points t\'attendent !',
-    '{p}, quel cadeau ! Écris ton pays dans le chat, je te garde tes points au chaud.',
+    '{p}, quel cadeau ! Écris ton pays en commentaire, je te garde tes points au chaud.',
     'Merci {p} ! Dis-moi ton pays, et tes points partent direct pour ton équipe !',
     '{p}, un cadeau énorme ! Écris ton pays vite, je te garde ton mercato au chaud !',
     '{p}, c\'est énorme ! Écris ton pays, et je sors le carton rouge pour toi !'
@@ -174,7 +174,7 @@ window.REPLIQUES = {
   // Titulaire grâce à un cadeau, mais toujours sans pays
   vipSansPays: [
     'Titulaire, {p} ! Merci pour le cadeau. Maintenant écris ton pays, tes points t\'attendent !',
-    'Sélectionné direct, {p} ! Il me manque juste ton pays. Écris-le dans le chat !'
+    'Sélectionné direct, {p} ! Il me manque juste ton pays. Écris-le en commentaire !'
   ],
   // Il écrit enfin son pays : ses points en réserve sont versés
   reserveVersee: [
@@ -182,7 +182,7 @@ window.REPLIQUES = {
     'Ah, {pays} ! Tes points sont versés, {p}. Bienvenue dans l\'équipe !'
   ],
   merciFollowSansPays: [
-    'Merci {p} pour le follow ! Écris ton pays dans le chat pour rejoindre la sélection !',
+    'Merci {p} pour le follow ! Écris ton pays en commentaire pour rejoindre la sélection !',
     '{p} nous suit, merci ! Dis-moi ton pays, tu ramènes 5 points à ton équipe !'
   ],
   merciFollow: [
@@ -338,7 +338,7 @@ window.REPLIQUES.cadeaux = [
   { fr: "un château", mots: 'castle|chateau', emoji: '🏰', t: ['Un château ! Voilà notre nouveau centre d\'entraînement !'] },
   { fr: "un train", mots: 'train', emoji: '🚂', t: ['Un train ! Tout le monde monte, on part en tournée !'] },
   { fr: "un pistolet à billets", mots: 'money gun|pistolet|billets|money', emoji: '💸', t: ['Il pleut des billets ! Le club est riche !'] },
-  { fr: "une couronne", mots: 'crown|couronne', emoji: '👑', t: ['Une couronne ! Le roi du chat, c\'est toi !'] },
+  { fr: "une couronne", mots: 'crown|couronne', emoji: '👑', t: ['Une couronne ! Le roi du live, c\'est toi !'] },
   { fr: "un petit chien", mots: 'corgi|dog|chien', emoji: '🐶', t: ['Un petit chien ! On l\'engage comme mascotte !'] },
   { fr: "un panda", mots: 'panda|bear|ours', emoji: '🐼', t: ['Un panda ! On le met dans les cages, personne ne passera !'] },
   { fr: "un cygne", mots: 'swan|cygne', emoji: '🦢', t: ['Un cygne ! Ça, c\'est de l\'élégance. Comme mon jeu de jambes.'] },
