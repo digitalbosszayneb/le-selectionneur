@@ -1816,23 +1816,30 @@ $('r-tester').addEventListener('click', async () => {
   }
 });
 // Commande discrète pendant le live (le partage d'écran montre tout l'écran, réglages compris) :
-// appui long sur la barre du match en haut = dernier match ; encore un appui long = siffler la fin tout de suite.
+// 3 tapes rapides (ou un appui long) sur la barre du match = dernier match ; encore une fois = siffler la fin tout de suite.
 // La tablette vibre pour confirmer, sans rien afficher de plus aux spectateurs.
 (() => {
   const g = $('guerre');
-  let t = 0;
+  let t = 0, tapes = [];
+  const agir = () => {
+    tapes = [];
+    if (!lance || finLive === 2) return;
+    try { if (navigator.vibrate) navigator.vibrate(finLive ? [70, 90, 70] : 150); } catch (e) { /* rien */ }
+    dernierMatch(finLive === 1);
+  };
   const stop = () => clearTimeout(t);
   g.addEventListener('pointerdown', () => {
+    const maintenant = Date.now();
+    tapes = tapes.filter(x => maintenant - x < 1500);
+    tapes.push(maintenant);
     stop();
-    t = setTimeout(() => {
-      if (!lance || finLive === 2) return;
-      try { if (navigator.vibrate) navigator.vibrate(finLive ? [70, 90, 70] : 150); } catch (e) { /* rien */ }
-      dernierMatch(finLive === 1);
-    }, 1500);
+    if (tapes.length >= 3) { agir(); return; }
+    t = setTimeout(agir, 1500);
   });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => g.addEventListener(ev, stop));
-  g.addEventListener('contextmenu', e => e.preventDefault());
 })();
+// Pendant le jeu, pas de menu de Chrome sur un appui long (il se verrait dans le live) ; les réglages le gardent pour coller la clé
+document.addEventListener('contextmenu', e => { if (lance && !(e.target.closest && e.target.closest('#reglages'))) e.preventDefault(); });
 $('r-dernier').addEventListener('click', () => dernierMatch(false));
 $('r-finir').addEventListener('click', () => dernierMatch(true));
 $('r-reprendre').addEventListener('click', reprendre);
