@@ -970,6 +970,7 @@ const enPaysage = () => document.body.classList.contains('paysage');
 function ajuster() {
   const pays = innerWidth > innerHeight * 1.15;
   document.body.classList.toggle('paysage', pays);
+  document.body.classList.toggle('haut', !pays && innerHeight > innerWidth * 1.8); // téléphone : le ciel en haut, la pelouse en bas, pas de bandes noires
   if (pays && !$('decor-g')) {
     const c = $('decor').cloneNode(true);
     c.id = 'decor-g';
