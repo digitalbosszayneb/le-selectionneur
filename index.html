@@ -265,6 +265,22 @@ body{background:#040b1c;color:#fff;font:16px/1.4 Rubik,Arial,sans-serif;overflow
 @keyframes pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}15%{transform:scale(1.15) rotate(-4deg);opacity:1}30%{transform:scale(1) rotate(-4deg)}80%{opacity:1}100%{transform:scale(1) rotate(-4deg) translateY(-40px);opacity:0}}
 
 /* Interface du streamer (hors de l'écran du jeu) */
+/* Fin du live */
+#guerre.dernier{border-color:var(--orange);box-shadow:0 0 0 4px #ff8c4266}
+#guerre.dernier #g-lab{color:var(--orange)}
+#fin{top:1290px;left:40px;width:1000px;background:#14122a;border:6px solid var(--jaune);border-radius:30px;padding:24px 34px 26px;z-index:6;box-shadow:0 12px 0 #0007;transform:translateY(720px);visibility:hidden;transition:transform .6s cubic-bezier(.2,1.3,.4,1),visibility 0s .6s;text-align:center;color:#fff}
+body.live-fini #fin{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,1.3,.4,1)}
+body.live-fini #file,body.live-fini #plus,body.live-fini #objectif,body.live-fini #legende,body.live-fini #defi{visibility:hidden}
+#f-titre{font:64px/1 Bungee,Impact,sans-serif;color:var(--jaune);text-transform:uppercase;margin-bottom:16px}
+#f-champion{display:flex;align-items:center;justify-content:center;gap:18px;font:800 40px/1.1 Rubik,Arial,sans-serif;background:#ffd23f2e;border-radius:18px;padding:12px 16px}
+#f-champion img,#f-champion .drap-alt{width:84px;height:63px;border-radius:8px;object-fit:cover;box-shadow:0 0 0 3px #fff;flex:none}
+#f-top{margin-top:16px;font:700 32px/1.35 Rubik,Arial,sans-serif;color:#ffffffe8}
+#f-top b{color:var(--jaune)}
+#f-stats{margin-top:12px;font:600 28px/1.2 Rubik,Arial,sans-serif;color:#ffffffb0}
+#f-abo{display:inline-block;margin-top:18px;background:var(--rouge);color:#fff;font:800 36px/1 Rubik,Arial,sans-serif;padding:16px 30px;border-radius:40px;box-shadow:0 7px 0 #8d0f1a;animation:pouls 1.4s ease-in-out infinite}
+@keyframes pouls{50%{transform:scale(1.05)}}
+#reglages button.fin{display:block;width:100%;margin:8px 0;padding:12px;border:0;border-radius:12px;font:800 17px Rubik,Arial,sans-serif;cursor:pointer;background:#c1121f;color:#fff}
+#reglages button.fin.doux{background:#eef;color:#16161d;border:2px solid #ccd}
 #engrenage{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font:700 26px Rubik,Arial,sans-serif;cursor:pointer;opacity:0;transition:opacity .3s;z-index:20}
 body.souris #engrenage,#engrenage:focus-visible{opacity:.9}
 #reglages{position:fixed;top:0;right:0;height:100%;width:min(440px,100vw);background:#fff;color:#16161d;overflow:auto;padding:20px 22px 40px;z-index:30;transform:translateX(105%);transition:transform .3s;font:16px/1.45 Rubik,Arial,sans-serif;box-shadow:-10px 0 30px #0006}
@@ -298,7 +314,7 @@ body.demo #son-demo{display:block}
 #lancer.cache,body.demo #lancer.cache{display:none}
 
 @media (prefers-reduced-motion:reduce){#reaction.on{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#foule.ola circle,#coach,#coach.danse,#coach.joie,#coach.choc,#coach.malaise,#coach.hop,.kdo,.miam,#micro b,#scene.secousse,#reaction.on,#rx-mot,#flash.on,#yeux,#bulle,#fumee circle,.perso.marche svg,.perso.joie svg,.confetti{animation:none}}
+@media (prefers-reduced-motion:reduce){#foule.ola circle,#coach,#coach.danse,#coach.joie,#coach.choc,#coach.malaise,#coach.hop,.kdo,.miam,#micro b,#scene.secousse,#reaction.on,#rx-mot,#flash.on,#yeux,#bulle,#fumee circle,.perso.marche svg,.perso.joie svg,.confetti,#f-abo{animation:none}}
 </style>
 </head>
 <body>
@@ -445,6 +461,7 @@ body.demo #son-demo{display:block}
 
   <div id="mega"><img id="m-drapeau" alt=""><div><div id="m-titre">MERCATO</div><div id="m-texte"></div></div></div>
   <div id="annonce"><img id="a-drapeau" alt=""><div><div id="a-titre"></div><div id="a-texte"></div></div></div>
+  <div id="fin"><div id="f-titre">Fin du live</div><div id="f-champion"></div><div id="f-top"></div><div id="f-stats"></div><div id="f-abo">➕ Abonne-toi pour le prochain live !</div></div>
   <div id="coupe"><div id="c-titre">🏆 Coupe du jour</div><div id="c-liste"></div><div id="c-pied"></div></div>
 </div>
 
@@ -454,6 +471,13 @@ body.demo #son-demo{display:block}
   <button id="r-fermer" class="clair" type="button">Fermer</button>
   <h2>Réglages</h2>
   <p class="aide">Ces réglages restent enregistrés dans ce navigateur. Mode d'emploi complet : <a href="GUIDE.html" target="_blank" rel="noopener">GUIDE.html</a></p>
+
+  <h3>Fin du live</h3>
+  <p class="aide">Pour finir proprement : Dédé annonce le dernier match (2 minutes au plus), siffle la fin, remercie tes meilleurs supporters et dit au revoir. Quand l'écran « Fin du live » apparaît, tu peux couper ton live.</p>
+  <button id="r-dernier" class="fin" type="button">🏁 Lancer le dernier match</button>
+  <button id="r-finir" class="fin doux" type="button">Terminer tout de suite</button>
+  <button id="r-reprendre" class="fin doux" type="button" hidden>Reprendre le jeu</button>
+  <p id="r-fin-etat" class="aide"></p>
 
   <h3>Connexion au live</h3>
   <label for="r-source">D'où viennent le chat et les cadeaux ?</label>

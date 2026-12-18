@@ -383,3 +383,13 @@ window.MOTS_GROSSIERS = [
   'pute', 'putain de ta', 'salope', 'encule', 'enculer', 'fdp', 'ntm', 'nique', 'niquer', 'batard', 'connard',
   'connasse', 'conasse', 'fuck', 'bitch', 'ta race', 'tamere', 'ta mere la', 'tmr'
 ];
+// Fin du live : dernier match, au revoir, vestiaire fermé, reprise
+window.REPLIQUES.finLive = {
+  // Les phrases « soir » et « journée » sont choisies selon l'heure (voir leSoir dans jeu.js)
+  dernier: ["Attention ! C'est le dernier match de la soirée ! Tout le monde à fond !", "Dernier match ! C'est maintenant ou jamais pour ton pays !", "Attention ! C'est le dernier match de la journée ! Tout le monde à fond !"],
+  merci: ["C'est fini pour ce soir ! Merci à tous, vous avez été incroyables !", "Coup de sifflet final de la soirée ! Merci à tous, quel live !", "C'est fini pour aujourd'hui ! Merci à tous, vous avez été incroyables !", "Coup de sifflet final de la journée ! Merci à tous, quel live !"],
+  attente: ["Ceux qui n'ont pas eu leur tour, on se retrouve au prochain live !"],
+  revoir: ["Abonnez-vous pour ne pas rater le prochain match ! Bonne soirée, et à très vite !", "Le vestiaire ferme ! Abonnez-vous, et à très vite pour le prochain live !", "Abonnez-vous pour ne pas rater le prochain match ! Bonne journée, et à très vite !"],
+  ferme: ["Le vestiaire est fermé ! Reviens au prochain live.", "C'est fini pour ce soir ! Garde ta candidature pour le prochain live.", "C'est fini pour aujourd'hui ! Garde ta candidature pour le prochain live."],
+  reprise: ["On reprend ! Écrivez votre pays et pourquoi vous méritez votre place."]
+};

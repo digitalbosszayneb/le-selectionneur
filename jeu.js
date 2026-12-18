@@ -3,9 +3,19 @@
 const $ = id => document.getElementById(id);
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 const auHasard = l => l[Math.floor(Math.random() * l.length)];
+// Le soir (18 h – 5 h) ou la journée : Dédé dit « Bonsoir » ou « Bonjour », « bonne soirée » ou « bonne journée »
+const leSoir = () => { const h = new Date().getHours(); return h >= 18 || h < 5; };
+const MOTS_SOIR = /ce soir|soirée|Bonsoir|Bonne nuit/, MOTS_JOUR = /pour aujourd'hui|de la journée|Bonjour !|Bonne journée/;
+const duMoment = l => {
+  const hors = leSoir() ? MOTS_JOUR : MOTS_SOIR;
+  const ok = l.filter(x => !hors.test(typeof x === 'string' ? x : (x && x.t) || ''));
+  return ok.length ? ok : l;
+};
+const bienvenue = () => (leSoir() ? 'Bonsoir' : 'Bonjour') + ' ! Écrivez votre pays et pourquoi vous méritez votre place. Je lis tout.';
 // Avec la voix enregistrée, Dédé choisit d'abord parmi les phrases qu'il sait dire
 let AVEC_VOIX = null;
 const tirer = l => {
+  if (l && l.length > 1) l = duMoment(l);
   if (l && l.length > 1 && window.VOIX_DEDE) {
     try {
       if (voixDedePrete()) {
@@ -220,6 +230,7 @@ function ligneCoupe() {
 }
 function nouvelleManche(n) { return { n, fin: Date.now() + dureeManche(), scores: {}, rois: {}, rush: false, alerte: false }; }
 let manche = nouvelleManche(J.matchs + 1);
+let finLive = 0; // 0 : jeu normal · 1 : dernier match en cours · 2 : live terminé
 let bloque = null; // pays suspendu par un carton rouge : { code, fin, par }
 const suspendu = code => !!(bloque && code && bloque.code === code && Date.now() < bloque.fin);
 
@@ -235,6 +246,7 @@ function ajouterPoints(code, pts, montrer) {
 function classement() { return Object.entries(manche.scores).sort((a, b) => b[1] - a[1]); }
 
 function tic() {
+  if (finLive === 2) return;
   const reste = manche.fin - Date.now();
   if (bloque && Date.now() >= bloque.fin) {
     toast(`${imgDrapeau(bloque.code, 48, 36)}<span>Fin de la suspension : <b>${esc(PAR_CODE[bloque.code])}</b> revient sur le terrain</span>`);
@@ -257,7 +269,7 @@ function tic() {
 function majChrono(reste) {
   const s = Math.max(0, Math.ceil(reste / 1000));
   $('g-chrono').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-  $('g-lab').firstChild.nodeValue = manche.rush ? 'Points ×2' : 'Match ' + manche.n;
+  $('g-lab').firstChild.nodeValue = manche.rush ? 'Points ×2' : finLive ? 'Dernier match' : 'Match ' + manche.n;
 }
 function finManche() {
   const top = classement();
@@ -272,7 +284,7 @@ function finManche() {
       (n > 1 ? ` · ${n}e victoire aujourd'hui` : '') + (mvp ? ` · MVP : ${mvp.nom}` : ''), 7000);
     confettis(90);
     ola();
-    annonces.unshift({ t: `Coup de sifflet final ! ${PAR_CODE[code]} gagne le match !` + (mvp ? ` Le MVP, c'est ${mvp.parle} !` : '') + ' Nouveau match, tout le monde repart de zéro !', expr: 'content',
+    annonces.unshift({ t: `Coup de sifflet final ! ${PAR_CODE[code]} gagne le ${finLive ? 'dernier ' : ''}match !` + (mvp ? ` Le MVP, c'est ${mvp.parle} !` : '') + (finLive ? '' : ' Nouveau match, tout le monde repart de zéro !'), expr: 'content',
       micro: `Victoire : ${PAR_CODE[code]} !` + (mvp && nomMicro(mvp) ? ` Le meilleur joueur du match : ${nomMicro(mvp)} !` : '') });
     // Coupe du jour : le classement des victoires de la journée, montré après la victoire
     const coupe = classementCoupe();
@@ -282,18 +294,99 @@ function finManche() {
     if (coupe.length === 1) phrase = `Coupe du jour : ${PAR_CODE[lead]} ouvre le compteur avec ${vict(nLead)} !`;
     else if (lead !== ancienLeader) phrase = `Nouveau leader de la Coupe du jour : ${PAR_CODE[lead]}, ${vict(nLead)} ! Derrière : ${PAR_CODE[coupe[1][0]]}, ${vict(coupe[1][1])}.`;
     else phrase = `Coupe du jour : ${PAR_CODE[lead]} toujours en tête avec ${vict(nLead)}, devant ${PAR_CODE[coupe[1][0]]}, ${vict(coupe[1][1])}. Qui va les rattraper ?`;
-    annonces.splice(1, 0, { t: phrase, expr: 'content' });
-    clearTimeout(coupeT);
-    coupeT = setTimeout(montrerCoupe, 7300);
-  } else {
+    if (!finLive) {
+      annonces.splice(1, 0, { t: phrase, expr: 'content' });
+      clearTimeout(coupeT);
+      coupeT = setTimeout(montrerCoupe, 7300);
+    }
+  } else if (!finLive) {
     annonces.unshift('Coup de sifflet final ! Zéro partout, quel match nul. On recommence !');
   }
   J.matchs = manche.n;
+  if (finLive) {
+    combos.clear(); $('guerre').classList.remove('rush');
+    sauverJour(); cloturer();
+    return;
+  }
   manche = nouvelleManche(manche.n + 1);
   bloque = null;
   combos.clear();
   $('guerre').classList.remove('rush');
   sauverJour(); majGuerre(true); majDefi(); majChrono(manche.fin - Date.now());
+}
+
+// ---------- Fin du live ----------
+// Dernier match (2 minutes au plus), coup de sifflet, écran de fin, remerciements et au revoir
+const FIN = () => REPLIQUES.finLive || {};
+function majBoutonsFin() {
+  $('r-dernier').hidden = finLive !== 0;
+  $('r-finir').hidden = finLive === 2;
+  $('r-reprendre').hidden = finLive === 0;
+  $('r-fin-etat').textContent = ['', 'Dernier match en cours : Dédé sifflera la fin tout seul.', 'Live terminé : tu peux couper ton live quand Dédé a dit au revoir.'][finLive];
+  $('guerre').classList.toggle('dernier', finLive === 1);
+}
+function dernierMatch(toutDeSuite) {
+  if (finLive === 2) return;
+  const deja = finLive === 1;
+  finLive = 1;
+  $('reglages').classList.remove('on');
+  if (toutDeSuite) manche.fin = Date.now(); // le chrono siffle la fin à la prochaine seconde
+  else if (!deja) {
+    if (manche.fin - Date.now() > 120000) manche.fin = Date.now() + 120000;
+    annonce('', null, 'DERNIER MATCH !', `Dernière chance de faire gagner ton pays ${leSoir() ? 'ce soir' : 'aujourd\'hui'} !`, 4500);
+    son('sifflet');
+    annonces.unshift({ t: tirer(FIN().dernier || ['Dernier match !']), expr: 'content', micro: `Mesdames et messieurs, voici le dernier match de la ${leSoir() ? 'soirée' : 'journée'} !` });
+  }
+  majBoutonsFin(); majChrono(manche.fin - Date.now());
+}
+function viderFile() {
+  for (const e of file.splice(0)) { const s = SPECT.get(e.id); if (s && s.entree === e) s.entree = null; }
+  majFile(); majStats();
+}
+const topSupporters = () => Object.entries(J.rois).map(([id, r]) => ({ id, ...r })).filter(r => r.d > 0).sort((a, b) => b.d - a.d).slice(0, 3);
+function montrerFin() {
+  const champ = classementCoupe()[0];
+  $('f-champion').innerHTML = champ
+    ? `<span>🏆 Champion du jour :</span>${imgDrapeau(champ[0], 84, 63)}<span>${esc(PAR_CODE[champ[0]])}</span>`
+    : '<span>🏆 Merci à tous d\'avoir joué !</span>';
+  const top = topSupporters();
+  $('f-top').innerHTML = top.length ? '<div>Merci à nos meilleurs supporters</div>' + top.map((r, i) =>
+    `<div>${['🥇', '🥈', '🥉'][i]} <b>${esc(String(r.nom).slice(0, 24))}</b> · ${court(r.d)} pièce${r.d > 1 ? 's' : ''}</div>`).join('') : '';
+  const pl = (n, m) => `${n.toLocaleString('fr-FR')} ${m}${n > 1 ? 's' : ''}`;
+  $('f-stats').textContent = [[J.matchs, 'match'], [J.admis, 'sélectionné'], [J.refoules, 'recalé']].filter(([n]) => n > 0).map(([n, m]) => pl(n, m)).join(' · ');
+  document.body.classList.add('live-fini');
+  viderFile(); majPasseport(null);
+  $('g-lab').firstChild.nodeValue = 'Terminé';
+  $('g-chrono').textContent = 'FIN';
+}
+function cloturer() {
+  finLive = 2; majBoutonsFin();
+  const attendaient = file.length;
+  const champ = classementCoupe()[0];
+  const noms = topSupporters().map(r => nomMicro(r)).filter(Boolean);
+  const liste = noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : noms[0];
+  annonces.push({ t: tirer(FIN().merci || ['Merci à tous !']), expr: 'content', special: 'joie', faire: montrerFin,
+    micro: 'Mesdames et messieurs, c\'est la fin du live !' + (champ ? ` Champion du jour : ${PAR_CODE[champ[0]]} !` : '') + (liste ? ` Merci à nos meilleurs supporters : ${liste} !` : '') });
+  if (attendaient && FIN().attente) annonces.push({ t: tirer(FIN().attente), expr: 'content' });
+  annonces.push({ t: tirer(FIN().revoir || ['À très vite !']), expr: 'content' });
+}
+let fermeA = 0;
+function vestiaireFerme(v) {
+  if (Date.now() - fermeA < 45000 || annonces.length || !FIN().ferme) return;
+  fermeA = Date.now();
+  annonces.push({ t: tirer(FIN().ferme), expr: 'content', qui: v });
+}
+function reprendre() {
+  if (!finLive) return;
+  const etaitFini = finLive === 2;
+  finLive = 0;
+  $('reglages').classList.remove('on');
+  document.body.classList.remove('live-fini');
+  majPasseport(null);
+  if (etaitFini) manche = nouvelleManche(J.matchs + 1);
+  else if (manche.fin - Date.now() < 60000) manche.fin = Date.now() + dureeManche();
+  majBoutonsFin(); majGuerre(true); majDefi(); majChrono(manche.fin - Date.now());
+  if (etaitFini) annonces.push({ t: tirer(FIN().reprise || ['On reprend !']), expr: 'content', micro: 'Mesdames et messieurs, le match reprend !' });
 }
 
 // ---------- Spectateurs et file ----------
@@ -315,6 +408,7 @@ function spect(u) {
 const placeVip = () => { const i = file.findIndex(x => !x.vip); return i < 0 ? file.length : i; };
 function ajouterFile(v, raison, vip) {
   const e = { n: ++compteurId, id: v.id, nom: v.nom, parle: pseudoParle(v.nom, v.id), pays: v.pays, raison: (raison || '').trim().slice(0, 150), vip: !!vip, t: Date.now() };
+  if (finLive === 2) return e; // live terminé : plus personne n'entre dans la file
   v.entree = e;
   if (vip) file.splice(placeVip(), 0, e); else file.push(e);
   if (file.length > 300) { const x = file.pop(); const s = SPECT.get(x.id); if (s) s.entree = null; }
@@ -359,6 +453,7 @@ let dernierClash = 0;
 function surCommentaire(u, texte) {
   if (!texte.trim() || !propre(texte) || ignore(texte)) return;
   const v = spect(u);
+  if (finLive === 2) { vestiaireFerme(v); return; }
   const code = trouverPays(texte);
   if (code) v.pays = code;
   const maintenant = Date.now();
@@ -716,6 +811,7 @@ async function boucle() {
     if (annonces.length) {
       const a = annonces.shift();
       const o = typeof a === 'string' ? { t: a } : a;
+      if (o.faire) o.faire();
       prechargerMicro();
       let opt = o;
       if (o.micro && await direMicro(o.micro)) opt = Object.assign({}, o, { qui: null }); // le speaker a dit le nom : Dédé ne le répète pas
@@ -731,6 +827,7 @@ async function boucle() {
       continue;
     }
     if (window.SELECTION && window.SELECTION.pause) { await attendre(200); continue; } // pour les tests et les vidéos
+    if (finLive === 2) { await attendre(500); continue; } // live terminé : plus d'appels
     const e = file.shift();
     if (!e) {
       calme++;
@@ -875,9 +972,9 @@ function majPasseport(e) {
   page.classList.toggle('ouvert', !e);
   if (!e) {
     $('p-pays').textContent = '';
-    $('p-type').textContent = 'DÉTECTION OUVERTE';
-    $('p-nom').textContent = 'À qui le tour ?';
-    $('p-raison').textContent = '« Maroc, je dribble mieux que mon grand frère »';
+    $('p-type').textContent = finLive === 2 ? 'VESTIAIRE FERMÉ' : 'DÉTECTION OUVERTE';
+    $('p-nom').textContent = finLive === 2 ? 'Merci à tous !' : 'À qui le tour ?';
+    $('p-raison').textContent = finLive === 2 ? 'On se retrouve au prochain live. Abonne-toi pour ne pas le rater !' : '« Maroc, je dribble mieux que mon grand frère »';
     return;
   }
   $('p-drapeau').style.visibility = e.pays ? 'visible' : 'hidden';
@@ -1112,7 +1209,8 @@ function tournerConsigne() {
   setTimeout(() => {
     // Une fois sur trois, la Coupe du jour (dès qu'un pays a gagné un match)
     const coupe = ++consigneTour % 3 === 0 ? ligneCoupe() : null;
-    if (coupe) c.innerHTML = coupe;
+    if (finLive) c.textContent = finLive === 2 ? 'Merci à tous ! Abonne-toi pour le prochain live' : 'Dernier match : fais gagner ton pays !';
+    else if (coupe) c.innerHTML = coupe;
     else { consigneI = (consigneI + 1) % CONSIGNES.length; c.textContent = CONSIGNES[consigneI]; }
     c.classList.remove('change');
   }, 260);
@@ -1257,7 +1355,7 @@ const ORDRE_TONS = { crie: ['crie', 'fache', 'normal', 'content'], fache: ['fach
 const GENERIQUES = [
   [/^Nouveau capitaine/, 'g_capnouveau'], [/prend le brassard de capitaine/, 'g_capprend'], [/est capitaine avec/, 'g_capattente'],
   [/^Mercato|Mercato, tout le monde|recrute tout le monde/, 'g_mercato'], [/^Carton rouge pour .* Suspendu/, 'g_carton'],
-  [/^Appel gagné/, 'g_appel'], [/Quel transfert/, 'g_transfert'], [/^Coup de sifflet final ! .* gagne le match/, 'g_finmatch'],
+  [/^Appel gagné/, 'g_appel'], [/Quel transfert/, 'g_transfert'], [/^Coup de sifflet final ! .* gagne le dernier match/, 'g_findernier'], [/^Coup de sifflet final ! .* gagne le match/, 'g_finmatch'],
   [/Coupe du jour/, 'g_coupe']
 ];
 function clipPour(texte, ton, genre) {
@@ -1713,6 +1811,9 @@ $('r-tester').addEventListener('click', async () => {
     out.style.color = '#c1121f';
   }
 });
+$('r-dernier').addEventListener('click', () => dernierMatch(false));
+$('r-finir').addEventListener('click', () => dernierMatch(true));
+$('r-reprendre').addEventListener('click', reprendre);
 $('r-raz').addEventListener('click', () => {
   J = jourVide(); sauverJour();
   manche = nouvelleManche(1); bloque = null; $('guerre').classList.remove('rush');
@@ -1740,7 +1841,7 @@ function lancer() {
   if (lance) return;
   lance = true;
   manche = nouvelleManche(manche.n);
-  if (!annonces.length) annonces.push({ t: 'Bonsoir ! Écrivez votre pays et pourquoi vous méritez votre place. Je lis tout.', expr: 'content', micro: 'Mesdames et messieurs, bienvenue au stade ! Coach Dédé est au micro.' });
+  if (!annonces.length) annonces.push({ t: bienvenue(), expr: 'content', micro: 'Mesdames et messieurs, bienvenue au stade ! Coach Dédé est au micro.' });
   if (window.SPEAKER && R.voix && R.speaker !== false) SPEAKER.charger().catch(() => {});
   connecter();
   if (DEMO) demoAuto();
@@ -1789,10 +1890,10 @@ for (let rang = 0; rang < 9; rang++) {
 addEventListener('resize', ajuster);
 ajuster();
 majStats(); majGuerre(true); majRoi(); majDefi(); majObjectif(); majPasseport(null); majChrono(dureeManche());
-bulle('Bonsoir ! Écrivez votre pays et pourquoi vous méritez votre place. Je lis tout.');
+bulle(bienvenue());
 etat(DEMO ? 'mode démo' : 'en attente', DEMO);
 if (DEMO) lancer();
 
 // Pour les tests
-window.SELECTION = { voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive };
+window.SELECTION = { finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive };
 }

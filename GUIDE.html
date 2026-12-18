@@ -79,7 +79,7 @@ a{color:var(--accent)}
 <h2>Sans ordinateur : sur une tablette Android</h2>
 <p>Le jeu peut aussi tourner dans Chrome sur une tablette, que TikTok diffuse avec le partage d'écran. Le chat et les cadeaux arrivent alors par un service en ligne, à la place de TikFinity.</p>
 <ol class="etapes">
-  <li><b>Ouvre le jeu dans Chrome</b> sur la tablette, à l'adresse internet du jeu (ton lien github.io). Ajoute-le à l'écran d'accueil pour le retrouver vite.</li>
+  <li><b>Ouvre le jeu dans Chrome</b> sur la tablette, à l'adresse du jeu : <b>digitalbosszayneb.github.io/le-selectionneur</b>. Ajoute-le à l'écran d'accueil pour le retrouver vite.</li>
   <li><b>Crée un compte tik.tools</b> (tik.tools) et copie ta clé API. D'après leur documentation : 7 jours d'essai gratuit, puis 19 $ par mois (offre Basic). Vérifie le prix sur leur site. Euler Stream (eulerstream.com) est une autre possibilité, avec une offre gratuite limitée.</li>
   <li><b>Dans les réglages du jeu</b> (touche l'écran, la roue apparaît en haut à droite) : choisis « tik.tools » dans « D'où viennent le chat et les cadeaux ? », écris ton pseudo TikTok et colle ta clé. Décoche « Mode démo ».</li>
   <li><b>Voix de Dédé</b> : elle est déjà dans le jeu et gratuite (case « Voix enregistrée de Dédé » cochée). Toutes ses phrases sont enregistrées à l'avance, et environ 400 prénoms courants (Kevin, Inès, Mohamed, Aïcha, Mamadou, Léa…) : il dit le prénom avant sa phrase. Il le trouve dans le pseudo, même écrit « kevin93 », « Sarah.dz » ou en lettres fantaisie. Et pour tous les pseudos, il y a le <b>speaker du stade</b> : une deuxième voix, gratuite, fabriquée directement sur la tablette, avec l'écho du stade. Il annonce chaque joueur (« Joueur suivant : dark killer 75. Maroc ! »), lit son message, et annonce les cadeaux (« Cadeau de la reine du 93 : un donut ! »). Puis Dédé répond avec sa voix. Au tout premier lancement, la tablette télécharge sa voix (environ 90 Mo, une seule fois) : fais-le en Wi-Fi avant le live. Tu peux l'enlever dans les réglages (« Speaker du stade »). Pour chaque cadeau, il dit le prénom, merci, puis une phrase sur le cadeau (« Inès, merci beaucoup ! Un donut ?! J'adore les donuts ! »). Quand il se fâche, il devient rouge, tremble, siffle et écrit en rouge, et il lit quand même sa réponse avec sa voix normale. Si tu veux un jour une voix qui crie vraiment, c'est l'étape suivante (payante).</li>
@@ -90,6 +90,15 @@ a{color:var(--accent)}
 <div class="note">Avant ton premier vrai live, fais un live d'essai court : vérifie que le jeu affiche « tik.tools connecté », que les messages arrivent, et que tes spectateurs entendent bien Dédé. Branche la tablette sur son chargeur et active « Ne pas déranger ».</div>
 
 <div class="note"><b>Épingle un commentaire</b> dès le début du live, par exemple : « Écris ton PAYS + pourquoi tu mérites ta place. Une rose = titulaire direct ! ». Les nouveaux venus comprennent tout de suite.</div>
+
+<h2>Finir ton live proprement</h2>
+<p>N'arrête pas le jeu au milieu d'un match : laisse Dédé finir la soirée.</p>
+<ol class="etapes">
+  <li><b>Environ 3 minutes avant la fin</b>, touche l'écran, ouvre la roue des réglages et appuie sur <b>« 🏁 Lancer le dernier match »</b>. Gros bandeau « DERNIER MATCH ! » et Dédé prévient tout le monde. Le match en cours dure alors 2 minutes au plus (c'est le moment où les cadeaux pleuvent).</li>
+  <li><b>Au coup de sifflet</b>, Dédé annonce le vainqueur, puis l'écran « Fin du live » apparaît : le champion du jour, tes 3 meilleurs supporters (le speaker dit leurs pseudos), et « Abonne-toi pour le prochain live ». Dédé remercie tout le monde et dit au revoir.</li>
+  <li><b>Quand Dédé a dit au revoir</b> (environ 30 secondes), coupe ton live dans l'appli TikTok. Les cadeaux envoyés pendant l'au revoir sont quand même remerciés ; les nouveaux messages ne rentrent plus dans la file (« Le vestiaire est fermé ! »).</li>
+</ol>
+<div class="note">Pressé ? <b>« Terminer tout de suite »</b> siffle la fin du match immédiatement. Tu as appuyé par erreur ? <b>« Reprendre le jeu »</b> relance un match. Dédé s'adapte à l'heure : « Bonjour » et « bonne journée » en journée, « Bonsoir » et « bonne soirée » à partir de 18 h. La Coupe du jour repart de zéro le lendemain.</div>
 
 <h2>Les réponses par IA (conseillé)</h2>
 <p>Sans réglage, Coach Dédé pioche dans une centaine de répliques toutes faites (fichier <code>repliques.js</code>). Avec une clé API Claude, il répond <b>vraiment</b> à ce que chaque personne écrit. C'est la différence entre « Recalé ! » et une vraie vanne sur les jongles avec une orange.</p>
