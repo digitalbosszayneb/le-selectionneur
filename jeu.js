@@ -2230,11 +2230,39 @@ if (window.speechSynthesis) speechSynthesis.onvoiceschanged = chargerVoix;
 
 // ---------- Démarrage ----------
 // iPhone : le son du jeu continue même en mode silencieux, et repart quand on revient sur le jeu
-function reveillerSon() { try { if (AC && AC.state !== 'running') AC.resume(); } catch (e) { /* rien */ } }
+// iPhone : le son peut se bloquer (TikTok, une notification ou un appel prend la main sur l'audio).
+// Toutes les 4 s, on vérifie que l'horloge du son avance ; sinon on relance, puis on repart d'un moteur audio neuf.
+// Un simple toucher de l'écran répare aussi le son (l'iPhone exige parfois un geste).
+let acVu = { t: 0, temps: 0 }, sonCasse = false;
+function debloquerAudio(ac) { try { const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0); } catch (e) { /* rien */ } }
+function nouveauMoteurAudio() {
+  const vieux = AC;
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); debloquerAudio(AC); } catch (e) { AC = vieux; return; }
+  try { if (vieux) vieux.close(); } catch (e) { /* rien */ }
+  ambiance = null; lancerAmbiance();
+  acVu = { t: 0, temps: 0 };
+  console.warn('son : nouveau moteur audio');
+}
+function verifierSon() {
+  if (!AC || !sonActif || document.hidden) { acVu = { t: 0, temps: 0 }; return; }
+  const now = performance.now(), t = AC.currentTime;
+  const bloque = AC.state !== 'running' || (acVu.t > 0 && now - acVu.t > 3000 && t - acVu.temps < 0.5);
+  acVu = { t: now, temps: t };
+  if (!bloque) { sonCasse = false; return; }
+  if (sonCasse) { nouveauMoteurAudio(); return; } // deuxième contrôle raté : moteur neuf
+  sonCasse = true;
+  try { AC.resume(); } catch (e) { /* rien */ }
+}
+function reveillerSon(ev) {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* rien */ }
+  if (!AC) return;
+  if (sonCasse && ev && ev.type === 'pointerdown') { nouveauMoteurAudio(); sonCasse = false; return; }
+  try { if (AC.state !== 'running') AC.resume(); } catch (e) { /* rien */ }
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden) reveillerSon(); });
 addEventListener('pointerdown', reveillerSon);
 addEventListener('focus', reveillerSon);
-setInterval(reveillerSon, 4000);
+setInterval(verifierSon, 4000);
 function activerSon() {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* rien */ }
   sonActif = true;
@@ -2350,5 +2378,5 @@ etat(DEMO ? 'mode démo' : 'en attente', DEMO);
 if (DEMO) lancer();
 
 // Pour les tests
-window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, lancerQuiz, quizCode: () => quiz && quiz.code, porter, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
+window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, lancerQuiz, quizCode: () => quiz && quiz.code, porter, audio: () => AC, verifierSon, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
 }
