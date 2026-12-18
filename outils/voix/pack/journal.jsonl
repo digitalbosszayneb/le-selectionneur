@@ -660,3 +660,20 @@
 {"id": "solo_04", "ton": "content", "texte": "Mon équipe est tellement vide que le ballon joue tout seul !", "entendu": "Mon équipe est tellement vide que le ballon joue tout seul.", "score": 1.0}
 {"id": "solo_05", "ton": "content", "texte": "Je m'entraîne. Sélectionné ! Recalé ! Sélectionné ! Ça fait du bien, même dans le vide.", "entendu": "Je m'entraîne. Sélectionner, recaler, sélectionner, ça fait du bien, même dans le vide.", "score": 0.98}
 {"id": "solo_06", "ton": "content", "texte": "Ha ha ! J'ai pensé à un truc drôle. Je vous le dis pas, vous écrivez pas.", "entendu": "Ah ah, j'ai pensé à un truc drôle. Je vous dis pas, vous écrivez pas.", "score": 0.95}
+{"id": "qd_00", "ton": "content", "texte": "Celui-là, il est facile. Si vous trouvez pas, je vous recale tous !", "entendu": "Celui-là, il est facile. Si vous ne trouvez pas, je vous recalte tous.", "score": 0.97}
+{"id": "qd_01", "ton": "content", "texte": "Allez, les cerveaux ! Montrez-moi que vous avez pas séché la géographie !", "entendu": "Allez, les cerveaux, montrez-moi que vous n'avez pas séché la géographie.", "score": 0.99}
+{"id": "qd_02", "ton": "content", "texte": "Tu crois qu'ils vont vraiment trouver, Josiane ? Moi, j'y crois pas.", "entendu": "Tu crois qu'ils vont vraiment trouver Josiane? Moi, j'y crois pas!", "score": 1.0}
+{"id": "qd_03", "ton": "content", "texte": "Un drapeau, un pays. Ça va, c'est pas sorcier !", "entendu": "Un drapeau, un pays, ça va, c'est pas sorcier.", "score": 1.0}
+{"id": "qd_04", "ton": "content", "texte": "Regardez bien ce drapeau. Moi, je sais. Mais je dis rien.", "entendu": "Regardez bien ce drapeau, moi je sais, mais je dis rien.", "score": 1.0}
+{"id": "qd_05", "ton": "content", "texte": "Le premier qui trouve, je l'aime. Les autres, je les surveille.", "entendu": "Le premier qui trouve, je l'aime. Les autres, je les surveille.", "score": 1.0}
+{"id": "qp_00", "ton": "crie", "texte": "C'est trop facile ! Ceux qui trouvent pas, franchement, retournez à l'école !", "entendu": "C'est trop facile! Ceux qui trouvent pas, franchement, retourner à l'école.", "score": 0.99}
+{"id": "qp_01", "ton": "normal", "texte": "Josiane, tu le sais, toi ?", "entendu": "Josiane, tu le sais et toi?", "score": 0.94}
+{"id": "qp_02", "ton": "fache", "texte": "Même le micro hésite moins que vous !", "entendu": "Même le micro hésite moins que vous.", "score": 1.0}
+{"id": "qp_03", "ton": "fache", "texte": "Je vous laisse encore un peu. Mais je souffle fort, hein !", "entendu": "Je vous laisse encore un peu, mais je souffle fort, hein.", "score": 1.0}
+{"id": "qp_04", "ton": "crie", "texte": "Vous réfléchissez ou vous dormez ? Écrivez un pays, n'importe lequel !", "entendu": "vous réfléchissez ou vous dormez, écrivez un pays n'importe lequel.", "score": 1.0}
+{"id": "qp_05", "ton": "fache", "texte": "Comme mes joueurs à l'entraînement. Allez, trouvez !", "entendu": "Comme mes joueurs à l'entraînement. Allez, trouvez!", "score": 1.0}
+{"id": "qp_06", "ton": "crie", "texte": "Je vois des gens qui cherchent sur Google ! Je vous vois !", "entendu": "Je vois des gens qui cherchent sur Google. Je vous vois.", "score": 1.0}
+{"id": "qi_00", "ton": "fache", "texte": "Avec l'indice, même mon poisson rouge trouve ! Allez !", "entendu": "Avec l'indice, même mon poisson rouge trouve. Allez!", "score": 1.0}
+{"id": "qi_01", "ton": "fache", "texte": "Bon, je vous aide. Mais c'est la dernière fois !", "entendu": "Bon, je vous aide, mais c'est la dernière fois.", "score": 1.0}
+{"id": "qi_02", "ton": "fache", "texte": "L'indice, c'est cadeau. Si vous trouvez pas maintenant, je pleure.", "entendu": "L'indice, c'est cadeau. Si vous ne trouvez pas maintenant, je pleure.", "score": 0.98}
+{"id": "qn_00", "ton": "fache", "texte": "Non ! Regarde mieux ce drapeau !", "entendu": "Non, regarde mieux ce drapeau.", "score": 1.0}
