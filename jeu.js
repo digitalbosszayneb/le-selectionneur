@@ -1842,7 +1842,7 @@ function remplirReglages() {
   $('r-source').value = R.source; $('r-pseudo').value = R.pseudo; $('r-clelive').value = R.cleLive;
   $('r-voixia').checked = R.voixIA; $('r-clevoix').value = R.cleVoix; $('r-voixid').value = R.voixId; $('r-modelevoix').value = R.modeleVoix;
   montrerBlocs();
-  $('r-voix').checked = R.voix; $('r-voixdede').checked = R.voixDede; $('r-speaker').checked = R.speaker !== false; $('r-lire').checked = R.lire; $('r-vitesse').value = R.vitesse; $('r-sons').checked = R.sons; $('r-ambiance').checked = R.ambiance !== false;
+  $('r-voix').checked = R.voix; $('r-voixdede').checked = R.voixDede; $('r-speaker').checked = R.speaker !== false; $('r-lire').checked = R.lire; $('r-vitesse').value = R.vitesse; $('r-sons').checked = R.sons; $('r-ambiance').checked = R.fond === true;
   $('r-cle').value = R.cle; $('r-modele').value = R.modele; $('r-nom').value = R.nom; $('r-manche').value = R.manche;
   $('r-likes').value = R.likes; $('r-rejouer').value = R.rejouer; $('r-taux').value = R.taux;
 }
@@ -1856,7 +1856,7 @@ function lireReglages() {
   R.voixId = $('r-voixid').value.trim();
   R.modeleVoix = $('r-modelevoix').value;
   if (R.voixIA) { voixIAPause = 0; voixRapide = false; }
-  R.voix = $('r-voix').checked; R.voixDede = $('r-voixdede').checked; R.speaker = $('r-speaker').checked; R.lire = $('r-lire').checked; R.sons = $('r-sons').checked; R.ambiance = $('r-ambiance').checked; if (lance) { if (R.ambiance && R.sons) lancerAmbiance(); else couperAmbiance(); }
+  R.voix = $('r-voix').checked; R.voixDede = $('r-voixdede').checked; R.speaker = $('r-speaker').checked; R.lire = $('r-lire').checked; R.sons = $('r-sons').checked; R.fond = $('r-ambiance').checked; if (lance) { if (R.fond && R.sons) lancerAmbiance(); else couperAmbiance(); }
   R.vitesse = Math.min(1.6, Math.max(0.6, Number($('r-vitesse').value) || 1.05));
   R.voixNom = $('r-voixnom').value;
   R.cle = $('r-cle').value.trim(); R.modele = $('r-modele').value;
@@ -1976,7 +1976,7 @@ function activerSon() {
 // Un live calme sonne quand même vivant (désactivable dans les réglages).
 let ambiance = null;
 function lancerAmbiance() {
-  if (ambiance || !AC || R.ambiance === false || !R.sons) return;
+  if (ambiance || !AC || R.fond !== true || !R.sons) return;
   try {
     const n = AC.sampleRate * 6, buf = AC.createBuffer(2, n, AC.sampleRate);
     for (let c = 0; c < 2; c++) {
