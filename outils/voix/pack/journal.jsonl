@@ -689,3 +689,52 @@
 {"id": "qr_02", "ton": "fache", "texte": "Même avec l'indice ! J'ai mal à ma moustache.", "entendu": "Même avec l'indice, j'ai mal à ma moustache.", "score": 1.0}
 {"id": "qr_03", "ton": "fache", "texte": "Bon. Écrivez votre pays en attendant le prochain quiz. Ça, vous savez faire.", "entendu": "Bon, écrivez votre pays en attendant le prochain quiz, ça vous savez faire.", "score": 1.0}
 {"id": "sd_00", "ton": "normal", "texte": "Josiane, tu fais quoi après le live ?", "entendu": "Josiane, tu fais quoi après le live?", "score": 1.0}
+{"id": "sd_01", "ton": "normal", "texte": "Ah. Moi, je regarde un match. Tout seul. Comme d'habitude.", "entendu": "Ah, moi, je regarde un match tout seul, comme d'habitude.", "score": 1.0}
+{"id": "sd_02", "ton": "content", "texte": "Josiane, ta voix, c'est la plus belle du stade.", "entendu": "Chousiane, ta voix, c'est la pibelle du stade.", "score": 0.9}
+{"id": "sd_03", "ton": "content", "texte": "Raison de plus !", "entendu": "Raison de plus!", "score": 1.0}
+{"id": "sd_04", "ton": "crie", "texte": "Josiane ! C'était un secret entre nous !", "entendu": "Josiane, c'était un secret entre nous.", "score": 1.0}
+{"id": "sd_05", "ton": "content", "texte": "Josiane, si tu étais un pays, tu serais sélectionnée direct.", "entendu": "Josiane, si tu étais un pays, tu serais sélectionné direct.", "score": 0.99}
+{"id": "sd_06", "ton": "normal", "texte": "Personne n'est parfait.", "entendu": "Personne n'est parfait.", "score": 1.0}
+{"id": "sd_07", "ton": "content", "texte": "Josiane, un dîner, toi et moi, après le match ?", "entendu": "Jouziane, indinez, toi et moi, après le match.", "score": 0.9}
+{"id": "sd_08", "ton": "content", "texte": "Parfait, ça me coûtera moins cher !", "entendu": "Parfait, ça me coûtera moins cher.", "score": 1.0}
+{"id": "sd_09", "ton": "crie", "texte": "Josiane ! Ça devait rester dans le vestiaire !", "entendu": "Josiane s'est devait rester dans le vestiaire.", "score": 0.92}
+{"id": "sd_10", "ton": "normal", "texte": "Josiane, tu me trouves comment, aujourd'hui ?", "entendu": "Josiane, tu me trouves comment aujourd'hui?", "score": 1.0}
+{"id": "sd_11", "ton": "content", "texte": "Énervé, mais beau gosse !", "entendu": "énervé, mes beaux gosses.", "score": 0.89}
+{"id": "sd_12", "ton": "fache", "texte": "Évidemment ! Une fois. J'étais remplaçant.", "entendu": "Évidemment, une fois, j'étais remplissant.", "score": 0.94}
+{"id": "sd_13", "ton": "fache", "texte": "Josiane, tu parles comme un GPS.", "entendu": "Josiane, tu parles comme un GP.", "score": 0.98}
+{"id": "sd_14", "ton": "crie", "texte": "Elle a répondu ! Elle a osé !", "entendu": "Elle a répondu, elle a osé.", "score": 1.0}
+{"id": "sd_15", "ton": "crie", "texte": "Quarante-huit ! Tu as raté celle-là !", "entendu": "48. Tu as raté celle-là.", "score": 0.73}
+{"id": "sd_16", "ton": "normal", "texte": "Josiane, dis un truc drôle.", "entendu": "Josiane dit un truc drôle.", "score": 0.96}
+{"id": "sd_17", "ton": "crie", "texte": "Pas la moustache ! On touche pas à la moustache !", "entendu": "Pas la moustache, on touche pas la moustache.", "score": 0.98}
+{"id": "sd_18", "ton": "fache", "texte": "J'ai jamais dit ça ! Je le pense très fort, c'est différent.", "entendu": "J'ai jamais dit ça, je le pense très fort, c'est différent.", "score": 1.0}
+{"id": "sd_19", "ton": "fache", "texte": "Josiane, tu es virée.", "entendu": "Josiane, tu es virée?", "score": 1.0}
+{"id": "sd_20", "ton": "crie", "texte": "Et tu reviens toujours ! C'est ça qui m'énerve !", "entendu": "Et tu reviens toujours, c'est ça qui m'énerve!", "score": 1.0}
+{"id": "sd_21", "ton": "fache", "texte": "Je porte pas de lunettes ! Attends. Elles sont où, mes lunettes ?", "entendu": "Je porte pas de lunette, attends. Es-s-on où mes lunettes?", "score": 0.95}
+{"id": "kdo2_01", "ton": "content", "texte": "Du feu ! Attention à ma moustache !", "entendu": "du feu, attention à ma moustache,  [coupé]", "score": 1.0}
+{"id": "kdo2_02", "ton": "content", "texte": "Un haut-parleur ? Josiane, voilà ta petite sœur !", "entendu": "Un haut-parleur, Josiane, voilà ta petite sœur.", "score": 1.0}
+{"id": "kdo2_03", "ton": "content", "texte": "Un collier de l'amitié ! On est potes. Mais le verdict, c'est toujours moi.", "entendu": "Un collier de l'amitié, on est potes, mais le verdict, c'est toujours moi.", "score": 1.0}
+{"id": "kdo2_04", "ton": "content", "texte": "Un micro ! Josiane, tu as de la concurrence !", "entendu": "Un micro, Josiane, tu as de la concurrence.", "score": 1.0}
+{"id": "kdo2_05", "ton": "content", "texte": "Une couronne ! Le roi du live, c'est toi !", "entendu": "Une couronne, le roi du live, c'est toi.", "score": 1.0}
+{"id": "kdo2_06", "ton": "content", "texte": "Une couronne ! Appelez-moi Sa Majesté Dédé !", "entendu": "Une couronne, appelez-moi sa majesté d'aider.", "score": 0.94}
+{"id": "kdo2_07", "ton": "content", "texte": "Une couronne ! Le roi du terrain, c'est moi. Merci !", "entendu": "Une couronne, le roi du terrain, c'est moi. Merci!", "score": 1.0}
+{"id": "kdo2_08", "ton": "content", "texte": "Un petit chien ! Il court plus vite que mon attaquant !", "entendu": "à petit chat, il court plus vite que mon attaquant.", "score": 0.92}
+{"id": "kdo2_09", "ton": "content", "texte": "Des lunettes de soleil ! Maintenant, je recale avec style.", "entendu": "Des lunettes de soleil, maintenant je recale avec style.", "score": 1.0}
+{"id": "kdo2_10", "ton": "content", "texte": "Avec ces lunettes, je vois même ceux qui écrivent pas !", "entendu": "Avec ces lunettes, je vois même ceux qui écrivent pas.", "score": 1.0}
+{"id": "kdo2_11", "ton": "content", "texte": "Des confettis ! Qui va balayer le terrain ? Pas moi !", "entendu": "des confettis qui va balayer le terrain, pas moi.", "score": 1.0}
+{"id": "kdo2_12", "ton": "content", "texte": "Deux moustaches dans le même live ? Le stade est trop petit !", "entendu": "Deux moustaches dans le même live, le stade est trop petit.", "score": 1.0}
+{"id": "kdo2_13", "ton": "content", "texte": "Une casquette ! Je la mets par-dessus l'autre. Double style !", "entendu": "Une casquette, je l'aimais par-dessus l'autre, double style.", "score": 0.94}
+{"id": "kdo2_14", "ton": "content", "texte": "Des cœurs avec les mains ! Le coach fond comme une glace.", "entendu": "Des coeurs avec les mains, le coach font comme une glace.", "score": 0.95}
+{"id": "kdo2_15", "ton": "content", "texte": "Un gros cœur ! Le coach est ému. Personne ne regarde ?", "entendu": "Un gros coeur! Le coach est ému! Personne ne regarde!", "score": 0.97}
+{"id": "kdo2_16", "ton": "content", "texte": "Du parfum ! Josiane, c'est toi qui leur as dit ?", "entendu": "du parfum. Josiane, c'est toi qui leur a dit.", "score": 0.99}
+{"id": "kdo2_17", "ton": "content", "texte": "Un donut ! Josiane, tu touches pas, il est à moi !", "entendu": "Un donu, Josiane, tu te touches pas, il est à moi.", "score": 0.96}
+{"id": "kdo2_18", "ton": "content", "texte": "Un donut ! Le régime commence demain. Comme d'habitude.", "entendu": "Un doughnut, le régime commence demain, comme d'habitude.", "score": 0.97}
+{"id": "kdo2_19", "ton": "content", "texte": "Une glace ! Le coach fond. Mais de plaisir.", "entendu": "Une glace, le coach font, mais de plaisir.", "score": 0.97}
+{"id": "kdo2_20", "ton": "content", "texte": "Une rose ! Ça sent bon dans le vestiaire, ça !", "entendu": "Une rose, ça se sent bon dans le vestiaire, ça.", "score": 0.96}
+{"id": "kdo2_21", "ton": "content", "texte": "Une rose ! Merci. Mais ça change rien au verdict, hein !", "entendu": "Une rose, merci, mais ça ne change rien au verdict, hein?", "score": 0.97}
+{"id": "kdo2_22", "ton": "content", "texte": "Une rose ? Je la garde entre les dents, comme un artiste !", "entendu": "Une rose, je la garde entre les dents comme un artiste.", "score": 1.0}
+{"id": "kdo2_23", "ton": "content", "texte": "Encore une rose ! Mon vestiaire ressemble à un fleuriste !", "entendu": "Encore une rose, mon vestiaire ressemble à un floriste.", "score": 0.97}
+{"id": "kdo2_24", "ton": "content", "texte": "Un petit cœur ! Arrête, je suis un coach sévère, moi !", "entendu": "A petit cœur! Arrête! Je suis un coach sévère, moi!", "score": 0.97}
+{"id": "kdo2_25", "ton": "content", "texte": "Un cœur ! Bon. Je souris. Mais juste une seconde.", "entendu": "Un cœur, bon, je souris, mais juste une seconde.", "score": 1.0}
+{"id": "kdo2_26", "ton": "content", "texte": "GG ! Mais le match est pas fini, hein !", "entendu": "Cog, mais le match n'est pas fini, hein.", "score": 0.93}
+{"id": "kdo2_27", "ton": "content", "texte": "Un TikTok ! Petit, mais costaud. Comme mon arrière gauche.", "entendu": "Un tic-toc petit, mais costaud, comme mon arrière gauche.", "score": 0.95}
+{"id": "kdo2_28", "ton": "content", "texte": "Merci pour le TikTok ! Je l'accroche dans le vestiaire.", "entendu": "Merci pour le TikTok, je l'accroche dans le vestiaire.", "score": 1.0}
