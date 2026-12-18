@@ -745,7 +745,7 @@ let dernierMerci = 0;
 function surSuivi(u) {
   const v = spect(u);
   if (v.pays) { ajouterPoints(v.pays, 5); sauverJour(); } else mettreEnReserve(v, 5);
-  toast(`<span><b>${esc(v.nom)}</b> suit le live${v.pays ? ' · +5 pour ' + esc(PAR_CODE[v.pays]) : ' · écris ton pays : +5 pour lui'}</span>`, 'suivi');
+  toast(`<span><b>${esc(v.nom)}</b> suit le live${v.pays ? ' · +5 pour ' + esc(PAR_CODE[v.pays]) : ' · écris ton pays : +5 points'}</span>`, 'suivi');
   if (Date.now() - dernierMerci > 20000 && annonces.length < 2) {
     dernierMerci = Date.now();
     annonces.push({ t: remplir(tirer(!v.pays && REPLIQUES.merciFollowSansPays ? REPLIQUES.merciFollowSansPays : REPLIQUES.merciFollow), pseudoParle(v.nom, v.id), v.pays), expr: 'content', qui: v, micro: nomMicro(v) && `${nomMicro(v)} rejoint le club !` });
@@ -754,7 +754,7 @@ function surSuivi(u) {
 function surPartage(u) {
   const v = spect(u);
   if (v.pays) { ajouterPoints(v.pays, 5); sauverJour(); } else mettreEnReserve(v, 5);
-  toast(`<span><b>${esc(v.nom)}</b> a partagé le live${v.pays ? ' · +5' : ' · écris ton pays : +5 pour lui'}</span>`, 'suivi');
+  toast(`<span><b>${esc(v.nom)}</b> a partagé le live${v.pays ? ' · +5' : ' · écris ton pays : +5 points'}</span>`, 'suivi');
 }
 
 // ---------- Verdicts ----------
@@ -1642,7 +1642,10 @@ function recevoirBrut(o) {
   const d = o.data || o;
   type = TYPES[type] || type;
   if (/social/i.test(type)) {
-    const t = JSON.stringify(d).toLowerCase();
+    // Follow ou partage : on regarde le texte affiché par TikTok (Euler Stream envoie aussi des champs « followCount » à chaque fois)
+    const c = d.common || {};
+    let t = JSON.stringify([d.displayType, d.label, d.action, c.displayText, c.describe, o.label]).toLowerCase();
+    if (!/follow|share/.test(t)) t = JSON.stringify(Object.assign({}, d, { user: null })).replace(/"\w+":/g, '').toLowerCase();
     type = /follow/.test(t) ? 'follow' : /share/.test(t) ? 'share' : '';
   }
   if (!type) return;
