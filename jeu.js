@@ -468,6 +468,11 @@ function surCommentaire(u, texte) {
   if (finLive === 2) { vestiaireFerme(v); return 'live terminé'; }
   const code = trouverPays(texte);
   if (quiz && code === quiz.code && !grossier(texte)) { quizGagne(v); return 'quiz drapeau gagné ✔'; }
+  // Pendant le quiz (et juste après), un message qui n'est qu'un nom de pays est une réponse au quiz, pas une candidature
+  if (code && !grossier(texte) && estReponseQuiz(texte)) {
+    if (quiz) { quizMauvaise(v, code); return 'quiz : mauvaise réponse'; }
+    if (quizFini && Date.now() - quizFini.t < 20000 && code === quizFini.code) { quizTropTard(v); return 'quiz : trop tard'; }
+  }
   if (code) v.pays = code;
   const maintenant = Date.now();
   if (grossier(texte)) { clasher(v); return 'gros mot : clash'; }
@@ -888,7 +893,29 @@ const QUIZ_PAYS = ['br', 'jp', 'ca', 'it', 'de', 'es', 'pt', 'ar', 'mx', 'us', '
   'ma', 'dz', 'tn', 'eg', 'sn', 'ci', 'cm', 'ng', 'gh', 'za', 'ke', 'et', 'cd', 'ml', 'kr', 'cn', 'in', 'pk', 'sa', 'qa', 'lb', 'ps', 'ir', 'iq',
   'ru', 'ua', 'pl', 'hr', 'rs', 'al', 'co', 'uy', 'cl', 'pe', 've', 'jm', 'cu', 'ht', 'au', 'vn', 'th', 'ph', 'bd', 'np', 'kz', 'ga', 'bf', 'mr', 'km', 'cv', 'ao']
   .filter(c => PAR_CODE[c]);
-let quiz = null, quizAffiche = false, dernierQuiz = Date.now();
+let quiz = null, quizAffiche = false, dernierQuiz = Date.now(), quizFini = null;
+// « Turquie », « c'est la Turquie », « 🇹🇷 » : une réponse au quiz (rien d'autre que le pays et des petits mots)
+const MOTS_QUIZ = new Set('c est cest ca sa la le les l du de des au aux en un une je j pense crois dirais dis dit quiz drapeau facile trop ez mdr lol ptdr sur sure bien ouais oui ah hmm euh alors bah ben coach dede'.split(' '));
+const ALIAS_LONGS = [...INDEX.keys()].filter(k => k.includes(' ')).sort((a, b) => b.length - a.length);
+function estReponseQuiz(texte) {
+  let n = ' ' + norm(texte) + ' ';
+  for (const k of ALIAS_LONGS) if (n.includes(' ' + k + ' ')) n = n.split(' ' + k + ' ').join(' ');
+  return n.split(' ').filter(m => m && !MOTS_QUIZ.has(m) && !variantes(m).some(x => INDEX.has(x))).length === 0;
+}
+let dernierNon = 0, dernierToastNon = 0;
+function quizMauvaise(v, code) {
+  const maintenant = Date.now();
+  if (maintenant - dernierToastNon > 1500) { dernierToastNon = maintenant; toast(`${imgDrapeau(code, 48, 36)}<span>❌ <b>${esc(v.nom)}</b> : ${esc(PAR_CODE[code])} ? Non !</span>`, 'rouge'); }
+  if (maintenant - dernierNon > 9000 && !annonces.length) {
+    dernierNon = maintenant;
+    annonces.push({ t: tirer([`${PAR_CODE[code]} ? Non ! Regarde mieux ce drapeau !`, `Non, ce n'est pas ${PAR_CODE[code]} ! Qui dit mieux ?`, `${PAR_CODE[code]} ? Raté ! Cherchez encore !`]), expr: 'fache', qui: v });
+  }
+}
+function quizTropTard(v) {
+  if (Date.now() - dernierToastNon < 1500) return;
+  dernierToastNon = Date.now();
+  toast(`<span>⏱️ <b>${esc(v.nom)}</b> : trop tard, c'était déjà fini ! Prochain quiz bientôt</span>`, 'suivi');
+}
 const QUIZ_RECENTS = [];
 function lancerQuiz() {
   const choix = QUIZ_PAYS.filter(c => !QUIZ_RECENTS.includes(c));
@@ -905,11 +932,19 @@ function lancerQuiz() {
   $('p-pays').textContent = '? ? ?';
   $('p-type').textContent = 'QUIZ DRAPEAU 🧠';
   $('p-nom').textContent = 'Quel est ce pays ?';
-  $('p-raison').textContent = 'Le premier qui trouve gagne 10 points. Écris-le en commentaire 👇';
+  $('p-raison').textContent = 'Le premier qui trouve gagne 10 points. Écris juste le nom du pays 👇';
   quizAffiche = true;
   son('sifflet');
   annonces.push({ t: 'Quiz drapeau ! Quel est ce pays ? Le premier qui trouve gagne 10 points pour son équipe !', expr: 'content',
     micro: 'Quiz drapeau ! Quel est ce pays ? Le premier qui trouve gagne dix points !' });
+}
+// Personne n'a trouvé au bout de 22 s : un indice (la première lettre)
+function quizIndice() {
+  quiz.indice = true;
+  const nom = PAR_CODE[quiz.code], l = norm(nom)[0].toUpperCase();
+  $('p-pays').textContent = l + ' …';
+  $('p-raison').textContent = `Indice : ça commence par « ${l} ». Écris juste le nom du pays 👇`;
+  annonces.push({ t: `Indice : ça commence par ${l} ! Allez, cherchez !`, expr: 'content', micro: `Petit indice : ça commence par la lettre ${l} !` });
 }
 function finQuiz(apres) {
   setTimeout(() => { if (quizAffiche && !quiz) majPasseport(null); }, apres);
@@ -917,6 +952,7 @@ function finQuiz(apres) {
 function quizGagne(v) {
   const code = quiz.code;
   quiz = null;
+  quizFini = { code, t: Date.now() };
   dernierQuiz = Date.now();
   const parle = pseudoParle(v.nom, v.id), nm = nomMicro(v);
   $('p-pays').textContent = PAR_CODE[code];
@@ -934,6 +970,7 @@ function quizGagne(v) {
 function quizRate() {
   const code = quiz.code;
   quiz = null;
+  quizFini = { code, t: Date.now() };
   dernierQuiz = Date.now();
   $('p-pays').textContent = PAR_CODE[code];
   $('p-type').textContent = 'QUIZ DRAPEAU';
@@ -979,6 +1016,7 @@ async function boucle() {
       calme++;
       if (calme === 1 && !quizAffiche) majPasseport(null);
       if (quiz && Date.now() - quiz.t > 45000) quizRate();
+      else if (quiz && !quiz.indice && Date.now() - quiz.t > 22000 && !annonces.length) quizIndice();
       else if (!quiz && calme >= 20 && finLive === 0 && Date.now() - dernierQuiz > 75000) { lancerQuiz(); continue; }
       if (calme % 22 === 8 && !quiz) {
         let t = tirer(REPLIQUES.attente);
@@ -1000,7 +1038,7 @@ async function boucle() {
 const lecture = e => e.parle + ' : ' + e.raison;
 const tonVerdict = x => x.verdict === 'admis' ? 'content' : x.ton === 'crie' ? 'crie' : 'fache';
 async function traiter(e) {
-  if (quiz) { toast(`${imgDrapeau(quiz.code, 48, 36)}<span>Quiz drapeau : c'était <b>${esc(PAR_CODE[quiz.code])}</b></span>`); quiz = null; }
+  if (quiz) { toast(`${imgDrapeau(quiz.code, 48, 36)}<span>Quiz drapeau : c'était <b>${esc(PAR_CODE[quiz.code])}</b></span>`); quizFini = { code: quiz.code, t: Date.now() }; quiz = null; }
   courant = e;
   const susp = !e.vip && suspendu(e.pays);
   const olaActive = !susp && !e.vip && olaReste > 0;
