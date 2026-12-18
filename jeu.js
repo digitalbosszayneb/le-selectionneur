@@ -2,7 +2,20 @@
 {
 const $ = id => document.getElementById(id);
 const attendre = ms => new Promise(r => setTimeout(r, ms));
-const auHasard = l => l[Math.floor(Math.random() * l.length)];
+const auHasardBrut = l => l[Math.floor(Math.random() * l.length)];
+// Mémoire des phrases déjà dites : Dédé choisit parmi celles qu'il n'a pas dites depuis le plus longtemps (pas de répétition)
+const DEJA_DIT = new Map();
+const cleTirage = x => typeof x === 'string' ? x : (x && typeof x.t === 'string') ? x.t : x;
+const auHasard = l => {
+  if (!l || l.length < 2) return l && l[0];
+  const age = x => DEJA_DIT.get(cleTirage(x)) || 0;
+  const tri = l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(p => p[1]).sort((a, b) => age(a) - age(b));
+  const neuves = tri.filter(x => !age(x)); // jamais dites : d'abord celles-là
+  const c = auHasardBrut(neuves.length ? neuves : tri.slice(0, Math.max(1, Math.ceil(l.length / 3))));
+  DEJA_DIT.set(cleTirage(c), Date.now());
+  if (DEJA_DIT.size > 3000) DEJA_DIT.delete(DEJA_DIT.keys().next().value);
+  return c;
+};
 // Le soir (18 h – 5 h) ou la journée : Dédé dit « Bonsoir » ou « Bonjour », « bonne soirée » ou « bonne journée »
 const leSoir = () => { const h = new Date().getHours(); return h >= 18 || h < 5; };
 const MOTS_SOIR = /ce soir|soirée|Bonsoir|Bonne nuit/, MOTS_JOUR = /pour aujourd'hui|de la journée|Bonjour !|Bonne journée/;
@@ -461,8 +474,12 @@ function recevoir(ev, d) {
   else if (ev === 'roomUser') surSpectateurs(Number(d.viewerCount ?? d.totalUser ?? d.total) || 0);
 }
 let dernierClash = 0;
+// Nombre de spectateurs (donné par TikTok) et dernier commentaire : quand des gens regardent sans écrire, Dédé les clashe
+let NB_SPECT = 0, dernierCommentaire = Date.now();
+function surSpectateurs(n) { NB_SPECT = n > 0 ? n : 0; }
 function surCommentaire(u, texte) {
   if (!texte.trim()) return 'message vide';
+  dernierCommentaire = Date.now();
   if (!propre(texte) || ignore(texte)) return 'filtré (lien ou mot interdit)';
   const v = spect(u);
   if (finLive === 2) { vestiaireFerme(v); return 'live terminé'; }
@@ -528,7 +545,7 @@ let dernierTransfert = 0;
 function transfertRefuse(v, autre) {
   const maintenant = Date.now();
   if (autre === 'ps' || maintenant - (v.transfert || 0) < 60000) return; // un message pour la Palestine : pas de remarque
-  v.transfert = maintenant;
+  v.transfert = maintenant; v.juge = null;
   toast(`${imgDrapeau(v.pays, 48, 36)}<span><b>${esc(v.nom)}</b> · équipe : ${esc(PAR_CODE[v.pays])} (une seule par live)</span>`, 'suivi');
   if (maintenant - dernierTransfert < 12000 || annonces.length >= 2 || !REPLIQUES.transfert) return;
   dernierTransfert = maintenant;
@@ -559,7 +576,7 @@ let dernierRepartie = 0;
 function repartie(v, texte) {
   const maintenant = Date.now();
   if (maintenant - dernierRepartie < 8000 || maintenant - (v.rep || 0) < 40000 || annonces.length >= 2) return false;
-  const juge = v.juge && maintenant - v.juge.t < 120000 ? v.juge.verdict : null;
+  const juge = v.juge && maintenant - v.juge.t < 60000 ? v.juge.verdict : null;
   const n = ' ' + norm(texte) + ' ';
   const auCoach = aMot(n, 'dede|coach|selectionneur');
   for (const c of window.REPLIQUES.repartie || []) {
@@ -567,7 +584,9 @@ function repartie(v, texte) {
     if (!((c.mots && aMot(n, c.mots)) || (c.re && new RegExp(c.re, 'u').test(texte)))) continue;
     dernierRepartie = maintenant; v.rep = maintenant;
     const t = remplir(tirer(c.t), pseudoParle(v.nom, v.id), v.pays);
-    annonces.push({ t, expr: c.expr || (c.crie ? 'crie' : 'fache'), crie: !!c.crie, sifflet: !!c.sifflet, qui: v });
+    annonces.push({ t, expr: c.expr || (c.crie ? 'crie' : 'fache'), crie: !!c.crie, sifflet: !!c.sifflet, qui: v,
+      // une réplique pour un sélectionné n'est jamais dite si son dernier verdict a changé entre-temps
+      siJuge: juge && c.pour ? juge : null, expire: maintenant + 30000 });
     return true;
   }
   return false;
@@ -895,6 +914,7 @@ async function boucle() {
       const a = annonces.shift();
       const o = typeof a === 'string' ? { t: a } : a;
       if (o.expire && Date.now() > o.expire) continue; // un merci arrivé trop tard : le message à l'écran a suffi
+      if (o.siJuge && !(o.qui && o.qui.juge && o.qui.juge.verdict === o.siJuge)) continue;
       if (o.faire) o.faire();
       prechargerMicro();
       let opt = o;
@@ -928,18 +948,7 @@ async function boucle() {
       if (quiz && Date.now() - quiz.t > 45000) quizRate();
       else if (quiz && !quiz.indice && Date.now() - quiz.t > 22000 && !annonces.length) quizIndice();
       else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000) { lancerQuiz(); continue; }
-      if (calme % 12 === 6 && !quiz) {
-        const coleres = avecVoix(REPLIQUES.coleres);
-        if (coleres && Math.random() < 0.5) {
-          const t = tirer(coleres), ids = await pretAParler(t, 'crie');
-          await coupDeSifflet(); son('colere'); expression('crie'); bulle(t, true);
-          await parler(t, false, 'crie', null, ids ? { ids } : undefined);
-        } else {
-          const t = tirer(REPLIQUES.attente), ids = await pretAParler(t);
-          if (Math.random() < 0.4) await coupDeSifflet();
-          expression(''); bulle(t); await parler(t, false, undefined, null, ids ? { ids } : undefined);
-        }
-      }
+      if (calme % 10 === 5 && !quiz) await momentCalme();
       await attendre(1000);
       continue;
     }
@@ -947,6 +956,58 @@ async function boucle() {
     prechargerMicro(e);
     await traiter(e);
   }
+}
+// ---------- Quand c'est calme : Dédé parle tout seul, clashe ceux qui regardent sans écrire, se dispute avec la speakerine ----------
+let dernierPassants = 0;
+const plusRien = () => file.length > 0 || annonces.length > 0 || !!quiz;
+async function dedeDit(t, ton, sifflet) {
+  const crie = ton === 'crie';
+  const ids = await pretAParler(t, ton);
+  if (crie) { if (sifflet) await coupDeSifflet(); son('colere'); }
+  expression(crie ? 'crie' : ton === 'content' ? 'content' : ton === 'fache' ? 'fache' : '');
+  bulle(t, crie);
+  await parler(t, false, ton, null, ids ? { ids } : undefined);
+}
+// La speakerine du stade (voix de synthèse) ; sans elle, sa phrase s'affiche quand même sur le bandeau du micro
+async function speakerineDit(t, gong) {
+  if (await direMicro(t, gong)) return;
+  const m = $('micro');
+  m.querySelector('span').textContent = t; m.classList.add('on');
+  await attendre(1300 + t.length * 45);
+  m.classList.remove('on');
+}
+const nbPersonnes = n => n === 1 ? 'une personne' : n + ' personnes';
+async function jouerSketch(sk) {
+  let premierCri = true;
+  for (let i = 0; i < sk.length; i++) {
+    if (i && plusRien()) return; // quelqu'un écrit : le sketch s'arrête, le jeu passe avant
+    const etape = sk[i];
+    if (etape.m) { await speakerineDit(etape.m.replace('{n}', nbPersonnes(NB_SPECT)), i === 0); await attendre(250); }
+    else { await dedeDit(etape.d, etape.ton || 'fache', etape.ton === 'crie' && premierCri); if (etape.ton === 'crie') premierCri = false; await attendre(400); }
+  }
+}
+// Les sketchs dont toutes les répliques de Dédé ont sa voix passent d'abord
+function sketchsDisponibles() {
+  const l = REPLIQUES.sketchs || [];
+  const ok = l.filter(sk => sk.every(e => !e.d || avecVoix([e.d])));
+  return ok.length ? ok : l;
+}
+async function momentCalme() {
+  const r = Math.random(), maintenant = Date.now();
+  // Des gens regardent, personne n'écrit : la speakerine compte, Dédé clashe
+  if (NB_SPECT > 0 && maintenant - dernierCommentaire > 40000 && maintenant - dernierPassants > 75000 && REPLIQUES.passants) {
+    dernierPassants = maintenant;
+    if (Math.random() < 0.6) await speakerineDit(tirer(REPLIQUES.passantsMicro).replace('{n}', nbPersonnes(NB_SPECT)), true);
+    if (!plusRien()) await dedeDit(tirer(REPLIQUES.passants), Math.random() < 0.6 ? 'crie' : 'fache', true);
+    return;
+  }
+  if (r < 0.45 && REPLIQUES.sketchs) return jouerSketch(tirer(sketchsDisponibles()));
+  const coleres = avecVoix(REPLIQUES.coleres);
+  if (r < 0.65 && coleres) return dedeDit(tirer(coleres), 'crie', true);
+  if (r < 0.85 && REPLIQUES.solo) return dedeDit(tirer(REPLIQUES.solo), 'content');
+  const t = tirer(REPLIQUES.attente);
+  if (Math.random() < 0.4) await coupDeSifflet();
+  return dedeDit(t);
 }
 const lecture = e => e.parle + ' : ' + e.raison;
 const tonVerdict = x => x.ton === 'crie' ? 'crie' : x.verdict === 'admis' ? 'content' : 'fache';
@@ -981,6 +1042,7 @@ async function traiter(e) {
   const admis = x.verdict === 'admis';
   // Recalé faute de pays : s'il écrit son pays maintenant, il repassera avec sa raison
   const sv = SPECT.get(e.id);
+  if (sv) sv.juge = { verdict: x.verdict, t: Date.now() }; // le verdict compte dès qu'il s'affiche (pour la répartie)
   if (sv) sv.attentePays = !e.pays && !e.grossier && e.raison && !admis ? { raison: e.raison, t: Date.now() } : null;
   const crie = x.ton === 'crie';
   const tonV = tonVerdict(x), optV = appele ? {} : { qui: e };
@@ -1950,6 +2012,7 @@ function simuler(type) {
 }
 function demoAuto() {
   const cycle = () => {
+    if (window.SELECTION && window.SELECTION.calme) { setTimeout(cycle, 2000); return; } // pour tester les moments calmes
     const r = Math.random();
     if (file.length < 9) simuler('com');
     if (r < 0.5) recevoir('like', { ...fauxUser(), likeCount: 5 + Math.floor(Math.random() * 30) });
@@ -2233,5 +2296,5 @@ etat(DEMO ? 'mode démo' : 'en attente', DEMO);
 if (DEMO) lancer();
 
 // Pour les tests
-window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive };
+window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
 }

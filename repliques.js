@@ -277,6 +277,47 @@ window.REPLIQUES = {
   // Répartie : quand quelqu'un répond à Dédé après son verdict (ou l'interpelle).
   // pour = seulement après ce verdict ; libre = marche aussi si on parle au coach sans avoir été jugé.
   // crie = Dédé s'énerve ; sifflet = coup de sifflet avant.
+  // Quand c'est calme : petits sketchs entre Dédé (voix enregistrée) et la speakerine du stade, Josiane (voix de synthèse : elle lit tout).
+  // m = Josiane au micro ; d = Dédé, avec son ton (content, normal, fache, crie). {n} = nombre de spectateurs.
+  sketchs: [
+    [{ m: "Information du stade : il n'y a toujours personne dans le tchat." }, { d: "Merci Josiane, j'avais pas remarqué ! Tu veux une médaille ?", ton: 'fache' }],
+    [{ m: 'Coach Dédé, on vous signale que vous parlez tout seul.' }, { d: 'Je parle pas tout seul, je parle aux timides ! Ils sont là, ils lisent, ils se cachent !', ton: 'crie' }],
+    [{ m: 'Rappel : pour être sélectionné, écrivez votre pays, et pourquoi vous méritez votre place.' }, { d: "Voilà ! Même Josiane a compris, et c'est un micro !", ton: 'fache' }],
+    [{ d: 'Josiane, combien de candidatures ?', ton: 'normal' }, { m: 'Zéro, coach.' }, { d: 'Zéro ? Même mon poisson rouge a postulé !', ton: 'crie' }],
+    [{ m: 'Le coach est prié de se calmer.' }, { d: 'Je suis calme ! Je suis très, très calme !', ton: 'crie' }],
+    [{ d: 'Josiane, mets-nous un peu de musique.', ton: 'normal' }, { m: "Désolée coach, je n'ai que ma voix." }, { d: "Alors chante ! Non. Chante pas, s'il te plaît.", ton: 'normal' }],
+    [{ m: 'Le coach vient de faire tomber son sifflet.' }, { d: 'Josiane ! Arrête de raconter ma vie au micro !', ton: 'crie' }],
+    [{ m: 'Annonce : le coach cherche des joueurs. Même des mauvais.' }, { d: "Pas des mauvais ! Bon. D'accord, des mauvais. Mais motivés !", ton: 'fache' }],
+    [{ d: "Josiane, tu crois qu'ils m'aiment ?", ton: 'normal' }, { m: 'Ils ont peur de vous, coach.' }, { d: "Parfait. C'est le but.", ton: 'content' }],
+    [{ m: 'Point météo : il fait très froid dans ce tchat.' }, { d: 'Écrivez, ça réchauffe ! Un pays, une raison, et il fait trente degrés !', ton: 'fache' }],
+    [{ d: 'Josiane, dis-leur que je suis gentil.', ton: 'normal' }, { m: 'Le coach est gentil.' }, { d: 'Elle ment très bien, hein ? Écrivez quand même !', ton: 'content' }],
+    [{ m: 'On me signale que le coach a mangé tous les donuts du vestiaire.' }, { d: "C'est faux ! J'en ai mangé six. Bon, sept.", ton: 'crie' }],
+    [{ m: "Quelqu'un regarde le live depuis son lit." }, { d: 'Je te vois sous ta couette ! Sors une main et écris ton pays !', ton: 'crie' }],
+    [{ d: 'Josiane, fais une annonce qui fait peur.', ton: 'normal' }, { m: "Attention : le coach s'ennuie." }, { d: 'Voilà. Maintenant, tremblez. Et écrivez.', ton: 'fache' }],
+    [{ m: 'Le coach demande un peu de respect.' }, { d: 'Beaucoup de respect ! Et des commentaires !', ton: 'crie' }],
+    [{ d: "Josiane, c'est quoi le score ?", ton: 'normal' }, { m: 'Zéro à zéro, coach. Comme le tchat.' }, { d: 'Elle se moque de moi en direct ! Tu es virée !', ton: 'crie' }, { m: 'Je suis un micro, coach.' }, { d: 'Alors tu es débranchée !', ton: 'crie' }]
+  ],
+  // Des gens regardent mais personne n'écrit : Josiane compte, Dédé clashe ceux qui passent
+  passantsMicro: ["Il y a {n} dans le stade, et zéro commentaire !", 'Coach, {n} nous regardent en silence.', "Je compte {n} dans les tribunes. Et personne n'écrit."],
+  passants: [
+    'Je vous vois ! Vous passez, vous rentrez pas, vous dites même pas bonjour. Ok. Ça marche !',
+    'Eh toi, là, qui regardes sans rien dire ! Oui, toi ! Écris ton pays !',
+    "Vous regardez et vous écrivez rien ? C'est un match ici, pas un musée !",
+    'Ceux qui passent sans commenter, je note vos têtes. Un sélectionneur, ça oublie rien !',
+    "Tu scrolles, tu t'arrêtes, tu repars ? Reviens ici tout de suite !",
+    'Vous me regardez comme à la télé ! Ici, on participe ! Un pays, une raison !',
+    'Vous êtes là, je vous entends respirer ! Écrivez !'
+  ],
+  // Dédé tout seul : il se fait rire, il blague
+  solo: [
+    "Ha ha ha ! Je me fais rire tout seul. C'est grave, docteur ?",
+    "Hier, j'ai fait une sélection. J'ai recalé mon reflet. Il avait pas de raison.",
+    "Mon sifflet, c'est mon meilleur ami. Lui au moins, il me répond.",
+    "Si personne n'écrit dans trente secondes, je sélectionne la plante verte !",
+    'Mon équipe est tellement vide que le ballon joue tout seul !',
+    "Je m'entraîne. Sélectionné ! Recalé ! Sélectionné ! Ça fait du bien, même dans le vide.",
+    "Ha ha ! J'ai pensé à un truc drôle. Je vous le dis pas, vous écrivez pas."
+  ],
   repartie: [
     { mots: 'nul|nulle|naze|guignol|clown|bouffon|boloss|idiot|debile|abruti|con|conne|tg|ta gueule|ferme la|degage|vieux|papy|chauve|incompetent|nullos|honte', libre: true, crie: true, sifflet: true,
       t: ['Nul ? J\'ai entraîné des plots plus vifs que toi. Recalé, deux fois !', 'Vieux, mais sélectionneur. Toi, jeune, mais recalé.', 'Clown ? Le seul cirque ici, c\'est ta candidature !', 'Tu me clashes ? Moi j\'ai un sifflet. Et je m\'en sers !', 'C\'est moi qui ai le micro, {p}. Toi t\'as un clavier.', 'Un mot de plus et je te mets gardien des toilettes !', 'Continue de parler, ça me fait de l\'ambiance.'] },

@@ -116,10 +116,14 @@ Pour tester sans live, utiliser le mode démo.
 - Le texte et la voix démarrent en même temps.
 - Dédé plus énervé : cris, coups de colère quand c'est calme.
 
-**En cours (dernière demande)** :
-- plus de répétition : mémoire des phrases déjà dites ;
-- « Me remercie pas, remercie ta chance » ne doit plus être dit après un refus ;
-- sketchs Dédé ↔ speakerine et clashs « vous passez sans commenter » quand c'est calme.
+- Plus de répétition : `auHasard()` garde en mémoire les phrases déjà dites (`DEJA_DIT`). Il choisit d'abord celles jamais dites, puis les plus anciennes.
+- « Me remercie pas, remercie ta chance » n'est plus dit après un refus :
+  - le verdict compte dès qu'il s'affiche ;
+  - la réplique est vérifiée au moment où Dédé la dit (`siJuge`).
+- Moments calmes (`momentCalme()` dans `jeu.js`, listes `sketchs`, `passants`, `passantsMicro` et `solo` dans `repliques.js`) :
+  - sketchs entre Dédé et la speakerine Josiane ;
+  - clash de ceux qui regardent sans écrire (avec le nombre de spectateurs donné par TikTok) ;
+  - blagues en solo, coups de colère, quiz.
 
 ## 9. Idées pour la suite
 
