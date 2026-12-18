@@ -1602,6 +1602,34 @@ function nomMicro(q) {
   return p.length >= 2 ? p : '';
 }
 // Le message du spectateur, nettoyé pour être lu : sans émojis, sans lettres répétées, pas trop long
+// Le speaker vient d'annoncer le pays : on ne le relit pas dans la candidature (« Algérie, je dribble… » → « je dribble… »)
+function oterPays(texte, code) {
+  if (!code) return texte;
+  const mots = String(texte || '').replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, m => {
+    const c = String.fromCharCode(...[...m].map(x => x.codePointAt(0) - 0x1F1E6 + 97));
+    return c === code ? ' ' : m;
+  }).split(/\s+/).filter(Boolean);
+  const cle = k => k.replace(/^(?:l|d|de|du|la|le|les|en|au) /, '');
+  const estLui = (k, seul) => INDEX.get(k) === code || INDEX.get(cle(k)) === code || (seul && variantes(cle(k)).some(v => INDEX.get(v) === code));
+  // Seulement au début et à la fin du message : au milieu (« je suis algérienne et… »), la phrase reste entière
+  const vide = m => !norm(m);
+  const auBout = (debut) => {
+    for (;;) {
+      if (!mots.length) return;
+      const idx = debut ? 0 : mots.length - 1;
+      if (vide(mots[idx])) { mots.splice(idx, 1); continue; }
+      let pris = 0;
+      for (let L = Math.min(MAXMOTS, mots.length); L >= 1; L--) {
+        const k = norm((debut ? mots.slice(0, L) : mots.slice(-L)).join(' '));
+        if (k && estLui(k, L === 1)) { pris = L; break; }
+      }
+      if (!pris) return;
+      if (debut) mots.splice(0, pris); else mots.splice(-pris, pris);
+    }
+  };
+  auBout(true); auBout(false);
+  return mots.join(' ').replace(/^[\s,;:.!?\-–—+&|/]+/u, '').trim();
+}
 function raisonDite(r) {
   let t = sansEmoji(String(r || '')).replace(/(\p{L})\1{2,}/gu, '$1').replace(/([!?.])\1+/g, '$1').replace(/[#@*_~<>]/g, ' ').replace(/\s+/g, ' ').trim();
   if (t.length > 110) t = t.slice(0, 110).replace(/\s+\S*$/, '') + '…';
@@ -1622,7 +1650,7 @@ function decouper(t) {
 function morceauxAppel(e) {
   const nm = nomMicro(e);
   const appel = (nm ? `Joueur suivant : ${nm}` : 'Joueur suivant') + (e.pays ? `. ${PAR_CODE[e.pays]} !` : ' !');
-  const r = R.lire && e.raison && !e.grossier ? raisonDite(e.raison) : '';
+  const r = R.lire && e.raison && !e.grossier ? raisonDite(oterPays(e.raison, e.pays)) : '';
   // Il n'a écrit que son pays : pas besoin de le relire
   const lecture = r && motsHorsPays(r) > 0 ? decouper('Sa candidature : ' + r) : [];
   return [appel, ...lecture];
@@ -2162,5 +2190,5 @@ etat(DEMO ? 'mode démo' : 'en attente', DEMO);
 if (DEMO) lancer();
 
 // Pour les tests
-window.SELECTION = { quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive };
+window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive };
 }
