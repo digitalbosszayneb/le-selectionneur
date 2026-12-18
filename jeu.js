@@ -449,6 +449,7 @@ function recevoir(ev, d) {
   else if (ev === 'follow') surSuivi(lireUser(d));
   else if (ev === 'share') surPartage(lireUser(d));
   else if (ev === 'subscribe') surCadeauSimple(lireUser(d), 'un abonnement', 100);
+  else if (ev === 'member') surArrivee(lireUser(d));
 }
 let dernierClash = 0;
 function surCommentaire(u, texte) {
@@ -742,6 +743,22 @@ function surLikes(n) {
   }
   majObjectif();
 }
+// Quelqu'un arrive dans le live : le speaker l'accueille et lui dit quoi faire.
+// Sans inonder : chacun n'est accueilli qu'une fois, un accueil toutes les 25 s au plus, et seulement quand c'est calme.
+const ACCUEILLIS = new Set();
+let dernierAccueil = 0, dernierToastArrivee = 0;
+function surArrivee(u) {
+  if (!u || u.id === 'anonyme' || finLive === 2 || ACCUEILLIS.has(u.id)) return;
+  ACCUEILLIS.add(u.id);
+  const v = spect(u);
+  const maintenant = Date.now();
+  if (maintenant - dernierToastArrivee > 4000) { dernierToastArrivee = maintenant; toast(`<span>👋 <b>${esc(v.nom)}</b> arrive dans le stade</span>`, 'suivi'); }
+  if (v.entree || maintenant - dernierAccueil < 25000 || annonces.length || file.length > 2) return;
+  dernierAccueil = maintenant;
+  const nm = nomMicro(v);
+  annonces.push({ t: `Bienvenue ${pseudoParle(v.nom, v.id)} ! Commente ton pays et pourquoi tu veux être recruté !`, expr: 'content', accueil: true,
+    micro: `Bienvenue${nm ? ' ' + nm : ''} ! Commente ton pays, et pourquoi tu veux être recruté !` });
+}
 let dernierMerci = 0;
 function surSuivi(u) {
   const v = spect(u);
@@ -815,7 +832,14 @@ async function boucle() {
       if (o.faire) o.faire();
       prechargerMicro();
       let opt = o;
-      if (o.micro && await direMicro(o.micro)) opt = Object.assign({}, o, { qui: null }); // le speaker a dit le nom : Dédé ne le répète pas
+      const ditMicro = !!o.micro && await direMicro(o.micro);
+      if (ditMicro) opt = Object.assign({}, o, { qui: null }); // le speaker a dit le nom : Dédé ne le répète pas
+      if (o.accueil) { // accueil d'un spectateur : le speaker a tout dit ; sinon Dédé le dit avec sa voix enregistrée
+        expression('content');
+        if (ditMicro) { bulle(o.t); await attendre(1800); } else { bulle(bienvenue()); await parler(bienvenue(), false, 'content'); }
+        await attendre(400);
+        continue;
+      }
       if (o.sifflet) await coupDeSifflet();
       expression(o.expr || 'content');
       if (o.crie) son('colere');
