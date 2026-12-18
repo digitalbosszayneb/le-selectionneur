@@ -919,8 +919,25 @@ async function traiter(e) {
 }
 
 // ---------- Affichage ----------
+// Écran à l'horizontale (tablette en « Jeu mobile ») : TikTok envoie une image paysage, on passe en deux colonnes
+const enPaysage = () => document.body.classList.contains('paysage');
 function ajuster() {
-  document.documentElement.style.setProperty('--k', Math.min(innerWidth / 1080, innerHeight / 1920));
+  const pays = innerWidth > innerHeight * 1.15;
+  document.body.classList.toggle('paysage', pays);
+  if (pays && !$('decor-g')) {
+    const c = $('decor').cloneNode(true);
+    c.id = 'decor-g';
+    c.querySelectorAll('[id]').forEach(n => { if (!n.closest('defs')) n.removeAttribute('id'); });
+    c.querySelectorAll('.cabine').forEach(n => n.remove());
+    $('scene').insertBefore(c, $('decor'));
+  }
+  const st = document.documentElement.style;
+  if (!pays) { st.setProperty('--k', Math.min(innerWidth / 1080, innerHeight / 1920)); return; }
+  // Hauteur adaptée à l'écran (16:10 sur tablette) : plus de stade au lieu de bandes noires
+  const H = Math.round(Math.min(1400, Math.max(1080, 2160 * innerHeight / innerWidth)));
+  st.setProperty('--hp', H + 'px');
+  st.setProperty('--ex', (H - 1080) + 'px');
+  st.setProperty('--k', Math.min(innerWidth / 2160, innerHeight / H));
 }
 function majStats() {
   $('n-admis').textContent = J.admis.toLocaleString('fr-FR');
@@ -1184,7 +1201,7 @@ function confettis(n) {
   for (let i = 0; i < n; i++) {
     const c = document.createElement('div');
     c.className = 'confetti';
-    c.style.left = Math.random() * 1080 + 'px';
+    c.style.left = Math.random() * (enPaysage() ? 2160 : 1080) + 'px';
     c.style.background = tirer(cols);
     c.style.animationDuration = (2 + Math.random() * 2) + 's';
     c.style.animationDelay = Math.random() * 0.8 + 's';

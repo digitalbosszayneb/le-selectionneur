@@ -15,7 +15,8 @@ html,body{height:100%;margin:0}
 body{background:#040b1c;color:#fff;font:16px/1.4 Rubik,Arial,sans-serif;overflow:hidden}
 #scene{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform:translate(-50%,-50%) scale(var(--k));overflow:hidden;background:var(--nuit)}
 #scene>*{position:absolute}
-#decor,#avant{left:0;top:0;width:1080px;height:1920px}
+#decor,#decor-g,#avant{left:0;top:0;width:1080px;height:1920px}
+#decor-g{display:none}
 #avant{pointer-events:none}
 
 #titre{top:152px;left:0;width:100%;text-align:center;font:82px/1 Bungee,Impact,sans-serif;color:var(--jaune);text-shadow:0 7px 0 #c1121f,0 12px 0 #0006;margin:0;white-space:nowrap;letter-spacing:-1px}
@@ -318,6 +319,31 @@ body.demo #son-demo{display:block}
 
 @media (prefers-reduced-motion:reduce){#reaction.on{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#foule.ola circle,#coach,#coach.danse,#coach.joie,#coach.choc,#coach.malaise,#coach.hop,.kdo,.miam,#micro b,#scene.secousse,#reaction.on,#rx-mot,#flash.on,#yeux,#bulle,#fumee circle,.perso.marche svg,.perso.joie svg,.confetti,#f-abo{animation:none}}
+/* Tablette à l'horizontale (Jeu mobile TikTok) : deux colonnes, la fiche à gauche, le stade à droite */
+body.paysage #scene{width:2160px;height:var(--hp,1080px)}
+body.paysage #decor-g{display:block}
+body.paysage :is(#titre,#consigne,#bandeau,#stats,#guerre,#passeport,#suivant,#micro,#annonce,#coupe,#mega,#reaction,.flotte){translate:0 calc(var(--ex,0px) / 2)}
+body.paysage #decor{left:1080px;top:calc(var(--ex,0px) - 840px);box-shadow:-14px 0 30px #000b}
+body.paysage #avant{left:1080px;top:calc(var(--ex,0px) - 840px)}
+body.paysage #fenetre{left:1764px;top:calc(var(--ex,0px) + 102px)}
+body.paysage #bulle{left:1110px;top:calc(var(--ex,0px) + 34px)}
+body.paysage #toasts{left:1110px;top:calc(var(--ex,0px) + 310px)}
+body.paysage #file{left:1080px;top:calc(var(--ex,0px) + 460px);clip-path:inset(-300px 0 -300px 0)}
+body.paysage #barriere{left:1440px;top:calc(var(--ex,0px) + 500px)}
+body.paysage #plus{left:1094px;top:calc(var(--ex,0px) + 466px)}
+body.paysage #objectif{left:1120px;top:calc(var(--ex,0px) + 760px)}
+body.paysage #legende{left:1120px;top:calc(var(--ex,0px) + 848px)}
+body.paysage #defi{left:1120px;top:calc(var(--ex,0px) + 978px)}
+body.paysage #fin{left:1120px;top:calc(var(--ex,0px) + 450px)}
+body.paysage .kdo{left:1860px;top:calc(var(--ex,0px) + 10px)}
+body.paysage .miam{left:1680px;top:calc(var(--ex,0px) + 170px)}
+body.paysage .combo{top:calc(var(--ex,0px) + 300px)}
+body.paysage #titre{width:1080px}
+body.paysage #consigne,body.paysage #bandeau,body.paysage #micro{left:540px}
+body.paysage #stats{right:auto;width:1020px}
+body.paysage #suivant{right:auto;width:992px}
+body.paysage #mega{top:600px}
+body.paysage #reaction{left:540px}
 </style>
 </head>
 <body>
@@ -344,6 +370,7 @@ body.demo #son-demo{display:block}
     <g fill="#22894a"><rect y="1455" width="1080" height="60"/><rect y="1575" width="1080" height="60"/><rect y="1695" width="1080" height="60"/><rect y="1815" width="1080" height="60"/></g>
     <rect y="1398" width="1080" height="8" fill="#f2f2f2"/>
     <circle cx="540" cy="1980" r="230" fill="none" stroke="#f2f2f2" stroke-width="8" opacity=".85"/>
+    <g class="cabine">
     <path d="M628 858 L1078 858 L1062 922 L644 922Z" fill="#20263a"/>
     <text x="853" y="905" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="40" fill="#ffd23f">SÉLECTION</text>
     <rect x="650" y="920" width="400" height="478" fill="#2f3650"/>
@@ -355,6 +382,7 @@ body.demo #son-demo{display:block}
     <text x="764" y="1048" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="18" fill="#c1121f">4-4-2 ??</text>
     <path d="M950 968 h44 v18 c0 20 -10 32 -22 34 c-12 -2 -22 -14 -22 -34z" fill="#ffd23f" stroke="#b8890b" stroke-width="3"/>
     <rect x="962" y="1020" width="20" height="14" fill="#b8890b"/><rect x="954" y="1034" width="36" height="8" rx="3" fill="#8a6508"/>
+    </g>
   </svg>
 
   <div id="fenetre">
@@ -581,11 +609,11 @@ body.demo #son-demo{display:block}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12180835"></script>
-<script src="repliques.js?v=12180835"></script>
+<script src="pays.js?v=12180909"></script>
+<script src="repliques.js?v=12180909"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12180835" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12180835" onerror="void 0"></script>
-<script src="jeu.js?v=12180835"></script>
+<script src="voix/voix.js?v=12180909" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12180909" onerror="void 0"></script>
+<script src="jeu.js?v=12180909"></script>
 </body>
 </html>
