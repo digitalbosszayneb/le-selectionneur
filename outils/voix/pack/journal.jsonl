@@ -740,3 +740,19 @@
 {"id": "kdo2_28", "ton": "content", "texte": "Merci pour le TikTok ! Je l'accroche dans le vestiaire.", "entendu": "Merci pour le TikTok, je l'accroche dans le vestiaire.", "score": 1.0}
 {"id": "qpe_0", "ton": "fache", "texte": "Bonne réponse ! Mais t'es même pas dans l'équipe ! Écris ton pays et pourquoi tu mérites ta place !", "entendu": "Bonne réponse, mais t'es même pas dans l'équipe, écris ton pays et pourquoi tu mérites ta place.", "score": 1.0}
 {"id": "qpe_1", "ton": "fache", "texte": "Bien vu, mais d'abord ta candidature ! Ton pays, et pourquoi tu mérites ta place !", "entendu": "Bien vu, mais d'abord ta candidature, ton pays et pourquoi tu mérites ta place.", "score": 1.0}
+{"id": "mg_00", "ton": "content", "texte": "Allô ? Doudou ? Wesh, je suis en plein match, rappelle-moi plus tard !", "entendu": "Allô, doux-doux, vèche, je suis en plein match, rappelle-moi plus tard.", "score": 0.94}
+{"id": "mg_01", "ton": "content", "texte": "Allô doudou ? Non, je danse pas ! Bon, vas-y, juste un peu.", "entendu": "Allô Doudou? Non, je danse pas. Bon, vas-y, juste un peu.", "score": 1.0}
+{"id": "mg_02", "ton": "crie", "texte": "Je frappe… poteau ! C'est le vent, je te jure !", "entendu": "Je frappe poteau, c'est le vent, je te jure.", "score": 1.0}
+{"id": "mg_03", "ton": "content", "texte": "Penalty ! Et… dans les tribunes. Personne a rien vu, ok ?", "entendu": "Plenality et dans les tribunes, personne n'a rien vu, ok?", "score": 0.96}
+{"id": "mg_04", "ton": "content", "texte": "But ! Ah non, c'était le filet d'à côté. La honte.", "entendu": "But. Ah non, c'était le filet des côtés. La honte.", "score": 0.95}
+{"id": "mg_05", "ton": "crie", "texte": "Carton rouge pour tout le tchat ! Oui, toi aussi, frérot !", "entendu": "Cartons rouges pour tout le chat. Oui, toi aussi, Fréro.", "score": 0.96}
+{"id": "mg_06", "ton": "crie", "texte": "Carton rouge ! Je sais pas pourquoi, mais c'est mérité !", "entendu": "Carton rouge, je sais pas pourquoi, mais c'est mérité.", "score": 1.0}
+{"id": "mg_07", "ton": "content", "texte": "VAR ! Josiane, envoie les images, vite !", "entendu": "Va, Josiane, envoie les images vite.", "score": 0.99}
+{"id": "mg_08", "ton": "content", "texte": "Le football a changé, frérot… De mon temps, on jouait avec une canette !", "entendu": "Le football a changé, frérot de mon temps, on jouait avec une canette.", "score": 1.0}
+{"id": "mg_09", "ton": "content", "texte": "Le football a changé. Avant, les joueurs avaient des moustaches, eux !", "entendu": "Le football a changé, avant, les joueurs avaient des moustaches, eux.", "score": 1.0}
+{"id": "mg_10", "ton": "crie", "texte": "Qui a sifflé, là ? Ici, c'est moi qui siffle, wesh !", "entendu": "Qui a sifflé, là? Ici, c'est moi qui siffle, ouèche!", "score": 0.93}
+{"id": "mg_11", "ton": "crie", "texte": "Tirs au but ! Je suis dans les cages, personne passe, c'est mort !", "entendu": "Tiens, au but, je suis dans les cages, personne passe, c'est mort.", "score": 0.98}
+{"id": "mg_12", "ton": "crie", "texte": "J'ai plongé du mauvais côté… C'est chaud. On recommence !", "entendu": "J'ai plongé du mauvais côté, c'est chaud. On recommence.", "score": 1.0}
+{"id": "mg_13", "ton": "content", "texte": "Arrêt de ouf ! Le mur, c'est moi, frérot !", "entendu": "Arrête de ouf! Le mur, c'est moi, frérot!", "score": 0.99}
+{"id": "mg_14", "ton": "content", "texte": "Wesh le tchat, vous êtes où ? Je vous vois pas, mais je vous sens !", "entendu": "Wesh le chat, vous êtes sous, je vous vois pas, mais je vous sens.", "score": 0.98}
+{"id": "mg_15", "ton": "content", "texte": "En vrai, je suis le meilleur coach de TikTok. Personne peut dire le contraire.", "entendu": "En vrai, je suis le meilleur coach de TikTok. Personne ne peut dire le contraire.", "score": 0.98}

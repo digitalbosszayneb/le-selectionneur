@@ -1038,6 +1038,7 @@ async function boucle() {
       const idsA = await pretAParler(o.t, tonA, null, opt);
       bulle(o.t, o.crie || o.gros);
       await parler(o.t, false, tonA, null, idsA ? Object.assign({}, opt, { ids: idsA }) : opt);
+      if (o.apres) await o.apres();
       await attendre(500);
       continue;
     }
@@ -1073,13 +1074,29 @@ function motMagique(texte) {
   for (const [id, M] of Object.entries(REPLIQUES.magie || {})) if (aMot(n, M.mots)) return id;
   return null;
 }
-function fesses(ms) {
-  if (Date.now() - fessesT < 5000) return;
+function fesses(ms, chant) {
+  if (Date.now() - fessesT < 5000) return attendre(0);
   fessesT = Date.now();
   const c = $('coach');
   c.classList.remove('fesses'); void c.getBoundingClientRect(); c.classList.add('fesses');
   son('doudou'); expression('content');
+  if (chant) chantDoudou();
   setTimeout(() => c.classList.remove('fesses'), ms || 2600);
+  return attendre(ms || 2600);
+}
+// Dédé chante « Allô doudou ! » lui-même, deux fois, calé sur le temps fort de la petite musique (pas la chanson originale)
+function chantDoudou() {
+  if (!PACK || !AC || !R.voix || !sonActif) return;
+  const c = chargerClip('mg_chant');
+  const jouer = b => {
+    if (!b) return;
+    try {
+      const t0 = AC.currentTime + 0.03;
+      [0, 1.6].forEach(d => { const s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination); s.start(t0 + d); });
+      const co = $('coach'); co.classList.add('parle'); setTimeout(() => co.classList.remove('parle'), 3000);
+    } catch (e) { /* pas grave : il danse sans chanter */ }
+  };
+  if (c && c.buf) jouer(c.buf); else if (c) c.pret.then(jouer);
 }
 // Une dinguerie au hasard pour chaque cadeau (la rose : il se dandine)
 let dingT = 0;
@@ -1107,7 +1124,7 @@ function lancerMagie(id, v) {
   dernierMagie = maintenant; dernierParMagie[id] = maintenant; v.magie = maintenant;
   toast(`<span>✨ <b>${esc(v.nom)}</b> : ${esc(M.titre)}</span>`);
   const c = $('coach');
-  if (id === 'doudou') { porter('📱', 'oreille'); son('telephone'); setTimeout(() => fesses(3200), 2200); }
+  if (id === 'doudou') { porter('📱', 'oreille'); son('telephone'); if (PACK && AC) chargerClip('mg_chant'); }
   if (id === 'penalty') { const b = document.createElement('div'); b.className = 'ballon-tir'; b.textContent = '⚽'; $('scene').appendChild(b); setTimeout(() => b.remove(), 1300); son('tir'); }
   if (id === 'carton') { grandEcran('🟥', 'CARTON ROUGE', 'rouge'); son('sifflet'); }
   if (id === 'var') { grandEcran('📺', 'VAR EN COURS…', 'var', 3800); son('roulement'); }
@@ -1117,7 +1134,7 @@ function lancerMagie(id, v) {
   if (id === 'but') { grandEcran('⚽', 'BUUUT !', 'or'); son('fanfare'); confettis(80); }
   if (id === 'josiane' || id === 'foot') { c.classList.add('hop'); setTimeout(() => c.classList.remove('hop'), 600); }
   const a = [];
-  if (M.d) a.push({ t: tirer(M.d), expr: M.crie ? 'crie' : 'content', crie: !!M.crie, expire: maintenant + 20000 });
+  if (M.d) a.push({ t: tirer(M.d), expr: M.crie ? 'crie' : 'content', crie: !!M.crie, expire: maintenant + 20000, apres: id === 'doudou' ? () => fesses(3200, true) : null });
   if (M.m) a.push({ microSeul: tirer(M.m), expire: maintenant + 25000 });
   annonces.unshift(...a);
   return true;
@@ -2050,7 +2067,16 @@ function son(nom, n) {
     if (nom === 'fanfare') { [523, 659, 784, 1047].forEach((f, i) => { note(f, i * 0.12, 0.22, 'square', 0.07); note(f / 2, i * 0.12, 0.22, 'triangle', 0.08); }); [523, 659, 784, 1047].forEach(f => note(f, 0.5, 1.1, 'triangle', 0.07)); bruit(0.2, 3.2, 0.9, 1000, true); sifflet(0.5, 0.2); sifflet(0.8, 0.2); }
     if (nom === 'malaise') { note(1300, 0, 1.3, 'sine', 0.18, 180); note(90, 1.35, 0.25, 'sine', 0.6); bruit(1.35, 0.2, 0.6, 400); }
     if (nom === 'telephone') [0, 0.45].forEach(t => { for (let i = 0; i < 6; i++) note(1350 + (i % 2) * 180, t + i * 0.055, 0.05, 'square', 0.05); });
-    if (nom === 'doudou') [392, 494, 587, 494, 392, 494, 587, 659, 587, 494, 392, 330].forEach((f, i) => { note(f, i * 0.16, 0.12, 'square', 0.06); if (i % 2 === 0) { note(98, i * 0.16, 0.12, 'triangle', 0.18); bruit(i * 0.16, 0.04, 0.3, 3000); } });
+    if (nom === 'doudou') for (let i = 0; i < 16; i++) {
+      const t = i * 0.2;
+      bruit(t, 0.03, i % 2 ? 0.1 : 0.16, 7000);
+      if (i % 4 === 0) note(130, t, 0.16, 'sine', 0.55, 45);
+      if (i === 4 || i === 12) bruit(t, 0.09, 0.45, 1800);
+      const basse = { 0: 98, 3: 98, 6: 131, 8: 110, 11: 110, 14: 147 }[i];
+      if (basse) note(basse, t, 0.17, 'triangle', 0.22);
+      const air = { 4: 659, 5: 587, 6: 494, 7: 587, 12: 659, 13: 784, 14: 659, 15: 587 }[i];
+      if (air) note(air, t, 0.13, 'square', 0.05);
+    }
     if (nom === 'tir') { bruit(0, 0.08, 0.9, 2500); note(80, 0, 0.15, 'sine', 0.6); bruit(0.5, 1.2, 0.5, 900, true); }
     if (nom === 'gong') { note(784, 0, 0.9, 'sine', 0.16); note(622, 0.32, 1.1, 'sine', 0.16); note(1568, 0, 0.5, 'sine', 0.03); }
     if (nom === 'miam') { [0, 0.16, 0.32].forEach(t => bruit(t, 0.07, 0.7, 1100)); note(196, 0.5, 0.45, 'triangle', 0.14, 262); }

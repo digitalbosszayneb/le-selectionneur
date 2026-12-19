@@ -162,3 +162,5 @@ Pour tester sans live, utiliser le mode démo.
 - Encore plus de sketchs Dédé ↔ speaker, et de réactions aux mots des messages.
 - LIVE Match (battle) officiel TikTok : à voir plus tard.
 - Petites vidéos TikTok pour faire venir du monde avant les lives.
+
+- Allô doudou : Dédé décroche, dit sa phrase, PUIS chante lui-même « Allô doudou ! » deux fois (clip voix/mg_chant.mp3) sur une petite musique originale de 3,2 s (son doudou, rythme afro) et se dandine. Jamais la vraie chanson (droits d'auteur + détection TikTok). Champ `apres` des annonces : appelé après la phrase de Dédé.
