@@ -50,6 +50,22 @@ const tirer = l => {
   }
   return auHasard(l);
 };
+// Toujours la dernière version : si la page en ligne annonce un jeu.js plus récent, on recharge à une adresse neuve (pas de cache).
+// Seulement avant d'appuyer sur « Démarrer », jamais pendant le live ; deux essais au plus.
+(function majAuto() {
+  const moi = (document.querySelector('script[src*="jeu.js"]') || {}).getAttribute?.('src') || '';
+  const v = (moi.match(/v=(\d+)/) || [])[1];
+  if (!v || !/^https?:$/.test(location.protocol)) return;
+  let essais = 0;
+  try { essais = Number(sessionStorage.getItem('selection.maj') || 0); } catch (e) { /* rien */ }
+  if (essais >= 2) return;
+  fetch(location.pathname + '?frais=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(h => {
+    const n = (h.match(/jeu\.js\?v=(\d+)/) || [])[1];
+    if (!n || n === v || (typeof sonActif !== 'undefined' && sonActif)) return;
+    try { sessionStorage.setItem('selection.maj', String(essais + 1)); } catch (e) { /* rien */ }
+    location.replace(location.pathname + '?v=' + n);
+  }).catch(() => {});
+})();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---------- Réglages ----------
@@ -520,8 +536,8 @@ function recevoir(ev, d) {
 }
 let dernierClash = 0;
 // Nombre de spectateurs (donné par TikTok) et dernier commentaire : quand des gens regardent sans écrire, Dédé les clashe
-let NB_SPECT = 0, dernierCommentaire = Date.now();
-function surSpectateurs(n) { NB_SPECT = n > 0 ? n : 0; }
+let NB_SPECT = 0, recuSpect = false, dernierCommentaire = Date.now();
+function surSpectateurs(n) { NB_SPECT = n > 0 ? n : 0; recuSpect = true; }
 function surCommentaire(u, texte) {
   if (!texte.trim()) return 'message vide';
   dernierCommentaire = Date.now();
@@ -897,7 +913,12 @@ function quizTropTard(v) {
 // Le quiz rapporte des points à son équipe : seuls les joueurs déjà sélectionnés (un pays, un verdict) peuvent le gagner,
 // et il n'est lancé que si au moins l'un d'eux est encore là (il a écrit dans les 10 dernières minutes)
 const peutJouerQuiz = v => !!(v && v.pays && v.selectionne);
-const joueursQuiz = () => [...SPECT.values()].filter(v => peutJouerQuiz(v) && Date.now() - (v.vu || 0) < 600000).length;
+// La propriétaire du live (son propre compte) ne compte pas comme joueur présent ; un joueur parti depuis 4 min non plus
+const estHote = v => !!R.pseudo && String(v.id).toLowerCase() === String(R.pseudo).replace(/^@/, '').trim().toLowerCase();
+const joueursQuiz = () => {
+  if (recuSpect && NB_SPECT === 0) return 0; // TikTok dit qu'il n'y a personne
+  return [...SPECT.values()].filter(v => peutJouerQuiz(v) && !estHote(v) && Date.now() - (v.vu || 0) < 240000).length;
+};
 let dernierPasEquipe = 0;
 function quizPasEquipe(v) {
   const maintenant = Date.now();
