@@ -391,6 +391,7 @@ window.REPLIQUES = {
     josiane: { mots: 'josiane|josi|la speakerine', titre: 'Josiane !', m: ['Oui ? Je commente, là. Laisse-moi tranquille.', 'Josiane vous fait un gros coucou. Le coach, un peu moins.', 'On m\'appelle ? Je suis là, tranquille.'] },
     foot: { mots: 'le football a change|le foot a change|football a change|foot a change', titre: 'Le football a changé…', d: ['Le football a changé, frérot… De mon temps, on jouait avec une canette !', 'Le football a changé. Avant, les joueurs avaient des moustaches, eux !'] },
     sifflet: { mots: 'siffle|sifflet|coup de sifflet', titre: 'Coup de sifflet !', d: ['Qui a sifflé, là ? Ici, c\'est moi qui siffle, wesh !'], crie: true },
+    genant: { mots: 'genant|genante|cringe|malaisant|malaisante|t es genant|c est genant', titre: 'Gênant ?', m: ['Gênant, mais tu es toujours là. Coïncidence ?', 'On nous dit que c\'est gênant. Le coach a noté ton nom.', 'Gênant ? Le coach préfère dire : en avance sur son temps.', 'Le coach est gênant, c\'est officiel. Mais il reste le coach.'] },
     but: { mots: 'but|goal|gooool|goooal|buuut|buuuut', titre: 'BUUUT !', m: ['Quel but ! Dans la lucarne, c\'est une dinguerie !', 'But de ouf ! Le stade est en feu !'] }
   },
   // Tirs au but (tout le monde en même temps)
