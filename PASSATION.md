@@ -144,6 +144,12 @@ Pour tester sans live, utiliser le mode démo.
   - il n'est lancé que si au moins un joueur sélectionné a écrit dans les 10 dernières minutes (`joueursQuiz`) ;
   - un joueur pas encore sélectionné qui trouve la bonne réponse ne gagne rien, et Dédé lui dit d'écrire d'abord sa candidature (`quizPasEquipe`).
 
+- Plus juste avec les nouveaux :
+  - la **première candidature** du live avec une vraie raison est **toujours sélectionnée** (`e.premier`) ;
+  - ensuite, quand il y a peu de monde (moins de 3 en file), Dédé sélectionne à 70 % au moins ;
+  - le pays n'est fixé qu'**une fois sélectionné** : un recalé peut changer de pays ;
+  - un recalé rejoue au bout de 20 s (`delaiRejouer`).
+
 ## 9. Idées pour la suite
 
 - Encore plus de sketchs Dédé ↔ speaker, et de réactions aux mots des messages.

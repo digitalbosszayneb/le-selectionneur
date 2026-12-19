@@ -506,7 +506,8 @@ function spect(u) {
 }
 const placeVip = () => { const i = file.findIndex(x => !x.vip); return i < 0 ? file.length : i; };
 function ajouterFile(v, raison, vip, pays) {
-  const e = { n: ++compteurId, id: v.id, nom: v.nom, parle: pseudoParle(v.nom, v.id), pays: pays === undefined ? v.pays : pays, raison: (raison || '').trim().slice(0, 150), vip: !!vip, t: Date.now() };
+  const e = { n: ++compteurId, id: v.id, nom: v.nom, parle: pseudoParle(v.nom, v.id), pays: pays === undefined ? v.pays : pays, raison: (raison || '').trim().slice(0, 150), vip: !!vip, t: Date.now(), premier: !(v.essais > 0) };
+  v.essais = (v.essais || 0) + 1;
   if (finLive === 2) return e; // live terminé : plus personne n'entre dans la file
   v.entree = e;
   if (vip) file.splice(placeVip(), 0, e); else file.push(e);
@@ -556,7 +557,7 @@ function surCommentaire(u, texte) {
     if (quizFini && Date.now() - quizFini.t < 20000 && code === quizFini.code) { quizTropTard(v); return 'quiz : trop tard'; }
   }
   // Un joueur = une équipe pour tout le live : son premier pays reste le sien (et les points du quiz aussi)
-  if (code && v.pays && code !== v.pays) {
+  if (code && v.pays && v.selectionne && code !== v.pays) {
     if (tousLesPays(texte).has(v.pays)) code = v.pays; // il cite aussi son équipe : c'est bon
     else if (!grossier(texte)) { transfertRefuse(v, code); return 'autre pays : reste avec ' + PAR_CODE[v.pays]; }
     else code = v.pays;
@@ -573,7 +574,7 @@ function surCommentaire(u, texte) {
     toast(`${imgDrapeau(code, 48, 36)}<span><b>${esc(v.nom)}</b> a donné son pays : retour dans la file</span>`);
     return 'retour dans la file ✔';
   }
-  if (v.entree || maintenant - v.dernier < R.rejouer * 1000) {
+  if (v.entree || maintenant - v.dernier < delaiRejouer(v) * 1000) {
     if (code && v.entree && v.entree !== courant && v.entree.pays !== code) { v.entree.pays = code; majFile(); }
     // Les supporters : écrire son pays rapporte 1 point (une fois toutes les 10 s)
     if (code && maintenant - v.chant > 10000) { v.chant = maintenant; ajouterPoints(code, 1, false, v); }
@@ -618,8 +619,10 @@ function transfertRefuse(v, autre) {
 }
 // Il réécrit son pays alors qu'il vient de passer : on lui dit quand il pourra rejouer (pour qu'il reste)
 let dernierToastRejouer = 0;
+// Recalé : il retente sa chance au bout de 20 s ; sélectionné : le délai des réglages
+const delaiRejouer = v => v.selectionne ? R.rejouer : Math.min(20, R.rejouer);
 function attenteRejouer(v, maintenant) {
-  const reste = Math.ceil((R.rejouer * 1000 - (maintenant - v.dernier)) / 1000);
+  const reste = Math.ceil((delaiRejouer(v) * 1000 - (maintenant - v.dernier)) / 1000);
   if (reste < 3 || maintenant - (v.toastRejouer || 0) < 30000 || maintenant - dernierToastRejouer < 3000) return;
   v.toastRejouer = maintenant; dernierToastRejouer = maintenant;
   toast(`<span>⏳ <b>${esc(v.nom)}</b> déjà passé : tu rejoues dans ${reste} s</span>`, 'suivi');
@@ -846,8 +849,16 @@ function verdictModele(e, olaActive) {
     return r(tirer(im ? im.t : Q.sansPays), 'refoule');
   }
   if (motsHorsPays(e.raison) < 2) { const x = tirer(Q.sansRaison); return r(x.t, x.v, x.crie); }
-  const base = R.taux / 100 + (e.raison.length > 50 ? 0.05 : 0);
   const n = ' ' + norm(e.raison) + ' ';
+  // Première candidature du live avec une vraie raison : toujours sélectionné (Dédé râle quand même). On ne fait pas fuir les nouveaux.
+  if (e.premier) {
+    const th = Q.themes.find(t => aMot(n, t.mots) && t.oui && t.oui.length);
+    if (th) return r(tirer(th.oui), 'admis');
+    const furax = avecVoix(Q.admisFurax);
+    return furax && Math.random() < 0.5 ? r(tirer(furax), 'admis', true) : r(tirer(Q.admis), 'admis');
+  }
+  // Ensuite : quand il y a peu de monde, Dédé est plus souple (70 % au moins)
+  const base = (file.length < 3 ? Math.max(R.taux, 70) : R.taux) / 100 + (e.raison.length > 50 ? 0.05 : 0);
   for (const th of Q.themes) {
     if (aMot(n, th.mots) && Math.random() < 0.9) {
       const oui = Math.random() < base + (th.b || 0);
@@ -868,7 +879,7 @@ function verdictPour(e, olaActive) {
   const demande = { pseudo: e.parle, pays: e.pays ? PAR_CODE[e.pays] : null, raison: e.raison, vip: e.vip, rachat: !!e.rachat, amnistie: olaActive, nom: R.nom };
   const ia = window.IA.juger(demande, R).then(x => {
     if (!x) return secours();
-    if ((e.vip || olaActive || e.pays === 'ps') && x.verdict !== 'admis') return secours();
+    if ((e.vip || olaActive || e.pays === 'ps' || (e.premier && e.pays && motsHorsPays(e.raison) >= 2)) && x.verdict !== 'admis') return secours();
     if (!e.pays && x.verdict === 'admis') x.verdict = 'refoule';
     return x;
   }).catch(err => {
