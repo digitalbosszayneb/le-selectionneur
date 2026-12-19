@@ -150,6 +150,13 @@ Pour tester sans live, utiliser le mode démo.
   - le pays n'est fixé qu'**une fois sélectionné** : un recalé peut changer de pays ;
   - un recalé rejoue au bout de 20 s (`delaiRejouer`).
 
+- Version « animée » :
+  - **mots magiques** (`REPLIQUES.magie`, `lancerMagie()`) : allô doudou, penalty, carton, VAR, olé, danse, Josiane, le foot a changé, sifflet, but ;
+  - **tirs au but** pour tout le monde toutes les 2 min 30 (`lancerTirs()`) : gauche, milieu ou droite, +10 points par but pour son pays ;
+  - **une dinguerie pour chaque cadeau** (`dinguerie()`, jamais annoncée) ; la rose : Dédé se dandine ;
+  - sélection plus rapide : le speaker ne relit plus la candidature ;
+  - langage plus jeune (wesh, frérot, c'est chaud…).
+
 ## 9. Idées pour la suite
 
 - Encore plus de sketchs Dédé ↔ speaker, et de réactions aux mots des messages.

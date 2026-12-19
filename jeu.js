@@ -229,7 +229,7 @@ function majDefi() { $('defi').innerHTML = ''; } // plus de brassard de capitain
 const cadeauConnu = nom => { const n = ' ' + norm(nom) + ' '; return (REPLIQUES.cadeaux || []).find(g => aMot(n, g.mots)) || null; };
 let popA = 0;
 // Dédé porte certains cadeaux pendant 15 s : lunettes de soleil, couronne, rose entre les dents…
-const PLACES_ACC = { tete: [200, 58, 118], yeux: [200, 196, 150], bouche: [244, 286, 84] };
+const PLACES_ACC = { tete: [200, 58, 118], yeux: [200, 196, 150], bouche: [244, 286, 84], oreille: [310, 205, 96] };
 let accT = 0;
 function porter(emoji, ou) {
   const a = $('acc');
@@ -242,6 +242,7 @@ function porter(emoji, ou) {
 function popCadeau(nomCadeau, diamants) {
   const g = cadeauConnu(nomCadeau);
   if (g && g.porte) porter(g.emojiPorte || g.emoji, g.porte);
+  dinguerie(g); // chaque cadeau : une dinguerie de Dédé (jamais annoncée à l'avance, aucun avantage dans le jeu)
   if (Date.now() - popA < 600) return;
   popA = Date.now();
   const el = document.createElement('div');
@@ -551,6 +552,10 @@ function surCommentaire(u, texte) {
     if (!peutJouerQuiz(v)) { quizPasEquipe(v); return 'quiz : bonne réponse mais pas encore sélectionné'; }
     quizGagne(v); return 'quiz drapeau gagné ✔';
   }
+  // Tirs au but en cours : gauche, milieu, droite
+  if (tirs && !code && !grossier(texte)) { const c = choixTir(texte); if (c) { noterTir(v, c); return 'tirs au but : ' + c; } }
+  // Mots magiques (sans pays dans le message) : réaction immédiate de Dédé
+  if (!code && texte.trim().length <= 40 && !grossier(texte)) { const mm = motMagique(texte); if (mm && lancerMagie(mm, v)) return 'mot magique : ' + mm; }
   // Pendant le quiz (et juste après), un message qui n'est qu'un nom de pays est une réponse au quiz, pas une candidature
   if (code && !grossier(texte) && estReponseQuiz(texte)) {
     if (quiz) { quizMauvaise(v, code); return 'quiz : mauvaise réponse'; }
@@ -1049,7 +1054,8 @@ async function boucle() {
         await jouerSketch(tirer(REPLIQUES.quizPendant), () => !quiz || file.length > 0 || annonces.length > 0);
         continue;
       }
-      else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000 && joueursQuiz() > 0) { lancerQuiz(); continue; }
+      else if (!quiz && calme >= 6 && finLive === 0 && Date.now() - dernierTirs > 150000 && actifs() > 0) { await lancerTirs(); calme = 0; continue; }
+      else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000 && Date.now() - dernierTirs > 40000 && joueursQuiz() > 0) { lancerQuiz(); continue; }
       if (calme % 10 === 5 && !quiz) await momentCalme();
       await attendre(1000);
       continue;
@@ -1058,6 +1064,99 @@ async function boucle() {
     prechargerMicro(e);
     await traiter(e);
   }
+}
+// ---------- Mots magiques : n'importe qui écrit le mot, Dédé réagit tout de suite ----------
+let dernierMagie = 0, fessesT = 0, magieT = 0;
+const dernierParMagie = {};
+function motMagique(texte) {
+  const n = ' ' + norm(texte) + ' ';
+  for (const [id, M] of Object.entries(REPLIQUES.magie || {})) if (aMot(n, M.mots)) return id;
+  return null;
+}
+function fesses(ms) {
+  if (Date.now() - fessesT < 5000) return;
+  fessesT = Date.now();
+  const c = $('coach');
+  c.classList.remove('fesses'); void c.getBoundingClientRect(); c.classList.add('fesses');
+  son('doudou'); expression('content');
+  setTimeout(() => c.classList.remove('fesses'), ms || 2600);
+}
+// Une dinguerie au hasard pour chaque cadeau (la rose : il se dandine)
+let dingT = 0;
+function dinguerie(g) {
+  if (Date.now() - dingT < 4000) return;
+  dingT = Date.now();
+  if (g && g.fr === 'une rose') { fesses(); return; }
+  auHasardBrut([
+    () => fesses(),
+    () => danser(),
+    () => { grandEcran(g ? g.emoji : '🎁', 'DINGUERIE !', 'or', 2200); confettis(50); },
+    () => { ola(); confettis(30); },
+    () => { grandEcran('🔥', "C'EST CHAUD !", 'rouge', 2200); son('choc'); }
+  ])();
+}
+function grandEcran(icone, texte, classe, ms) {
+  const m = $('magie');
+  $('mg-icone').textContent = icone; $('mg-texte').textContent = texte;
+  m.className = classe || ''; void m.offsetWidth; m.classList.add('on');
+  clearTimeout(magieT); magieT = setTimeout(() => m.classList.remove('on'), ms || 2600);
+}
+function lancerMagie(id, v) {
+  const M = REPLIQUES.magie[id], maintenant = Date.now();
+  if (maintenant - dernierMagie < 5000 || maintenant - (dernierParMagie[id] || 0) < 12000 || maintenant - (v.magie || 0) < 8000 || annonces.length >= 3) return false;
+  dernierMagie = maintenant; dernierParMagie[id] = maintenant; v.magie = maintenant;
+  toast(`<span>✨ <b>${esc(v.nom)}</b> : ${esc(M.titre)}</span>`);
+  const c = $('coach');
+  if (id === 'doudou') { porter('📱', 'oreille'); son('telephone'); setTimeout(() => fesses(3200), 2200); }
+  if (id === 'penalty') { const b = document.createElement('div'); b.className = 'ballon-tir'; b.textContent = '⚽'; $('scene').appendChild(b); setTimeout(() => b.remove(), 1300); son('tir'); }
+  if (id === 'carton') { grandEcran('🟥', 'CARTON ROUGE', 'rouge'); son('sifflet'); }
+  if (id === 'var') { grandEcran('📺', 'VAR EN COURS…', 'var', 3800); son('roulement'); }
+  if (id === 'ola') ola();
+  if (id === 'danse') danser();
+  if (id === 'sifflet') son('sifflet');
+  if (id === 'but') { grandEcran('⚽', 'BUUUT !', 'or'); son('fanfare'); confettis(80); }
+  if (id === 'josiane' || id === 'foot') { c.classList.add('hop'); setTimeout(() => c.classList.remove('hop'), 600); }
+  const a = [];
+  if (M.d) a.push({ t: tirer(M.d), expr: M.crie ? 'crie' : 'content', crie: !!M.crie, expire: maintenant + 20000 });
+  if (M.m) a.push({ microSeul: tirer(M.m), expire: maintenant + 25000 });
+  annonces.unshift(...a);
+  return true;
+}
+// ---------- Tirs au but : tout le monde tire en même temps (gauche, milieu, droite), Dédé plonge ----------
+let tirs = null, dernierTirs = Date.now() - 90000;
+const actifs = () => [...SPECT.values()].filter(v => !estHote(v) && Date.now() - (v.vu || 0) < 240000).length;
+function choixTir(texte) {
+  const n = ' ' + norm(texte) + ' ';
+  return aMot(n, 'gauche|a gauche|left') ? 'gauche' : aMot(n, 'droite|a droite|right') ? 'droite' : aMot(n, 'milieu|centre|au milieu|center') ? 'milieu' : null;
+}
+function noterTir(v, c) {
+  if (tirs.choix.has(v.id)) return;
+  tirs.choix.set(v.id, { v, c });
+  toast(`<span>⚽ <b>${esc(v.nom)}</b> tire !</span>`, 'suivi');
+}
+async function lancerTirs() {
+  tirs = { choix: new Map(), t: Date.now() };
+  dernierTirs = Date.now();
+  annonce('', null, 'TIRS AU BUT !', 'Écris GAUCHE, MILIEU ou DROITE', 5000);
+  son('sifflet');
+  await speakerineDit('Tirs au but ! Écrivez gauche, milieu ou droite !', true);
+  await dedeDit(tirer(REPLIQUES.tirs.debut), 'crie', false);
+  while (Date.now() < tirs.t + 20000) await attendre(300);
+  const cote = auHasardBrut(['gauche', 'milieu', 'droite']);
+  const tous = [...tirs.choix.values()], buts = tous.filter(x => x.c !== cote);
+  tirs = null;
+  const parPays = {};
+  for (const { v } of buts) if (v.pays) { ajouterPoints(v.pays, 10, undefined, v); parPays[v.pays] = (parPays[v.pays] || 0) + 1; }
+  sauverJour();
+  const c = $('coach'); c.classList.add('hop'); setTimeout(() => c.classList.remove('hop'), 600);
+  const meilleur = Object.entries(parPays).sort((a, b) => b[1] - a[1])[0];
+  const pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : '');
+  annonce(buts.length ? 'vert' : '', meilleur ? meilleur[0] : null, `DÉDÉ PLONGE ${{ gauche: 'À GAUCHE ⬅️', milieu: 'AU MILIEU ⬆️', droite: 'À DROITE ➡️' }[cote]}`,
+    tous.length ? `${pl(buts.length, 'but')} sur ${pl(tous.length, 'tir')}` + (meilleur ? ` · ${PAR_CODE[meilleur[0]]} +${meilleur[1] * 10}` : '') : 'Personne n\'a tiré !', 5000);
+  if (buts.length) confettis(50);
+  await speakerineDit(`Dédé plonge ${cote === 'milieu' ? 'au milieu' : 'à ' + cote} ! ` + (!tous.length ? 'Personne n\'a tiré !' : buts.length ? pl(buts.length, 'but') + ' !' + (meilleur ? ` ${PAR_CODE[meilleur[0]]} marque le plus !` : '') : 'Il arrête tout !'));
+  if (tous.length) { const rate = buts.length * 2 >= tous.length; await dedeDit(tirer(rate ? REPLIQUES.tirs.rate : REPLIQUES.tirs.arret), rate ? 'crie' : 'content', rate); }
+  if (buts.some(x => !x.v.pays)) toast('<span>⚽ Écris ton pays pour que tes buts comptent pour ton équipe !</span>');
 }
 // ---------- Quand c'est calme : Dédé parle tout seul, clashe ceux qui regardent sans écrire, se dispute avec la speakerine ----------
 let dernierPassants = 0;
@@ -1135,8 +1234,8 @@ async function traiter(e) {
   $('b-qui').textContent = R.nom + ' lit la fiche de ' + e.nom;
   $('b-texte').textContent = '…';
   await attendre(700);
-  const [appel, ...suite] = morceauxAppel(e);
-  const appele = await direMicro(appel, true, suite);
+  const [appel] = morceauxAppel(e);
+  const appele = await direMicro(appel, true, []); // plus court : la candidature est affichée, pas relue
   if (appele) await attendre(250);
   else if (R.lire && e.raison && !e.grossier) await parler(lecture(e), !voixIAPrete(), 'lit');
   else await attendre(1600);
@@ -1182,7 +1281,7 @@ async function traiter(e) {
     sortir(e, false, 400);
   }
   sauverJour(); majStats();
-  await Promise.all([voix, attendre(2600)]);
+  await Promise.all([voix, attendre(1800)]);
   if (palestine) await direMicro(FREE_PALESTINE, false, null, 'Free Palestine ! 🇵🇸'); // le speaker le crie à chaque fois
   await attendre(600);
   const v = SPECT.get(e.id);
@@ -1950,6 +2049,9 @@ function son(nom, n) {
     if (nom === 'choc') { note(1400, 0, 0.45, 'sawtooth', 0.08, 140); note(55, 0, 0.7, 'sine', 0.6); bruit(0, 1.4, 0.7, 6000); bruit(0.05, 0.9, 0.5, 700); }
     if (nom === 'fanfare') { [523, 659, 784, 1047].forEach((f, i) => { note(f, i * 0.12, 0.22, 'square', 0.07); note(f / 2, i * 0.12, 0.22, 'triangle', 0.08); }); [523, 659, 784, 1047].forEach(f => note(f, 0.5, 1.1, 'triangle', 0.07)); bruit(0.2, 3.2, 0.9, 1000, true); sifflet(0.5, 0.2); sifflet(0.8, 0.2); }
     if (nom === 'malaise') { note(1300, 0, 1.3, 'sine', 0.18, 180); note(90, 1.35, 0.25, 'sine', 0.6); bruit(1.35, 0.2, 0.6, 400); }
+    if (nom === 'telephone') [0, 0.45].forEach(t => { for (let i = 0; i < 6; i++) note(1350 + (i % 2) * 180, t + i * 0.055, 0.05, 'square', 0.05); });
+    if (nom === 'doudou') [392, 494, 587, 494, 392, 494, 587, 659, 587, 494, 392, 330].forEach((f, i) => { note(f, i * 0.16, 0.12, 'square', 0.06); if (i % 2 === 0) { note(98, i * 0.16, 0.12, 'triangle', 0.18); bruit(i * 0.16, 0.04, 0.3, 3000); } });
+    if (nom === 'tir') { bruit(0, 0.08, 0.9, 2500); note(80, 0, 0.15, 'sine', 0.6); bruit(0.5, 1.2, 0.5, 900, true); }
     if (nom === 'gong') { note(784, 0, 0.9, 'sine', 0.16); note(622, 0.32, 1.1, 'sine', 0.16); note(1568, 0, 0.5, 'sine', 0.03); }
     if (nom === 'miam') { [0, 0.16, 0.32].forEach(t => bruit(t, 0.07, 0.7, 1100)); note(196, 0.5, 0.45, 'triangle', 0.14, 262); }
     if (nom === 'colere') { note(70, 0, 0.18, 'sine', 0.7); bruit(0, 0.14, 0.8, 300); note(147, 0.08, 0.6, 'sawtooth', 0.11, 98); note(110, 0.08, 0.6, 'square', 0.06, 73); bruit(0.25, 1.6, 0.55, 420, true); }
@@ -2427,5 +2529,5 @@ etat(DEMO ? 'mode démo' : 'en attente', DEMO);
 if (DEMO) lancer();
 
 // Pour les tests
-window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, lancerQuiz, quizCode: () => quiz && quiz.code, porter, audio: () => AC, verifierSon, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
+window.SELECTION = { morceauxAppel, oterPays, quizTest: c => { quiz = { code: c, t: Date.now() }; }, finLive: () => finLive, dernierMatch, reprendre, voixPrete: () => voixDedePrete(), clipNom: q => clipNom(q), classementCoupe, montrerCoupe, trouverPays, propre, grossier, recevoir, recevoirBrut, verdictModele, file, spect: id => SPECT.get(id), annonces, J: () => J, manche: () => manche, etat: () => ({ bloque, olaReste, likes, objectif, recus }), adresseLive, jouerSketch, momentCalme, tirer, lancerQuiz, quizCode: () => quiz && quiz.code, porter, audio: () => AC, verifierSon, lancerTirs, lancerMagie, choixTir, motMagique, nbSpect: () => NB_SPECT, silence: t => { dernierCommentaire = t; } };
 }
