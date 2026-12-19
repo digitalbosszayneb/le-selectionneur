@@ -821,3 +821,12 @@
 {"id": "jn4_12", "ton": "choc", "texte": "Nan mais t'es un malade ! Merci frérot !", "entendu": "Non, mais tes amalades, merci Frérot.", "score": 0.89}
 {"id": "jn4_13", "ton": "choc", "texte": "C'est de la folie furieuse ! Je suis K.O. ! Josiane, appelle les secours !", "entendu": "C'est de la folie furieuse, je suis chaos, Josiane appelle les secours.", "score": 0.96}
 {"id": "jn4_14", "ton": "content", "texte": "T'es le boss du live ! Le vrai boss !", "entendu": "T'es le boss du live, le vrai boss.", "score": 1.0}
+{"id": "px_00", "ton": "fache", "texte": "Je cherchais un champion, j'ai trouvé un supporteur. Recalé !", "entendu": "Je cherchais un champion, j'ai trouvé un supporteur, recalé.", "score": 1.0}
+{"id": "px_01", "ton": "crie", "texte": "Carton rouge pour tout le tchatte ! Oui, toi aussi, frérot !", "entendu": "carton rouge pour tout le chat oui toi aussi frérot", "score": 0.97}
+{"id": "px_02", "ton": "content", "texte": "Wesh le tchatte, vous êtes où ? Je vous vois pas, mais je vous sens !", "entendu": "Wesh le chat, vous et tout. Je vous vois pas, mais je vous sens.", "score": 0.94}
+{"id": "px_03", "ton": "normal", "texte": "Le mercato est ouvert, la tim ! Votre pays et votre raison en commentaire !", "entendu": "Le mer-câteau est ouvert la thème. Votre pays et votre raison en commentaire.", "score": 0.94}
+{"id": "px_04", "ton": "normal", "texte": "Allez la tim, convainquez-moi ! Votre pays, et pourquoi vous.", "entendu": "Allez la team, covainquez-moi, votre pays et pourquoi vous.", "score": 0.96}
+{"id": "px_05", "ton": "normal", "texte": "Wesh, vous regardez d'où ? Je veux voir tous les drapeaux dans le tchatte !", "entendu": "Wesh, vous regardez-d'où? Je veux voir tous les drapeaux dans le chat.", "score": 0.98}
+{"id": "px_06", "ton": "normal", "texte": "Le tchatte est plus calme qu'une bibliothèque. Réveillez-vous, la tim !", "entendu": "Le chat est plus calme qu'une bibliothèque. Réveillez-vous la team.", "score": 0.95}
+{"id": "px_07", "ton": "content", "texte": "Bienvenue dans la tim ! Écris ton pays et convaincs-moi !", "entendu": "Bienvenue dans la Thème. Écris ton pays et convainc-moi.", "score": 0.95}
+{"id": "px_08", "ton": "content", "texte": "Bienvenue dans la tim ! L'entraînement, c'est à six heures. Pas de retard.", "entendu": "Bienvenue dans la team. L'entraînement, c'est à six heures. Pas de retard.", "score": 0.98}
