@@ -830,3 +830,21 @@
 {"id": "px_06", "ton": "normal", "texte": "Le tchatte est plus calme qu'une bibliothèque. Réveillez-vous, la tim !", "entendu": "Le chat est plus calme qu'une bibliothèque. Réveillez-vous la team.", "score": 0.95}
 {"id": "px_07", "ton": "content", "texte": "Bienvenue dans la tim ! Écris ton pays et convaincs-moi !", "entendu": "Bienvenue dans la Thème. Écris ton pays et convainc-moi.", "score": 0.95}
 {"id": "px_08", "ton": "content", "texte": "Bienvenue dans la tim ! L'entraînement, c'est à six heures. Pas de retard.", "entendu": "Bienvenue dans la team. L'entraînement, c'est à six heures. Pas de retard.", "score": 0.98}
+{"id": "jo1_00", "ton": "content", "texte": "Tu me flattes ? … Bon, ça passe. Sélectionné !", "entendu": "Tu me flattes? Bon, ça passe, sélectionnez.", "score": 0.99}
+{"id": "jo1_01", "ton": "fache", "texte": "Tu crois que me lécher les bottes, ça marche ? … Un peu. Mais non. Recalé !", "entendu": "Tu crois que me laisser les bottes ça marche? Un peu, mais non, recalez!", "score": 0.94}
+{"id": "jo1_02", "ton": "fache", "texte": "Ma moustache, elle se laisse pas acheter, frérot. Recalé !", "entendu": "Ma moustache, elle se laisse pas acheter frais haut. Regalez!", "score": 0.88}
+{"id": "jo1_03", "ton": "content", "texte": "Pas de raison, mais t'as une bonne tête. Allez, validé !", "entendu": "Pas de raison, mettez-vous une bonne tête. Allez, validez!", "score": 0.86}
+{"id": "jo1_04", "ton": "fache", "texte": "Pourquoi pas ? Parce que c'est moi qui décide, frérot ! Recalé !", "entendu": "Pourquoi pas? Parce que c'est moi qui décide, frérot, recalé.", "score": 1.0}
+{"id": "jo1_05", "ton": "fache", "texte": "Tu viens à une sélection sans savoir pourquoi ? C'est chaud. Recalé !", "entendu": "Tu viens à une sélection sans savoir pourquoi, c'est chaud, recalé.", "score": 1.0}
+{"id": "jo1_06", "ton": "content", "texte": "Le meilleur ? Prouve-le, frérot. Sélectionné, et je te surveille.", "entendu": "Le meilleur, prouve le frérot, sélectionnez et je te surveille.", "score": 0.99}
+{"id": "jo1_07", "ton": "fache", "texte": "Imbattable ? Ma grand-mère t'a mis une masterclass ce matin. Recalé !", "entendu": "Indatable, ma grand-mère t'as mis une masterclass ce matin au recalé.", "score": 0.93}
+{"id": "jo1_08", "ton": "content", "texte": "La famille, c'est sacré. Sélectionné ! Passe le bonjour à ta daronne.", "entendu": "La famille s'est sacrée, sélectionnée, pas ce le bonjour à Tadahon.", "score": 0.91}
+{"id": "jo1_09", "ton": "fache", "texte": "Ta daronne dit que t'es le meilleur ? Toutes les daronnes disent ça. Recalé !", "entendu": "La Daronne dit que t'es le meilleur, toutes les Daronnes disent ça en recalé.", "score": 0.97}
+{"id": "jo1_10", "ton": "fache", "texte": "J'ai appelé ta famille. Ils m'ont dit de te recaler. C'est mort.", "entendu": "J'ai appelé ta famille, ils m'ont dit de te recaler, c'est mort.", "score": 1.0}
+{"id": "jo1_11", "ton": "content", "texte": "Tu parles de grailler ? Je valide. Sélectionné, et ramène-moi une assiette !", "entendu": "Tu parles de griller, je valide, sélectionnez et ramène-moi une assiette.", "score": 0.99}
+{"id": "jo1_12", "ton": "content", "texte": "Quelqu'un qui pense au buffet ? Sélectionné, t'es responsable du goûter !", "entendu": "Quelqu'un qui pense au buffet, sélectionnez T'es responsable du goûter.", "score": 0.99}
+{"id": "jo1_13", "ton": "content", "texte": "L'amour, ça donne des ailes. Validé !", "entendu": "L'amour, ça donne des ailes. Valider.", "score": 0.99}
+{"id": "jo1_14", "ton": "content", "texte": "Un gardien ? En vrai, il m'en faut un, le mien a peur du ballon. Sélectionné !", "entendu": "un gardien. En vrai, il m'en faut un. Le mien a peur du ballon. Sélectionnez.", "score": 0.99}
+{"id": "jo1_15", "ton": "content", "texte": "Un mur en défense ? C'est carré. Sélectionné, mais tacle pas le coach !", "entendu": "Un nul en défense, c'est carré, sélectionné, mais t'attre pas le coach.", "score": 0.92}
+{"id": "jo1_16", "ton": "content", "texte": "Des lucarnes ? Wesh, montre-moi ça. Sélectionné !", "entendu": "Dévucarne. Wesh, montre-moi ça, sélectionnez.", "score": 0.93}
+{"id": "jo1_17", "ton": "fache", "texte": "Tout le monde dit ça, frérot. Recalé, prouve-le sur le terrain !", "entendu": "Tout le monde dit ça, frérot, recalé, prouve-le sur le terrain.", "score": 1.0}
