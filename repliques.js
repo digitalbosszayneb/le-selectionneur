@@ -63,12 +63,14 @@ window.REPLIQUES = {
   ],
   // Recalés criés : Dédé s'énerve, devient rouge et siffle
   cris: [
-    'Quoi ?! C\'est ça ta candidature ? Recalé !',
+    'Frérot, t\'as craqué ! Recalé !',
+    'C\'est chaud, ce que tu m\'as écrit ! Recalé direct !',
+    'Quoi ?! C\'est ça ta candidature ? T\'es sérieux ? Recalé !',
     'Au vestiaire ! Tout de suite ! Recalé !',
-    'Non mais je rêve ! {p}, recalé !',
-    'Tu te moques de moi ?! Recalé, et vingt tours de terrain !',
+    'Non mais c\'est abusé ! Recalé, {p} !',
+    'Tu me prends pour qui ?! Recalé, et vingt tours de terrain !',
     'J\'ai failli avaler mon sifflet ! Recalé !',
-    'Mais qui m\'a envoyé ça ?! Recalé !',
+    'Mais c\'est quoi ce délire ?! Recalé !',
     'Stop ! Arrêtez tout ! {p} est recalé !',
     'Même le plot joue mieux que toi ! Recalé !',
     'Je vais faire un malaise ! Recalé !',
@@ -76,9 +78,9 @@ window.REPLIQUES = {
     'C\'est une blague ?! Il est où l\'arbitre ? Recalé !',
     'Tu m\'as réveillé pour ça ?! Recalé !',
     'Range-moi ça tout de suite ! Recalé, {p} !',
-    'Même en jeu vidéo, je te prends pas ! Recalé !',
+    'Même à la console, je te prends pas ! Recalé !',
     'Recalé ! J\'ai lu ta candidature, j\'ai dû m\'allonger cinq minutes !',
-    'Non, non et non ! Même mon sifflet a honte pour toi. Recalé !',
+    'Wesh, non ! Même mon sifflet a le seum pour toi. Recalé !',
     'Recalé ! Tu cours comment, toi ? En marche arrière ?',
     'C\'est quoi cette candidature ? Mon poisson rouge écrit mieux que ça ! Recalé !',
     'Recalé ! Va t\'échauffer… dans un autre stade !',
@@ -436,11 +438,11 @@ window.REPLIQUES = {
 // Ajoute ou enlève des mots ici (sans accents, en minuscules).
 // Gros cadeaux (sans pseudo, pour la voix enregistrée) : waouh (199+), choc (1000+), folie (5000+), puis joie
 window.REPLIQUES.waouh = [
-  'Waouh ! Ça, c\'est un vrai supporter !',
+  'Waouh ! Ça, c\'est un vrai de vrai !',
   'Oh oh oh ! Doucement, tu vas me faire pleurer !',
-  'Ah ouais ?! Là, tu me plais. Tu me plais beaucoup !',
+  'Ah ouais ?! Là, tu régales ! Tu régales de ouf !',
   'Attends… C\'est pour moi, ça ? Merci champion !',
-  'Ça, c\'est la classe ! Respect !'
+  'Ça, c\'est la classe ! Gros respect, frérot !'
 ];
 window.REPLIQUES.choc = [
   'Quoi ?! Non… non non non ! C\'est pas possible !',

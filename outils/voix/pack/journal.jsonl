@@ -806,3 +806,18 @@
 {"id": "jn3_12", "ton": "crie", "texte": "Sélectionné ! Et me remercie pas, j'ai le seum d'avoir dit oui !", "entendu": "sélectionnez. Et me remercie pas, j'ai le somme d'avoir dit oui.", "score": 0.95}
 {"id": "jn3_13", "ton": "crie", "texte": "Ça me saoule, mais c'est validé ! Va courir avant que je change d'avis !", "entendu": "Ça me soule, mais c'est validé, va courir à l'an que je change d'avis.", "score": 0.96}
 {"id": "jn3_14", "ton": "crie", "texte": "Calme-toi, frérot. Tu parles mal, tu dégages. Recalé !", "entendu": "Calme-toi, frérot, tu parles mal, tu dégages, recalez.", "score": 0.99}
+{"id": "jn4_00", "ton": "crie", "texte": "Quoi ?! C'est ça ta candidature ? T'es sérieux ? Recalé !", "entendu": "Quoi? C'est ça ta candidature? T'es sérieux? Regalez!", "score": 0.97}
+{"id": "jn4_01", "ton": "crie", "texte": "Non mais c'est abusé ! Recalé !", "entendu": "Non, mais c'est abusé, recalé.", "score": 1.0}
+{"id": "jn4_02", "ton": "crie", "texte": "Tu me prends pour qui ?! Recalé, et vingt tours de terrain !", "entendu": "Tu me prends pour qui recaler et vingt tours de terrain?", "score": 0.99}
+{"id": "jn4_03", "ton": "crie", "texte": "Mais c'est quoi ce délire ?! Recalé !", "entendu": "Mais c'est quoi ce délire au recalé?", "score": 0.96}
+{"id": "jn4_04", "ton": "crie", "texte": "Même à la console, je te prends pas ! Recalé !", "entendu": "Même à la console, je te prends pas. Ok, allez!", "score": 0.9}
+{"id": "jn4_05", "ton": "crie", "texte": "Wesh, non ! Même mon sifflet a le seum pour toi. Recalé !", "entendu": "Wesh, non, même mon sifflé à le somme pour toi, requalé.", "score": 0.91}
+{"id": "jn4_06", "ton": "crie", "texte": "C'est chaud, ce que tu m'as écrit ! Recalé direct !", "entendu": "C'est chaud, ce que tu m'as écrit, recalé direct!", "score": 1.0}
+{"id": "jn4_07", "ton": "crie", "texte": "Frérot, t'as craqué ! Recalé !", "entendu": "Frérot, t'as craqué, regalez, regalez!", "score": 0.81}
+{"id": "jn4_08", "ton": "content", "texte": "Waouh ! Ça, c'est un vrai de vrai !", "entendu": "Waouh ça, c'est un vrai de vrai.", "score": 1.0}
+{"id": "jn4_09", "ton": "content", "texte": "Ah ouais ?! Là, tu régales ! Tu régales de ouf !", "entendu": "Ah ouais, là tu regales, tu regales d'où?", "score": 0.97}
+{"id": "jn4_10", "ton": "content", "texte": "Ça, c'est la classe ! Gros respect, frérot !", "entendu": "Ça, c'est la classe, gros respect, frérot, frérot!", "score": 0.92}
+{"id": "jn4_11", "ton": "choc", "texte": "Wesh ! C'est quoi cette dinguerie ?! T'as craqué !", "entendu": "Wesh, c'est quoi cette dingue-là? T'as craqué?", "score": 0.93}
+{"id": "jn4_12", "ton": "choc", "texte": "Nan mais t'es un malade ! Merci frérot !", "entendu": "Non, mais tes amalades, merci Frérot.", "score": 0.89}
+{"id": "jn4_13", "ton": "choc", "texte": "C'est de la folie furieuse ! Je suis K.O. ! Josiane, appelle les secours !", "entendu": "C'est de la folie furieuse, je suis chaos, Josiane appelle les secours.", "score": 0.96}
+{"id": "jn4_14", "ton": "content", "texte": "T'es le boss du live ! Le vrai boss !", "entendu": "T'es le boss du live, le vrai boss.", "score": 1.0}
