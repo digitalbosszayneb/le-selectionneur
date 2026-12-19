@@ -756,3 +756,4 @@
 {"id": "mg_13", "ton": "content", "texte": "Arrêt de ouf ! Le mur, c'est moi, frérot !", "entendu": "Arrête de ouf! Le mur, c'est moi, frérot!", "score": 0.99}
 {"id": "mg_14", "ton": "content", "texte": "Wesh le tchat, vous êtes où ? Je vous vois pas, mais je vous sens !", "entendu": "Wesh le chat, vous êtes sous, je vous vois pas, mais je vous sens.", "score": 0.98}
 {"id": "mg_15", "ton": "content", "texte": "En vrai, je suis le meilleur coach de TikTok. Personne peut dire le contraire.", "entendu": "En vrai, je suis le meilleur coach de TikTok. Personne ne peut dire le contraire.", "score": 0.98}
+{"id": "mg_chant", "ton": "content", "texte": "Allô doudou !", "entendu": "Allô, doux-doux.", "score": 0.88}
