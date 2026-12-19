@@ -403,7 +403,7 @@ body.paysage #verdict.on{transform:none}
 .pastille img{width:36px;height:27px;border-radius:4px;vertical-align:middle}
 .pastille b{color:var(--jaune)}
 @keyframes pastille{0%{opacity:0;translate:0 30px}15%{opacity:1;translate:0 0}70%{opacity:1;translate:0 -40px}100%{opacity:0;translate:0 -90px}}
-#cages{position:absolute;left:90px;top:575px;width:900px;height:330px;z-index:8;display:none;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;gap:0;border:14px solid #f4f4f4;border-bottom:none;border-radius:10px 10px 0 0;background:repeating-linear-gradient(45deg,#ffffff18 0 6px,transparent 6px 24px),repeating-linear-gradient(-45deg,#ffffff18 0 6px,transparent 6px 24px),#0b1a38;box-shadow:0 10px 40px #000a}
+#cages{position:absolute;left:90px;top:630px;width:900px;height:300px;z-index:8;display:none;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;gap:0;border:14px solid #f4f4f4;border-bottom:none;border-radius:10px 10px 0 0;background:repeating-linear-gradient(45deg,#ffffff18 0 6px,transparent 6px 24px),repeating-linear-gradient(-45deg,#ffffff18 0 6px,transparent 6px 24px),#0b1a38;box-shadow:0 10px 40px #000a}
 #cages.on{display:grid}
 #cages .z{display:grid;place-items:center;font:130px/1 Bungee,Impact,sans-serif;color:var(--jaune);text-shadow:0 6px 0 #0009;border-right:4px dashed #ffffff44}
 #cages .z:nth-child(3){border-right:none}
@@ -412,6 +412,14 @@ body.paysage #verdict.on{transform:none}
 #cg-txt b{color:var(--jaune)}
 #cg-chrono{position:absolute;right:16px;top:10px;font:54px/1 Bungee,Impact,sans-serif;color:#fff}
 #cg-n{position:absolute;left:16px;top:16px;font:800 34px/1 Rubik,Arial,sans-serif;color:#fff}
+#cages .z{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding-top:8px;font:inherit;overflow:hidden}
+#cages .zn{font:100px/1 Bungee,Impact,sans-serif;color:var(--jaune);text-shadow:0 6px 0 #0009}
+#cages .tireurs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:0 6px;max-height:96px;overflow:hidden}
+#cages .tir{display:flex;align-items:center;gap:4px;font:700 19px/1 Rubik,Arial,sans-serif;color:#fff;background:#000a;border-radius:12px;padding:3px 8px}
+#cages .tir img{width:26px;height:20px;border-radius:3px}
+#cages .zr{font:34px/1 Bungee,Impact,sans-serif;color:#fff;text-shadow:0 3px 0 #0009}
+#cages .z.but{background:#22b35ecc}
+#cages .z.but .zn,#cages .z.arret .zn{color:#fff}
 </style>
 </head>
 <body>
@@ -556,7 +564,7 @@ body.paysage #verdict.on{transform:none}
   <div id="objectif"><div id="o-texte"></div><div id="o-barre"><div id="o-rempli"></div></div></div>
   <div id="legende"><b>Écris ton pays</b> = ton pays avance ⚽ <b>+1</b><br><b>+ pourquoi</b> = Dédé peut te sélectionner <b>+10</b><br>Tous les 20 points : <b>BUT !</b> · 🏆 le 1er à la fin du match gagne</div>
   <div id="defi"></div>
-  <div id="cages"><div class="z">1</div><div class="z">2</div><div class="z">3</div><div id="cg-txt">TIRS AU BUT · écris <b>1</b>, <b>2</b> ou <b>3</b></div><div id="cg-chrono"></div><div id="cg-n"></div></div>
+  <div id="cages"><div class="z"><span class="zn">1</span><div class="tireurs"></div><div class="zr"></div></div><div class="z"><span class="zn">2</span><div class="tireurs"></div><div class="zr"></div></div><div class="z"><span class="zn">3</span><div class="tireurs"></div><div class="zr"></div></div><div id="cg-txt">TIRS AU BUT · écris <b>1</b>, <b>2</b> ou <b>3</b></div><div id="cg-chrono"></div><div id="cg-n"></div></div>
   <div id="magie"><div id="mg-icone"></div><div id="mg-texte"></div></div>
 
   <div id="mega"><img id="m-drapeau" alt=""><div><div id="m-titre"></div><div id="m-texte"></div></div></div>
@@ -684,11 +692,11 @@ body.paysage #verdict.on{transform:none}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12190924"></script>
-<script src="repliques.js?v=12190924"></script>
+<script src="pays.js?v=12190931"></script>
+<script src="repliques.js?v=12190931"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12190924" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12190924" onerror="void 0"></script>
-<script src="jeu.js?v=12190924"></script>
+<script src="voix/voix.js?v=12190931" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12190931" onerror="void 0"></script>
+<script src="jeu.js?v=12190931"></script>
 </body>
 </html>

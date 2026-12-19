@@ -338,7 +338,7 @@ let dernierBut = 0;
 function butPays(code, qui) {
   const t = Date.now();
   manche.buts = manche.buts || {}; manche.buts[code] = (manche.buts[code] || 0) + 1;
-  if (t - dernierBut < 6000) return;
+  if (t - dernierBut < 6000 || $('cages').classList.contains('on')) return; // pendant les tirs au but : les cages montrent déjà les buts
   dernierBut = t;
   grandEcran('⚽', 'BUT ! ' + String(PAR_CODE[code] || '').toUpperCase(), 'or', 2400);
   son('fanfare'); confettis(60);
@@ -1197,20 +1197,33 @@ function choixTir(texte) {
 function noterTir(v, c) {
   if (tirs.choix.has(v.id)) return;
   tirs.choix.set(v.id, { v, c });
-  toast(`<span>⚽ <b>${esc(v.nom)}</b> tire !</span>`, 'suivi');
+  // Son nom et son drapeau s'affichent sous le numéro qu'il a choisi
+  const z = $('cages').querySelectorAll('.z')[{ gauche: 0, milieu: 1, droite: 2 }[c]];
+  if (z) z.querySelector('.tireurs').insertAdjacentHTML('beforeend', `<span class="tir">${v.pays ? imgDrapeau(v.pays, 26, 20) : '⚽'} ${esc(String(v.nom || '').slice(0, 10))}</span>`);
 }
 async function lancerTirs() {
   tirs = { choix: new Map(), t: Date.now() };
   dernierTirs = Date.now();
   const cg = $('cages'); cg.className = 'on';
+  cg.querySelectorAll('.tireurs,.zr').forEach(x => { x.textContent = ''; });
+  cg.querySelectorAll('.z').forEach(z => z.classList.remove('arret', 'but'));
+  // Le compte à rebours et le nombre de tirs tournent dès l'apparition des cages
+  const majCg = setInterval(() => { if (!tirs) return; $('cg-chrono').textContent = Math.max(0, Math.ceil((tirs.t + 20000 - Date.now()) / 1000)) + ' s'; $('cg-n').textContent = tirs.choix.size ? tirs.choix.size + ' tir' + (tirs.choix.size > 1 ? 's' : '') : ''; }, 300);
   son('sifflet');
   await speakerineDit('Tirs au but ! Écrivez 1, 2 ou 3 pour choisir où vous tirez !', true);
   await dedeDit(tirer(REPLIQUES.tirs.debut), 'crie', false);
-  while (Date.now() < tirs.t + 20000) { $('cg-chrono').textContent = Math.max(0, Math.ceil((tirs.t + 20000 - Date.now()) / 1000)) + ' s'; $('cg-n').textContent = tirs.choix.size ? tirs.choix.size + ' tir' + (tirs.choix.size > 1 ? 's' : '') : ''; await attendre(300); }
+  while (Date.now() < tirs.t + 20000) await attendre(300);
+  clearInterval(majCg);
   const cote = auHasardBrut(['gauche', 'milieu', 'droite']);
   const num = { gauche: 1, milieu: 2, droite: 3 }[cote];
   cg.className = 'on plonge-' + num; $('cg-chrono').textContent = '🧤';
-  setTimeout(() => { cg.className = ''; }, 4500);
+  // Là où Dédé plonge : arrêté. Ailleurs : but !
+  cg.querySelectorAll('.z').forEach((z, i) => {
+    const n = z.querySelectorAll('.tir').length;
+    if (i === num - 1) { z.classList.add('arret'); z.querySelector('.zr').textContent = n ? '🧤 ARRÊTÉ' : '🧤'; }
+    else if (n) { z.classList.add('but'); z.querySelector('.zr').textContent = '⚽ BUT ! +10'; }
+  });
+  setTimeout(() => { cg.className = ''; }, 6500);
   const tous = [...tirs.choix.values()], buts = tous.filter(x => x.c !== cote);
   tirs = null;
   const parPays = {};
@@ -2297,7 +2310,8 @@ function demoAuto() {
   const cycle = () => {
     if (window.SELECTION && window.SELECTION.calme) { setTimeout(cycle, 2000); return; } // pour tester les moments calmes
     const r = Math.random();
-    if (file.length < 9) simuler('com');
+    if (tirs) for (let k = 0; k < 2; k++) { const u = fauxUser(true); recevoir('chat', { ...u, comment: tirer(['1', '2', '3']) }); }
+    else if (file.length < 9) simuler('com');
     if (r < 0.5) recevoir('like', { ...fauxUser(), likeCount: 5 + Math.floor(Math.random() * 30) });
     if (r > 0.93) cadeauDemo(...tirer(CADEAUX));
     if (r > 0.8 && r < 0.84) simuler('suivi');
