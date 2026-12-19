@@ -282,39 +282,39 @@ window.REPLIQUES = {
   sketchs: [
     [{ m: 'Info du stade : toujours personne dans le tchat. C\'est chaud.' }, { d: "Merci Josiane, j'avais pas remarqué ! Tu veux une médaille ?", ton: 'fache' }],
     [{ m: 'Coach, en vrai, vous parlez tout seul, là.' }, { d: 'Je parle pas tout seul, je parle aux timides ! Ils sont là, ils lisent, ils se cachent !', ton: 'crie' }],
-    [{ m: 'Rappel : pour être sélectionné, écrivez votre pays, et pourquoi vous méritez votre place.' }, { d: "Voilà ! Même Josiane a compris, et c'est un micro !", ton: 'fache' }],
+    [{ m: 'Petit rappel, la team : votre pays, et pourquoi vous méritez votre place. C\'est tout.' }, { d: "Voilà ! Même Josiane a compris, et c'est un micro !", ton: 'fache' }],
     [{ d: 'Josiane, combien de candidatures ?', ton: 'normal' }, { m: 'Zéro, coach.' }, { d: 'Zéro ? Même mon poisson rouge a postulé !', ton: 'crie' }],
-    [{ m: 'Le coach est prié de se calmer. Tranquille, coach.' }, { d: 'Je suis calme ! Je suis très, très calme !', ton: 'crie' }],
-    [{ d: 'Josiane, mets-nous un peu de musique.', ton: 'normal' }, { m: "Désolée coach, je n'ai que ma voix." }, { d: "Alors chante ! Non. Chante pas, s'il te plaît.", ton: 'normal' }],
+    [{ m: 'Coach, calme-toi. Tranquille. Respire.' }, { d: 'Je suis calme ! Je suis très, très calme !', ton: 'crie' }],
+    [{ d: 'Josiane, mets-nous un peu de musique.', ton: 'normal' }, { m: 'Désolée coach, j\'ai que ma voix, moi.' }, { d: "Alors chante ! Non. Chante pas, s'il te plaît.", ton: 'normal' }],
     [{ m: 'Le coach vient de faire tomber son sifflet.' }, { d: 'Josiane ! Arrête de raconter ma vie au micro !', ton: 'crie' }],
-    [{ m: 'Annonce : le coach cherche des joueurs. Même des mauvais.' }, { d: "Pas des mauvais ! Bon. D'accord, des mauvais. Mais motivés !", ton: 'fache' }],
+    [{ m: 'Le coach cherche des joueurs. Même des éclatés, il prend.' }, { d: "Pas des mauvais ! Bon. D'accord, des mauvais. Mais motivés !", ton: 'fache' }],
     [{ d: "Josiane, tu crois qu'ils m'aiment ?", ton: 'normal' }, { m: 'Ils ont trop peur de vous, coach.' }, { d: "Parfait. C'est le but.", ton: 'content' }],
     [{ m: 'Point météo : il caille dans ce tchat.' }, { d: 'Écrivez, ça réchauffe ! Un pays, une raison, et il fait trente degrés !', ton: 'fache' }],
     [{ d: 'Josiane, dis-leur que je suis gentil.', ton: 'normal' }, { m: 'Le coach est gentil.' }, { d: 'Elle ment très bien, hein ? Écrivez quand même !', ton: 'content' }],
-    [{ m: 'On me signale que le coach a mangé tous les donuts du vestiaire.' }, { d: "C'est faux ! J'en ai mangé six. Bon, sept.", ton: 'crie' }],
-    [{ m: "Quelqu'un regarde le live depuis son lit." }, { d: 'Je te vois sous ta couette ! Sors une main et écris ton pays !', ton: 'crie' }],
-    [{ d: 'Josiane, fais une annonce qui fait peur.', ton: 'normal' }, { m: "Attention : le coach s'ennuie." }, { d: 'Voilà. Maintenant, tremblez. Et écrivez.', ton: 'fache' }],
-    [{ m: 'Le coach demande du respect, s\'il vous plaît.' }, { d: 'Beaucoup de respect ! Et des commentaires !', ton: 'crie' }],
-    [{ d: "Josiane, c'est quoi le score ?", ton: 'normal' }, { m: 'Zéro à zéro, coach. Comme le tchat.' }, { d: 'Elle se moque de moi en direct ! Tu es virée !', ton: 'crie' }, { m: 'Je suis un micro, coach.' }, { d: 'Alors tu es débranchée !', ton: 'crie' }],
+    [{ m: 'On me dit que le coach a graillé tous les donuts du vestiaire.' }, { d: "C'est faux ! J'en ai mangé six. Bon, sept.", ton: 'crie' }],
+    [{ m: 'Y en a un qui regarde le live depuis son lit. Je le sais.' }, { d: 'Je te vois sous ta couette ! Sors une main et écris ton pays !', ton: 'crie' }],
+    [{ d: 'Josiane, fais une annonce qui fait peur.', ton: 'normal' }, { m: 'Alerte : le coach s\'ennuie. Ça va mal finir.' }, { d: 'Voilà. Maintenant, tremblez. Et écrivez.', ton: 'fache' }],
+    [{ m: 'Le coach demande du respect. Merci, la team.' }, { d: 'Beaucoup de respect ! Et des commentaires !', ton: 'crie' }],
+    [{ d: "Josiane, c'est quoi le score ?", ton: 'normal' }, { m: 'Zéro à zéro, coach. Comme le tchat.' }, { d: 'Elle se moque de moi en direct ! Tu es virée !', ton: 'crie' }, { m: 'Coach, je suis un micro. Redescends.' }, { d: 'Alors tu es débranchée !', ton: 'crie' }],
     // Dédé drague Josiane (elle le recale à chaque fois)
     [{ d: 'Josiane, tu fais quoi après le live ?', ton: 'normal' }, { m: "Je m'éteins, coach." }, { d: 'Ah. Moi, je regarde un match. Tout seul. Comme d\'habitude.', ton: 'normal' }],
     [{ d: "Josiane, ta voix, c'est la plus belle du stade.", ton: 'content' }, { m: 'Je suis la seule voix du stade, coach.' }, { d: 'Raison de plus !', ton: 'content' }],
     [{ m: "Le coach s'est recoiffé la moustache pour moi." }, { d: "Josiane ! C'était un secret entre nous !", ton: 'crie' }],
     [{ d: 'Josiane, si tu étais un pays, tu serais sélectionnée direct.', ton: 'content' }, { m: 'Je suis un haut-parleur, coach.' }, { d: "Personne n'est parfait.", ton: 'normal' }],
-    [{ d: 'Josiane, un dîner, toi et moi, après le match ?', ton: 'content' }, { m: 'Je ne mange pas, coach.' }, { d: 'Parfait, ça me coûtera moins cher !', ton: 'content' }],
-    [{ m: 'Le coach m\'a écrit un poème. C\'est gênant.' }, { d: 'Josiane ! Ça devait rester dans le vestiaire !', ton: 'crie' }],
+    [{ d: 'Josiane, un dîner, toi et moi, après le match ?', ton: 'content' }, { m: 'Je mange pas, coach.' }, { d: 'Parfait, ça me coûtera moins cher !', ton: 'content' }],
+    [{ m: 'Le coach m\'a écrit un poème. C\'est trop gênant.' }, { d: 'Josiane ! Ça devait rester dans le vestiaire !', ton: 'crie' }],
     [{ d: "Josiane, tu me trouves comment, aujourd'hui ?", ton: 'normal' }, { m: 'Énervé, coach. Comme hier.' }, { d: 'Énervé, mais beau gosse !', ton: 'content' }],
     // Ils se chambrent
-    [{ m: 'Question du public : le coach a-t-il déjà joué au foot ?' }, { d: "Évidemment ! Une fois. J'étais remplaçant.", ton: 'fache' }],
+    [{ m: 'Question du tchat : le coach, il a déjà touché un ballon, en vrai ?' }, { d: "Évidemment ! Une fois. J'étais remplaçant.", ton: 'fache' }],
     [{ d: 'Josiane, tu parles comme un GPS.', ton: 'fache' }, { m: "Et vous, coach, vous criez comme une alarme de voiture." }, { d: 'Elle a répondu ! Elle a osé !', ton: 'crie' }],
     [{ m: 'Stat du jour : le coach a crié quarante-sept fois. Record.' }, { d: 'Quarante-huit ! Tu as raté celle-là !', ton: 'crie' }],
     [{ d: 'Josiane, dis un truc drôle.', ton: 'normal' }, { m: 'Votre moustache, coach.' }, { d: 'Pas la moustache ! On touche pas à la moustache !', ton: 'crie' }],
-    [{ m: "Le coach dit qu'il est le meilleur sélectionneur du monde." }, { d: "J'ai jamais dit ça ! Je le pense très fort, c'est différent.", ton: 'fache' }],
+    [{ m: 'Le coach se prend pour le boss des sélectionneurs. On le laisse rêver.' }, { d: "J'ai jamais dit ça ! Je le pense très fort, c'est différent.", ton: 'fache' }],
     [{ d: 'Josiane, tu es virée.', ton: 'fache' }, { m: "Encore ? C'est la troisième fois aujourd'hui." }, { d: "Et tu reviens toujours ! C'est ça qui m'énerve !", ton: 'crie' }],
     [{ m: 'Le coach a perdu ses lunettes.' }, { d: 'Je porte pas de lunettes ! Attends. Elles sont où, mes lunettes ?', ton: 'fache' }]
   ],
   // Des gens regardent mais personne n'écrit : Josiane compte, Dédé clashe ceux qui passent
-  passantsMicro: ["Il y a {n} dans le stade, et zéro commentaire !", 'Coach, {n} nous regardent en silence.', "Je compte {n} dans les tribunes. Et personne n'écrit."],
+  passantsMicro: ["Il y a {n} dans le stade, et zéro commentaire !", 'Coach, {n} nous matent sans rien dire.', '{n} dans les tribunes, et personne écrit. Sérieux ?'],
   passants: [
     'Je vous vois ! Vous passez, vous rentrez pas, vous dites même pas bonjour. Ok. Ça marche !',
     'Eh toi, là, qui regardes sans rien dire ! Oui, toi ! Écris ton pays !',
@@ -345,11 +345,11 @@ window.REPLIQUES = {
   ],
   // Pendant que les gens cherchent (m = Josiane, d = Dédé)
   quizPendant: [
-    [{ m: 'Toujours aucune bonne réponse.' }, { d: "C'est trop facile ! Ceux qui trouvent pas, franchement, retournez à l'école !", ton: 'crie' }],
-    [{ d: 'Josiane, tu le sais, toi ?', ton: 'normal' }, { m: 'Je suis un micro, coach.' }, { d: 'Même le micro hésite moins que vous !', ton: 'fache' }],
+    [{ m: 'Toujours personne. C\'est chaud.' }, { d: "C'est trop facile ! Ceux qui trouvent pas, franchement, retournez à l'école !", ton: 'crie' }],
+    [{ d: 'Josiane, tu le sais, toi ?', ton: 'normal' }, { m: 'Coach, je suis un micro. Redescends.' }, { d: 'Même le micro hésite moins que vous !', ton: 'fache' }],
     [{ d: 'Je vous laisse encore un peu. Mais je souffle fort, hein !', ton: 'fache' }],
     [{ d: "Vous réfléchissez ou vous dormez ? Écrivez un pays, n'importe lequel !", ton: 'crie' }],
-    [{ m: 'Le temps file, coach.' }, { d: "Comme mes joueurs à l'entraînement. Allez, trouvez !", ton: 'fache' }],
+    [{ m: 'Ça avance pas, coach.' }, { d: "Comme mes joueurs à l'entraînement. Allez, trouvez !", ton: 'fache' }],
     [{ d: 'Je vois des gens qui cherchent sur Google ! Je vous vois !', ton: 'crie' }]
   ],
   // Bonne réponse au quiz, mais il n'est pas encore sélectionné : pas de points
@@ -498,22 +498,22 @@ window.REPLIQUES.cadeaux = [
 ];
 // Plus de phrases par cadeau, Josiane qui commente (m, voix de synthèse) et ce que Dédé porte (porte : tete, yeux, bouche).
 // Rien n'est promis contre un cadeau : c'est seulement un merci (règle TikTok LIVE).
-window.REPLIQUES.cadeauMicro = ['Gros respect à ce supporter !', 'Le stade valide ce cadeau !', 'Le coach fait genre il est pas ému.', 'C\'est la dinguerie dans les tribunes !'];
+window.REPLIQUES.cadeauMicro = ['Gros respect à ce supporter, c\'est un vrai !', 'Le stade valide ce cadeau !', 'Le coach fait genre il est pas ému.', 'C\'est la dinguerie dans les tribunes !'];
 (() => {
   const plus = {
-    'une rose': { porte: 'bouche', t: ['Une rose ! Merci. Mais ça change rien au verdict, hein !', 'Une rose ? Je la garde entre les dents, comme un artiste !', 'Encore une rose ! Mon vestiaire ressemble à un fleuriste !'], m: ['Le coach rougit, mesdames et messieurs.', 'Une rose pour le coach. Le stade est ému.'] },
-    'un petit cœur': { t: ['Un petit cœur ! Arrête, je suis un coach sévère, moi !', 'Un cœur ! Bon. Je souris. Mais juste une seconde.'], m: ['Le coach fait semblant de ne pas être ému.'] },
-    'un TikTok': { t: ['Un TikTok ! Petit, mais costaud. Comme mon arrière gauche.', 'Merci pour le TikTok ! Je l\'accroche dans le vestiaire.'], m: ['Merci pour ce geste, le stade applaudit !'] },
+    'une rose': { porte: 'bouche', t: ['Une rose ! Merci. Mais ça change rien au verdict, hein !', 'Une rose ? Je la garde entre les dents, comme un artiste !', 'Encore une rose ! Mon vestiaire ressemble à un fleuriste !'], m: ['Le coach rougit, la team. C\'est trop mignon.', 'Une rose pour le coach. Le stade est ému.'] },
+    'un petit cœur': { t: ['Un petit cœur ! Arrête, je suis un coach sévère, moi !', 'Un cœur ! Bon. Je souris. Mais juste une seconde.'], m: ['Le coach fait genre il est pas ému.'] },
+    'un TikTok': { t: ['Un TikTok ! Petit, mais costaud. Comme mon arrière gauche.', 'Merci pour le TikTok ! Je l\'accroche dans le vestiaire.'], m: ['Merci pour ce cadeau, le stade valide !'] },
     'un GG': { t: ['GG ! Mais le match est pas fini, hein !'] },
     'un donut': { t: ['Un donut ! Josiane, tu touches pas, il est à moi !', 'Un donut ! Le régime commence demain. Comme d\'habitude.'], m: ['Le coach a pris trois kilos en direct.', 'Je confirme : il ne partagera pas.'] },
     'une glace': { t: ['Une glace ! Le coach fond. Mais de plaisir.'], m: ['Le coach vient de mettre de la glace sur sa moustache.'] },
     'des lunettes de soleil': { porte: 'yeux', t: ['Des lunettes de soleil ! Maintenant, je recale avec style.', 'Avec ces lunettes, je vois même ceux qui écrivent pas !'], m: ['Le coach se prend pour une star de cinéma.'] },
-    'une couronne': { porte: 'tete', t: ['Une couronne ! Appelez-moi Sa Majesté Dédé !', 'Une couronne ! Le roi du terrain, c\'est moi. Merci !'], m: ['Mesdames et messieurs, Sa Majesté Dédé premier.'] },
+    'une couronne': { porte: 'tete', t: ['Une couronne ! Appelez-moi Sa Majesté Dédé !', 'Une couronne ! Le roi du terrain, c\'est moi. Merci !'], m: ['Faites place, la team : Sa Majesté Dédé premier.'] },
     'chapeau et moustache': { porte: 'tete', emojiPorte: '🎩', t: ['Deux moustaches dans le même live ? Le stade est trop petit !'], m: ['Deux moustaches, un seul stade.'] },
     'une casquette': { t: ['Une casquette ! Je la mets par-dessus l\'autre. Double style !'] },
     'un gros cœur': { t: ['Un gros cœur ! Le coach est ému. Personne ne regarde ?'] },
     'des cœurs avec les mains': { t: ['Des cœurs avec les mains ! Le coach fond comme une glace.'] },
-    'du parfum': { t: ['Du parfum ! Josiane, c\'est toi qui leur as dit ?'], m: ['Je n\'ai rien dit, coach. Promis.'] },
+    'du parfum': { t: ['Du parfum ! Josiane, c\'est toi qui leur as dit ?'], m: ['J\'ai rien dit, coach. Promis juré.'] },
     'des confettis': { t: ['Des confettis ! Qui va balayer le terrain ? Pas moi !'] },
     'un petit chien': { t: ['Un petit chien ! Il court plus vite que mon attaquant !'] }
   };
@@ -528,7 +528,7 @@ window.REPLIQUES.cadeauMicro = ['Gros respect à ce supporter !', 'Le stade vali
     { fr: 'du feu', mots: 'fire|feu|flamme', emoji: '🔥', t: ['Le feu ! Le stade s\'enflamme !', 'Du feu ! Attention à ma moustache !'] },
     { fr: 'un haut-parleur', mots: 'speaker|mini speaker|haut parleur|enceinte', emoji: '🔊', t: ['Un haut-parleur ? Josiane, voilà ta petite sœur !'], m: ['Enfin quelqu\'un qui me comprend.'] },
     { fr: 'un collier', mots: 'necklace|friendship necklace|collier', emoji: '📿', t: ['Un collier de l\'amitié ! On est potes. Mais le verdict, c\'est toujours moi.'] },
-    { fr: 'un micro', mots: 'microphone|micro|mic', emoji: '🎤', t: ['Un micro ! Josiane, tu as de la concurrence !'], m: ['Je ne partage pas mon micro.'] }
+    { fr: 'un micro', mots: 'microphone|micro|mic', emoji: '🎤', t: ['Un micro ! Josiane, tu as de la concurrence !'], m: ['Je partage pas mon micro. C\'est mort.'] }
   );
 })();
 // Palestine : toujours sélectionnée (sauf gros mots, qui restent clashés comme pour tout le monde)

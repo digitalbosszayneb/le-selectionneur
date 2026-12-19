@@ -376,7 +376,7 @@ function finManche() {
     confettis(90);
     ola();
     annonces.unshift({ t: `Coup de sifflet final ! ${PAR_CODE[code]} gagne le ${finLive ? 'dernier ' : ''}match !` + (finLive ? '' : ' Nouveau match, tout le monde repart de zéro !'), expr: 'content',
-      micro: `Victoire : ${PAR_CODE[code]} !` + (mvp && nomMicro(mvp) ? ` Le meilleur joueur du match : ${nomMicro(mvp)} !` : '') +
+      micro: `Victoire : ${PAR_CODE[code]} !` + (mvp && nomMicro(mvp) ? ` Le boss du match, c'est ${nomMicro(mvp)} !` : '') +
         (likeur && likeur.n >= 30 && nomMicro(likeur) ? ` Et merci à ${nomMicro(likeur)}, le plus gros supporter du match !` : '') });
     if (likeur && likeur.n >= 30) toast(`<span>❤️ Plus gros supporter du match : <b>${esc(likeur.nom)}</b> · merci !</span>`);
     // Coupe du jour : le classement des victoires de la journée, montré après la victoire
@@ -427,7 +427,7 @@ function dernierMatch(toutDeSuite) {
     if (manche.fin - Date.now() > 120000) manche.fin = Date.now() + 120000;
     annonce('', null, 'DERNIER MATCH !', `Dernière chance de faire gagner ton pays ${leSoir() ? 'ce soir' : 'aujourd\'hui'} !`, 4500);
     son('sifflet');
-    annonces.unshift({ t: tirer(FIN().dernier || ['Dernier match !']), expr: 'content', micro: `Mesdames et messieurs, voici le dernier match de la ${leSoir() ? 'soirée' : 'journée'} !` });
+    annonces.unshift({ t: tirer(FIN().dernier || ['Dernier match !']), expr: 'content', micro: `Attention la team, c'est le dernier match de la ${leSoir() ? 'soirée' : 'journée'} ! On se donne à fond !` });
   }
   majBoutonsFin(); majChrono(manche.fin - Date.now());
 }
@@ -464,7 +464,7 @@ function cloturer() {
   const mvp = champ ? meilleurJoueur(J.joueurs, champ[0]) : null, likeur = roiDesLikes(J.likeurs);
   const nomMvp = mvp && nomMicro(mvp), nomLikeur = likeur && likeur.n >= 30 && nomMicro(likeur);
   annonces.push({ t: tirer(FIN().merci || ['Merci à tous !']), expr: 'content', special: 'joie', faire: montrerFin,
-    micro: 'Mesdames et messieurs, c\'est la fin du live !' + (champ ? ` Champion du jour : ${PAR_CODE[champ[0]]} !` : '') +
+    micro: 'Et c\'est terminé pour ce live, la team !' + (champ ? ` Champion du jour : ${PAR_CODE[champ[0]]} !` : '') +
       (nomMvp ? ` Meilleur joueur : ${nomMvp} !` : '') + (nomLikeur ? ` Plus gros supporter : ${nomLikeur} !` : '') + (liste ? ` Merci à nos supporters : ${liste} !` : '') });
   if (attendaient && FIN().attente) annonces.push({ t: tirer(FIN().attente), expr: 'content' });
   annonces.push({ t: tirer(FIN().revoir || ['À très vite !']), expr: 'content' });
@@ -486,7 +486,7 @@ function reprendre() {
   if (etaitFini) manche = nouvelleManche(J.matchs + 1);
   else if (manche.fin - Date.now() < 60000) manche.fin = Date.now() + dureeManche();
   majBoutonsFin(); majGuerre(true); majDefi(); majChrono(manche.fin - Date.now());
-  if (etaitFini) annonces.push({ t: tirer(FIN().reprise || ['On reprend !']), expr: 'content', micro: 'Mesdames et messieurs, le match reprend !' });
+  if (etaitFini) annonces.push({ t: tirer(FIN().reprise || ['On reprend !']), expr: 'content', micro: 'On est de retour, la team ! Le match reprend !' });
 }
 
 // ---------- Spectateurs et file ----------
@@ -963,7 +963,7 @@ function lancerQuiz() {
   quizAffiche = true;
   son('sifflet');
   annonces.push({ t: tirer(REPLIQUES.quizDebut), expr: 'content',
-    micro: 'Quiz drapeau ! Quel est ce pays ? Le premier joueur sélectionné qui trouve gagne dix points pour son équipe !' });
+    micro: 'Quiz drapeau ! C\'est quel pays, ça ? Le premier joueur sélectionné qui trouve, c\'est dix points pour son équipe !' });
 }
 // Personne n'a trouvé au bout de 22 s : un indice (la première lettre)
 function quizIndice() {
@@ -971,7 +971,7 @@ function quizIndice() {
   const nom = PAR_CODE[quiz.code], l = norm(nom)[0].toUpperCase();
   $('p-pays').textContent = l + ' …';
   $('p-raison').textContent = `Indice : ça commence par « ${l} ». Écris juste le nom du pays 👇`;
-  annonces.push({ t: tirer(REPLIQUES.quizIndice), expr: 'fache', micro: `Petit indice : ça commence par la lettre ${l} !` });
+  annonces.push({ t: tirer(REPLIQUES.quizIndice), expr: 'fache', micro: `Allez, je vous aide : ça commence par un ${l} !` });
 }
 function finQuiz(apres) {
   setTimeout(() => { if (quizAffiche && !quiz) majPasseport(null); }, apres);
@@ -991,7 +991,7 @@ function quizGagne(v) {
   son('tampon'); confettis(50);
   ajouterPoints(v.pays, 10, undefined, v); sauverJour();
   annonces.push({ t: tirer(REPLIQUES.quizBravo), expr: 'joie', qui: v,
-    micro: `Bravo${nm ? ' ' + nm : ''} ! C'était : ${PAR_CODE[code]} ! Dix points pour ${PAR_CODE[v.pays]} !` });
+    micro: `Bien joué${nm ? ' ' + nm : ''} ! C'était : ${PAR_CODE[code]} ! Dix points pour ${PAR_CODE[v.pays]} !` });
   finQuiz(9000);
 }
 function quizRate() {
@@ -1004,7 +1004,7 @@ function quizRate() {
   $('p-nom').textContent = 'Personne ?';
   $('p-raison').textContent = `C'était ${PAR_CODE[code]} ! Prochain quiz dans un moment…`;
   annonces.push({ t: tirer(REPLIQUES.quizPersonne), expr: 'fache',
-    micro: `Personne n'a trouvé ! C'était : ${PAR_CODE[code]} !` });
+    micro: `Personne a trouvé, sérieux ? C'était : ${PAR_CODE[code]} !` });
   finQuiz(7000);
 }
 async function boucle() {
@@ -1969,7 +1969,7 @@ function decouper(t) {
 }
 function morceauxAppel(e) {
   const nm = nomMicro(e);
-  const appel = (nm ? `Joueur suivant : ${nm}` : 'Joueur suivant') + (e.pays ? `. ${PAR_CODE[e.pays]} !` : ' !');
+  const appel = (nm ? `Au tour de ${nm}` : 'Joueur suivant') + (e.pays ? `. ${PAR_CODE[e.pays]} !` : ' !');
   const r = R.lire && e.raison && !e.grossier ? raisonDite(oterPays(e.raison, e.pays)) : '';
   // Il n'a écrit que son pays : pas besoin de le relire
   const lecture = r && motsHorsPays(r) > 0 ? decouper('Sa candidature : ' + r) : [];
@@ -2494,7 +2494,7 @@ function lancer() {
   if (lance) return;
   lance = true;
   manche = nouvelleManche(manche.n);
-  if (!annonces.length) annonces.push({ t: bienvenue(), expr: 'content', micro: 'Mesdames et messieurs, bienvenue au stade ! Coach Dédé est au micro.' });
+  if (!annonces.length) annonces.push({ t: bienvenue(), expr: 'content', micro: 'Bienvenue au stade, la team ! Coach Dédé est dans la place.' });
   if (window.SPEAKER && R.voix && R.speaker !== false) SPEAKER.charger().catch(() => {});
   connecter();
   if (DEMO) demoAuto();
