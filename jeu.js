@@ -629,8 +629,18 @@ function surCommentaire(u, texte) {
     // Pas de pays dans ce message : on ne reprend pas un ancien pays ; on ne prend que les vraies phrases, quand la file est courte
     if (texte.trim().length < 15 || file.length > 4) return 'pas de pays (message trop court)';
   }
+  // Juste son pays, sans raison : +1 pour son pays (déjà compté), il ne passe pas devant le coach, donc jamais recalé pour ça
+  if (code && code !== 'ps' && motsHorsPays(texte) < 2) { astucePourquoi(v, code); return 'pays seul : +1 ✔'; }
   ajouterFile(v, texte, false, code || null);
   return code ? 'dans la file ✔ ' + PAR_CODE[code] : 'dans la file ✔ (sans pays)';
+}
+// Il a écrit juste son pays : on lui montre son +1 et on lui dit comment être sélectionné
+let dernierAstuce = 0;
+function astucePourquoi(v, code) {
+  const t = Date.now();
+  if (t - (v.astuce || 0) < 90000 || t - dernierAstuce < 4000) return;
+  v.astuce = t; dernierAstuce = t;
+  toast(`${imgDrapeau(code, 48, 36)}<span><b>${esc(v.nom)}</b> +1 pour ${esc(PAR_CODE[code])} · ajoute <b>pourquoi</b> pour être sélectionné (+10)</span>`, 'suivi');
 }
 // Petits messages sans pays (« salut », « mdr ») : Dédé répond de temps en temps, pour que le chat se sente écouté
 let dernierPetitMot = 0;
