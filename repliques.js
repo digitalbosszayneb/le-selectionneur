@@ -135,26 +135,30 @@ window.REPLIQUES = {
   ],
   // Quand personne n'attend (avec un coup de sifflet de temps en temps)
   attente: [
-    'Le mercato est ouvert. Votre pays et votre raison en commentaire !',
-    'Quel pays va gagner le match ? Écrivez le vôtre !',
-    'Qui veut se faire recaler ? Écrivez votre pays !',
-    'Allez, convainquez-moi ! Votre pays, et pourquoi vous.',
+    'On m\'a dit qu\'il y avait des cracks dans ce live. Prouvez-le, écrivez votre pays !',
+    'Vous êtes timides ou quoi ? Écrivez votre pays, je mords pas. Enfin, un peu.',
+    'Écrivez votre pays, sinon je mets Josiane en attaque.',
+    'Le tchat est plus calme qu\'une bibliothèque. Réveillez-vous, la team !',
+    'Le mercato est ouvert, la team ! Votre pays et votre raison en commentaire !',
+    'Quel pays va gagner ? Écrivez le vôtre, on va voir qui a les crocs !',
+    'Qui veut se faire recaler en direct ? Écrivez votre pays !',
+    'Allez la team, convainquez-moi ! Votre pays, et pourquoi vous.',
     'Le quiz drapeau arrive bientôt. Réveillez vos cerveaux !',
     'J\'ai recalé mon propre neveu ce matin. Alors toi, fais un effort !',
     'Écris ton pays et ton meilleur talent. Même si c\'est dormir, je veux savoir.',
     'Moi, j\'ai entraîné les plus grands. Enfin… les plus grands de mon quartier.',
-    'Qui a le meilleur pays ici ? Prouvez-le en commentaire !',
+    'C\'est quoi le meilleur pays ici ? En vrai, prouvez-le en commentaire !',
     'Écris ton pays et ton poste. Gardien, défenseur, ou remplaçant à vie ?',
     'Ma moustache sent qu\'un champion arrive. Elle frémit… Écris ton pays !',
     'Je suis sévère, mais juste. Enfin… surtout sévère.',
     'Chaque commentaire avec ton pays, c\'est un point pour ton équipe. Allez !',
     'Je cherche un attaquant, un gardien, et quelqu\'un pour porter mon café.',
-    'Dites-moi d\'où vous regardez le live ! Je veux voir tous les drapeaux.',
+    'Wesh, vous regardez d\'où ? Je veux voir tous les drapeaux dans le tchat !',
     'Un bon joueur, ça se reconnaît à sa candidature. Alors, fais-moi rire !'
   ],
   merciCadeau: [
-    '{p}, merci champion ! Ça me touche.',
-    '{p}, merci beaucoup ! T\'es un vrai supporter !',
+    '{p}, merci frérot ! Ça me touche de ouf.',
+    '{p}, merci ! T\'es un vrai de vrai !',
     '{p}, merci ! Je le mets dans la vitrine du club.'
   ],
   // Il écrit un autre pays que son équipe : une seule équipe par live
@@ -175,6 +179,8 @@ window.REPLIQUES = {
   ],
   // Coups de gueule quand personne n'écrit (il devient rouge et siffle)
   coleres: [
+    'Wesh, j\'ai pas mis mon plus beau survêt pour rien ! Écrivez votre pays !',
+    'Ça me saoule ! Vous regardez, vous écrivez rien. C\'est quoi le délire ?!',
     'Qui a encore volé mes plots ?! Bon. Écrivez votre pays, vous !',
     'Mon arbitre m\'a dit de me calmer. Je suis calme ! Écrivez votre pays !',
     'Le dernier joueur que j\'ai pris jouait avec les mains. Au foot ! Écrivez votre pays, et soyez meilleurs !',
@@ -186,8 +192,8 @@ window.REPLIQUES = {
   ],
   // Petits messages sans pays : « salut », « mdr »… Dédé répond de temps en temps
   salut: [
-    '{p} ! Bienvenue au club. Écris ton pays et convaincs-moi !',
-    'Salut {p} ! Ton pays, ta raison, et je décide.',
+    '{p}, bienvenue dans la team ! Écris ton pays et convaincs-moi !',
+    '{p} ! Wesh, bien ou quoi ? Ton pays, ta raison, et je décide.',
     '{p}, tu viens pour jouer ou pour regarder ? Écris ton pays !'
   ],
   rire: [

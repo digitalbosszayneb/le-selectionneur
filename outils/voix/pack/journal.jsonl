@@ -757,3 +757,19 @@
 {"id": "mg_14", "ton": "content", "texte": "Wesh le tchat, vous êtes où ? Je vous vois pas, mais je vous sens !", "entendu": "Wesh le chat, vous êtes sous, je vous vois pas, mais je vous sens.", "score": 0.98}
 {"id": "mg_15", "ton": "content", "texte": "En vrai, je suis le meilleur coach de TikTok. Personne peut dire le contraire.", "entendu": "En vrai, je suis le meilleur coach de TikTok. Personne ne peut dire le contraire.", "score": 0.98}
 {"id": "mg_chant", "ton": "content", "texte": "Allô doudou !", "entendu": "Allô, doux-doux.", "score": 0.88}
+{"id": "jn1_00", "ton": "normal", "texte": "Le mercato est ouvert, la team ! Votre pays et votre raison en commentaire !", "entendu": "Le mercato est ouvert, la team. Votre pays et votre raison en commentaire.", "score": 1.0}
+{"id": "jn1_01", "ton": "normal", "texte": "Quel pays va gagner ? Écrivez le vôtre, on va voir qui a les crocs !", "entendu": "Quel pays va gagner? Écrivez-le vôtre, on va voir qui a l'écran.", "score": 0.94}
+{"id": "jn1_02", "ton": "normal", "texte": "Qui veut se faire recaler en direct ? Écrivez votre pays !", "entendu": "qui veut se faire recaler en direct et criser votre pays.", "score": 0.95}
+{"id": "jn1_03", "ton": "normal", "texte": "Allez la team, convainquez-moi ! Votre pays, et pourquoi vous.", "entendu": "Allez la team, convainquez-moi, votre pays, et pourquoi vous?", "score": 1.0}
+{"id": "jn1_04", "ton": "normal", "texte": "C'est quoi le meilleur pays ici ? En vrai, prouvez-le en commentaire !", "entendu": "C'est quoi, le meilleur pays ici? En vrai, prouvez-le en commentaire!", "score": 1.0}
+{"id": "jn1_05", "ton": "normal", "texte": "Wesh, vous regardez d'où ? Je veux voir tous les drapeaux dans le tchat !", "entendu": "Wesh, vous regardez -d 'où? Je veux voir tous les drapeaux dans le tchette.  [coupé]", "score": 0.97}
+{"id": "jn1_06", "ton": "normal", "texte": "Le tchat est plus calme qu'une bibliothèque. Réveillez-vous, la team !", "entendu": "Le chat est plus calme qu'une bibliothèque. Réveillez-vous, la team.", "score": 0.99}
+{"id": "jn1_07", "ton": "normal", "texte": "Écrivez votre pays, sinon je mets Josiane en attaque.", "entendu": "Écrivez votre pays sinon je mets Josiane en attaque.", "score": 1.0}
+{"id": "jn1_08", "ton": "normal", "texte": "Vous êtes timides ou quoi ? Écrivez votre pays, je mords pas. Enfin, un peu.", "entendu": "Vous êtes timide ou quoi? Écrivez votre pays, je mors pas. Enfin, un peu.", "score": 0.99}
+{"id": "jn1_09", "ton": "normal", "texte": "On m'a dit qu'il y avait des cracks dans ce live. Prouvez-le, écrivez votre pays !", "entendu": "On m'a dit qu'il y avait des craques dans ce live. Prouvez-le, écrivez votre pays!", "score": 0.97}
+{"id": "jn1_10", "ton": "crie", "texte": "Ça me saoule ! Vous regardez, vous écrivez rien. C'est quoi le délire ?!", "entendu": "Sam-soul, vous regardez, vous écrivez rien, c'est quoi le délire?", "score": 0.95}
+{"id": "jn1_11", "ton": "crie", "texte": "Wesh, j'ai pas mis mon plus beau survêt pour rien ! Écrivez votre pays !", "entendu": "Ouais, j'ai pas mis mon plus beau survet pour rien. Écrivez votre pays!", "score": 0.95}
+{"id": "jn1_12", "ton": "content", "texte": "Bienvenue dans la team ! Écris ton pays et convaincs-moi !", "entendu": "Bienvenue dans la team! Écris ton pays et convainc-moi!", "score": 0.99}
+{"id": "jn1_13", "ton": "content", "texte": "Wesh, bien ou quoi ? Ton pays, ta raison, et je décide.", "entendu": "Wesh, bien ou quoi? Ton pays, ta raison, et je décide?", "score": 1.0}
+{"id": "jn1_14", "ton": "content", "texte": "Merci frérot ! Ça me touche de ouf.", "entendu": "Merci frérot, ça me touche de ouf.", "score": 1.0}
+{"id": "jn1_15", "ton": "content", "texte": "Merci ! T'es un vrai de vrai !", "entendu": "Merci, t'es un vrai de vrai.", "score": 1.0}
