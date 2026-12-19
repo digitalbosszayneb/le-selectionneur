@@ -773,3 +773,21 @@
 {"id": "jn1_13", "ton": "content", "texte": "Wesh, bien ou quoi ? Ton pays, ta raison, et je décide.", "entendu": "Wesh, bien ou quoi? Ton pays, ta raison, et je décide?", "score": 1.0}
 {"id": "jn1_14", "ton": "content", "texte": "Merci frérot ! Ça me touche de ouf.", "entendu": "Merci frérot, ça me touche de ouf.", "score": 1.0}
 {"id": "jn1_15", "ton": "content", "texte": "Merci ! T'es un vrai de vrai !", "entendu": "Merci, t'es un vrai de vrai.", "score": 1.0}
+{"id": "jn2_00", "ton": "content", "texte": "Sélectionné ! Validé, frérot, va t'échauffer.", "entendu": "sélectionnez Valider, Frého va t'échauffer.", "score": 0.94}
+{"id": "jn2_01", "ton": "content", "texte": "Ça, c'est une raison de ouf. Titulaire !", "entendu": "Ça, c'est une raison d'ouvre, titulaire.", "score": 0.93}
+{"id": "jn2_02", "ton": "content", "texte": "J'ai eu des frissons, en vrai. Sélectionné !", "entendu": "J'ai eu des frissons en vrai, sélectionnés.", "score": 0.99}
+{"id": "jn2_03", "ton": "content", "texte": "Wesh, t'as les crocs, toi ! Sélectionné !", "entendu": "Wesh, t'as les crocs, toi! Sélectionnez!", "score": 0.99}
+{"id": "jn2_04", "ton": "content", "texte": "Validé ! Ça passe crème. Sélectionné !", "entendu": "Valider, ça passe crème, sélectionner.", "score": 0.97}
+{"id": "jn2_05", "ton": "content", "texte": "Sélectionné ! Prends un maillot, et pas celui qui pue.", "entendu": "Sélectionnez. Prends un maillot et pas celui qui pue.", "score": 0.99}
+{"id": "jn2_06", "ton": "content", "texte": "Masterclass. Sélectionné !", "entendu": "Masterclass, sélectionner.", "score": 0.98}
+{"id": "jn2_07", "ton": "content", "texte": "Mouais… j'avoue, il me manque des joueurs. Sélectionné !", "entendu": "Mouais, j'avoue, il me manque des joueurs, sélectionnez.", "score": 0.99}
+{"id": "jn2_08", "ton": "content", "texte": "Tu me convaincs à moitié. Mais la moitié, c'est déjà de ouf. Sélectionné !", "entendu": "Tu me convins à moitié, mais la moitié, c'est déjà de ouf, sélectionner.", "score": 0.98}
+{"id": "jn2_09", "ton": "content", "texte": "J'ai vu des pires. Grave des pires. Sélectionné !", "entendu": "J'ai vu des pires, grave des pires, sélectionnez, sélectionnez.", "score": 0.87}
+{"id": "jn2_10", "ton": "content", "texte": "Sélectionné ! Et rends-moi mon sifflet, frérot.", "entendu": "Sélectionnez et rends-moi mon sifflé, frérot.", "score": 0.98}
+{"id": "jn2_11", "ton": "content", "texte": "Bienvenue dans la team ! L'entraînement, c'est à six heures. Pas de retard.", "entendu": "Bienvenue dans la team, l'entraînement c'est à 6h, pas de retard.", "score": 0.92}
+{"id": "jn2_12", "ton": "content", "texte": "Rien à dire, c'est carré. Sélectionné avant que je change d'avis !", "entendu": "Rien à dire, c'est carré, sélectionnez avant que je change d'avis.", "score": 0.99}
+{"id": "jn2_13", "ton": "content", "texte": "Recalé ! … Non, je rigole. Sélectionné. T'as eu le seum, hein ?", "entendu": "Recalé, non, je rigole. Sélectionnez, t'as eu le somme, hein?", "score": 0.94}
+{"id": "jn2_14", "ton": "content", "texte": "Enfin quelqu'un de sérieux ce soir. Sélectionné, frère !", "entendu": "Enfin quelqu'un de sérieux ce soir, sélectionnez-y, frère.", "score": 0.97}
+{"id": "jn2_15", "ton": "content", "texte": "Sélectionné. Et arrête de flex, on n'a encore rien gagné.", "entendu": "Sélectionnez et arrête de flex, on n'a encore rien gagné.", "score": 0.99}
+{"id": "jn2_16", "ton": "content", "texte": "C'est éclaté. Mais tellement éclaté que ça m'a fait rire. Sélectionné !", "entendu": "C'est éclaté, mais tellement éclaté que ça m'a fait rire, sélectionné.", "score": 1.0}
+{"id": "jn2_17", "ton": "content", "texte": "C'est validé ! File te changer, et vite !", "entendu": "C'est valider. Fils de changer et vite.", "score": 0.93}
