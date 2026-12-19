@@ -31,31 +31,34 @@ window.REPLIQUES = {
     'C\'est validé, {p} ! File te changer, et vite !'
   ],
   refoule: [
+    'C\'est pas possible d\'être aussi éclaté. Recalé !',
+    'Il a pas les codes, lui. Recalé !',
+    'Ton message, c\'est un gros malaise. Recalé !',
     'Recalé ! Même mon chien fait des meilleures passes.',
-    '{p}, c\'est tout ? Recalé, retourne t\'entraîner.',
+    '{p}, c\'est tout ? C\'est mort, recalé.',
     'J\'ai bâillé en lisant. Recalé, {p}.',
     'Tu cours aussi vite que ma grand-mère en tongs. Recalé !',
-    'Non, non et non. Va voir le kiné, et reviens plus tard.',
-    '{p}, ta candidature est vide comme mes tribunes en août. Recalé.',
+    'Wesh, non. Va voir le kiné, et reviens plus tard.',
+    '{p}, ta candidature, c\'est la hess. Recalé.',
     'Joli essai, {p}. Mais c\'est hors-jeu. Recalé.',
     'Carton jaune pour la raison, carton rouge pour toi. Recalé !',
     'Ça, c\'est pas une raison, c\'est une simulation. Recalé !',
     'Pas aujourd\'hui, {p}. Peut-être au prochain mercato.',
-    'Recalé. Mais j\'admire le courage de m\'avoir écrit ça.',
+    'Recalé. Mais respect, t\'as osé m\'écrire ça.',
     'Elle était presque bien. Presque. Recalé.',
     'Tu joues à quel poste ? Spectateur ? Recalé !',
-    'Sélectionné ! … Non, je rigole. Recalé.',
+    'Sélectionné ! … T\'as cru ? Recalé.',
     'C\'est un grand oui… pour quelqu\'un d\'autre. Recalé, {p}.',
     'J\'ai lancé une pièce. Elle a dit non. Recalé !',
     'Mon horoscope dit non aujourd\'hui. Recalé, {p}.',
-    'J\'ai demandé à la VAR. Elle a rigolé. Recalé !',
+    'J\'ai demandé à la VAR. Elle m\'a laissé en vu. Recalé !',
     'Je te prends… comme ramasseur de balles. Donc recalé.',
     'Remplaçant des remplaçants. Autrement dit : recalé.',
-    'J\'ai relu trois fois. C\'est toujours non. Recalé !',
-    'Recalé. Et je garde ton message pour rigoler à la mi-temps.',
+    'J\'ai relu trois fois. C\'est toujours non, frérot. Recalé !',
+    'Recalé. Et ton message, je le garde en capture pour rigoler à la mi-temps.',
     'Tu m\'as fait rire, {p}. Mais pas assez. Recalé !',
     'Je cherchais un champion, j\'ai trouvé un supporter. Recalé !',
-    'Pourquoi ? Parce que c\'est moi le coach. Recalé !',
+    'Pourquoi ? Parce que c\'est moi le boss. Recalé !',
     'Ah, {p}… J\'ai failli dire oui. Failli. Recalé.'
   ],
   // Recalés criés : Dédé s'énerve, devient rouge et siffle
@@ -86,6 +89,7 @@ window.REPLIQUES = {
   ],
   // Message avec des gros mots : le message n'est jamais affiché ni lu, Dédé recale en clashant
   clash: [
+    'Calme-toi, frérot. Tu parles mal, tu dégages. Recalé !',
     'Oh ! On parle pas comme ça dans mon vestiaire ! Carton rouge, recalé !',
     'Surveille ton langage, {p} ! Recalé, et c\'est toi qui laves les maillots.',
     'T\'as le clavier courageux, mais les jambes ? Recalé !',
@@ -170,9 +174,9 @@ window.REPLIQUES = {
   ],
   // Dédé sélectionne… mais il est furieux de dire oui (il devient rouge, siffle, puis tamponne SÉLECTIONNÉ)
   admisFurax: [
-    'Sélectionné ! Et ne me remercie pas, je suis furieux d\'avoir dit oui !',
+    'Sélectionné ! Et me remercie pas, j\'ai le seum d\'avoir dit oui !',
     'Bon… sélectionné ! Mais si tu rates une passe, je te renvoie en tribune !',
-    'Ça m\'énerve, mais c\'est bon. Sélectionné ! Va courir avant que je change d\'avis !',
+    'Ça me saoule, mais c\'est validé ! Va courir avant que je change d\'avis !',
     'Oui ! Oui ! Sélectionné ! Pourquoi je crie ? Parce que je suis content, voilà !',
     'Ma moustache dit non, mon cœur dit oui. Mon cœur a gagné, et ça m\'énerve ! Sélectionné !',
     'Je déteste dire oui. Sélectionné ! Voilà, t\'es content ? Moi non.'

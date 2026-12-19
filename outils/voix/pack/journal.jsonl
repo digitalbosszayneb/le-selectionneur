@@ -791,3 +791,18 @@
 {"id": "jn2_15", "ton": "content", "texte": "Sélectionné. Et arrête de flex, on n'a encore rien gagné.", "entendu": "Sélectionnez et arrête de flex, on n'a encore rien gagné.", "score": 0.99}
 {"id": "jn2_16", "ton": "content", "texte": "C'est éclaté. Mais tellement éclaté que ça m'a fait rire. Sélectionné !", "entendu": "C'est éclaté, mais tellement éclaté que ça m'a fait rire, sélectionné.", "score": 1.0}
 {"id": "jn2_17", "ton": "content", "texte": "C'est validé ! File te changer, et vite !", "entendu": "C'est valider. Fils de changer et vite.", "score": 0.93}
+{"id": "jn3_00", "ton": "fache", "texte": "C'est tout ? C'est mort, recalé.", "entendu": "C'est tout, c'est mort, ok les...", "score": 0.86}
+{"id": "jn3_01", "ton": "fache", "texte": "Wesh, non. Va voir le kiné, et reviens plus tard.", "entendu": "Wesh, non. L'avoir équiné et revient plus tard.", "score": 0.88}
+{"id": "jn3_02", "ton": "fache", "texte": "Ta candidature, c'est la hess. Recalé.", "entendu": "Ta candidature, c'est la S, recalée.", "score": 0.94}
+{"id": "jn3_03", "ton": "fache", "texte": "Recalé. Mais respect, t'as osé m'écrire ça.", "entendu": "Recalé, mais respect, tu as osé m'écrire ça.", "score": 0.99}
+{"id": "jn3_04", "ton": "fache", "texte": "Sélectionné ! … T'as cru ? Recalé.", "entendu": "Sélectionnez ta crue, recalée.", "score": 0.91}
+{"id": "jn3_05", "ton": "fache", "texte": "J'ai demandé à la VAR. Elle m'a laissé en vu. Recalé !", "entendu": "J'ai demandé à Lavard, elle m'a laissée en vue, recalée.", "score": 0.95}
+{"id": "jn3_06", "ton": "fache", "texte": "J'ai relu trois fois. C'est toujours non, frérot. Recalé !", "entendu": "J'évolue trois fois. C'est toujours non frérot. Récalé.", "score": 0.93}
+{"id": "jn3_07", "ton": "fache", "texte": "Recalé. Et ton message, je le garde en capture pour rigoler à la mi-temps.", "entendu": "Et ton message le garde en capture pour rigoler à la mi-temps.", "score": 0.92}
+{"id": "jn3_08", "ton": "fache", "texte": "Pourquoi ? Parce que c'est moi le boss. Recalé !", "entendu": "Pourquoi? Parce que c'est moi le boss, recadé!", "score": 0.98}
+{"id": "jn3_09", "ton": "fache", "texte": "Ton message, c'est un gros malaise. Recalé !", "entendu": "Ton message, c'est un gros malaise recalé.", "score": 1.0}
+{"id": "jn3_10", "ton": "fache", "texte": "Il a pas les codes, lui. Recalé !", "entendu": "Il n'a pas les codes lui, recalé.", "score": 0.97}
+{"id": "jn3_11", "ton": "fache", "texte": "C'est pas possible d'être aussi éclaté. Recalé !", "entendu": "C'est pas possible d'être aussi éclaté, recalé.", "score": 1.0}
+{"id": "jn3_12", "ton": "crie", "texte": "Sélectionné ! Et me remercie pas, j'ai le seum d'avoir dit oui !", "entendu": "sélectionnez. Et me remercie pas, j'ai le somme d'avoir dit oui.", "score": 0.95}
+{"id": "jn3_13", "ton": "crie", "texte": "Ça me saoule, mais c'est validé ! Va courir avant que je change d'avis !", "entendu": "Ça me soule, mais c'est validé, va courir à l'an que je change d'avis.", "score": 0.96}
+{"id": "jn3_14", "ton": "crie", "texte": "Calme-toi, frérot. Tu parles mal, tu dégages. Recalé !", "entendu": "Calme-toi, frérot, tu parles mal, tu dégages, recalez.", "score": 0.99}
