@@ -164,3 +164,4 @@ Pour tester sans live, utiliser le mode démo.
 - Petites vidéos TikTok pour faire venir du monde avant les lives.
 
 - Allô doudou : Dédé décroche, dit sa phrase, PUIS chante lui-même « Allô doudou ! » deux fois (clip voix/mg_chant.mp3) sur une petite musique originale de 3,2 s (son doudou, rythme afro) et se dandine. Jamais la vraie chanson (droits d'auteur + détection TikTok). Champ `apres` des annonces : appelé après la phrase de Dédé.
+- Langage jeune : Josiane réécrite (repliques.js + annonces de jeu.js). Dédé : 61 nouvelles phrases (outils : scratchpad voix/jeunes_data.py + jeunes_auto.py), mises en ligne par lots de 15 avec leur voix (ids jn1_ à jn4_). Une phrase n'est remplacée que si sa voix est bonne (score Whisper ≥ 0,8).
