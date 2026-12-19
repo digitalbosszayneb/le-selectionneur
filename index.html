@@ -391,6 +391,27 @@ body.paysage #verdict.on{transform:none}
 #verdict img{width:150px;height:112px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 5px #fff;flex:none}
 #v-mot{font:120px/1 Bungee,Impact,sans-serif;text-shadow:0 7px 0 #0005;white-space:nowrap}
 #v-nom{font:800 70px/1 Rubik,Arial,sans-serif;max-width:700px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95}
+
+/* Coupe du monde du tchat */
+#guerre .slot{overflow:visible}
+.slot .course{position:absolute;left:10px;right:10px;bottom:5px;height:8px;background:#ffffff22;border-radius:4px}
+.slot .course i{display:block;height:100%;background:var(--jaune);border-radius:4px}
+.slot .course b{position:absolute;top:50%;transform:translate(-50%,-55%);font-size:20px;line-height:1}
+.slot.pousse{animation:pousse .6s ease-out}
+@keyframes pousse{30%{transform:scale(1.1);background:#ffd23f55}}
+.pastille{position:absolute;top:118px;transform:translateX(-50%);z-index:7;font:800 28px/1 Rubik,Arial,sans-serif;color:#fff;background:#000c;border:2px solid var(--jaune);border-radius:22px;padding:6px 14px;white-space:nowrap;pointer-events:none;animation:pastille 1.5s ease-out forwards}
+.pastille img{width:36px;height:27px;border-radius:4px;vertical-align:middle}
+.pastille b{color:var(--jaune)}
+@keyframes pastille{0%{opacity:0;translate:0 30px}15%{opacity:1;translate:0 0}70%{opacity:1;translate:0 -40px}100%{opacity:0;translate:0 -90px}}
+#cages{position:absolute;left:90px;top:575px;width:900px;height:330px;z-index:8;display:none;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;gap:0;border:14px solid #f4f4f4;border-bottom:none;border-radius:10px 10px 0 0;background:repeating-linear-gradient(45deg,#ffffff18 0 6px,transparent 6px 24px),repeating-linear-gradient(-45deg,#ffffff18 0 6px,transparent 6px 24px),#0b1a38;box-shadow:0 10px 40px #000a}
+#cages.on{display:grid}
+#cages .z{display:grid;place-items:center;font:130px/1 Bungee,Impact,sans-serif;color:var(--jaune);text-shadow:0 6px 0 #0009;border-right:4px dashed #ffffff44}
+#cages .z:nth-child(3){border-right:none}
+#cages.plonge-1 .z:nth-child(1),#cages.plonge-2 .z:nth-child(2),#cages.plonge-3 .z:nth-child(3){background:#e6394699;color:#fff}
+#cg-txt{grid-column:1/4;text-align:center;font:800 40px/1.2 Rubik,Arial,sans-serif;color:#fff;background:#c1121f;padding:10px}
+#cg-txt b{color:var(--jaune)}
+#cg-chrono{position:absolute;right:16px;top:10px;font:54px/1 Bungee,Impact,sans-serif;color:#fff}
+#cg-n{position:absolute;left:16px;top:16px;font:800 34px/1 Rubik,Arial,sans-serif;color:#fff}
 </style>
 </head>
 <body>
@@ -507,7 +528,7 @@ body.paysage #verdict.on{transform:none}
   </svg>
 
   <h1 id="titre">LE SÉLECTIONNEUR</h1>
-  <div id="consigne">Écris ton pays + pourquoi tu mérites ta place</div>
+  <div id="consigne">Écris ton pays : il avance ! ⚽</div>
   <div id="bandeau"></div>
 
   <div id="stats">
@@ -533,8 +554,9 @@ body.paysage #verdict.on{transform:none}
   <div id="toasts"></div>
 
   <div id="objectif"><div id="o-texte"></div><div id="o-barre"><div id="o-rempli"></div></div></div>
-  <div id="legende"><b>Écris ton pays</b> + pourquoi = <b>10 points</b> pour ton pays<br><b>Tirs au but</b> : écris gauche · milieu · droite<br><b>Mots magiques</b> : penalty · carton · VAR · olé · danse · allô doudou</div>
+  <div id="legende"><b>Écris ton pays</b> = ton pays avance ⚽ <b>+1</b><br><b>+ pourquoi</b> = Dédé peut te sélectionner <b>+10</b><br>Tous les 20 points : <b>BUT !</b> · 🏆 le 1er à la fin du match gagne</div>
   <div id="defi"></div>
+  <div id="cages"><div class="z">1</div><div class="z">2</div><div class="z">3</div><div id="cg-txt">TIRS AU BUT · écris <b>1</b>, <b>2</b> ou <b>3</b></div><div id="cg-chrono"></div><div id="cg-n"></div></div>
   <div id="magie"><div id="mg-icone"></div><div id="mg-texte"></div></div>
 
   <div id="mega"><img id="m-drapeau" alt=""><div><div id="m-titre"></div><div id="m-texte"></div></div></div>
@@ -662,11 +684,11 @@ body.paysage #verdict.on{transform:none}
   <button id="son-demo" type="button">Activer le son</button>
 </div>
 
-<script src="pays.js?v=12190855"></script>
-<script src="repliques.js?v=12190855"></script>
+<script src="pays.js?v=12190857"></script>
+<script src="repliques.js?v=12190857"></script>
 <script src="ia.js"></script>
-<script src="voix/voix.js?v=12190855" onerror="void 0"></script>
-<script src="speaker/speaker.js?v=12190855" onerror="void 0"></script>
-<script src="jeu.js?v=12190855"></script>
+<script src="voix/voix.js?v=12190857" onerror="void 0"></script>
+<script src="speaker/speaker.js?v=12190857" onerror="void 0"></script>
+<script src="jeu.js?v=12190857"></script>
 </body>
 </html>

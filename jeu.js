@@ -72,7 +72,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const CLE_REGLAGES = 'selection.reglages';
 const DEFAUTS = {
   ws: 'ws://localhost:21213/', demo: null, voix: true, lire: true, voixNom: '', vitesse: 1.05, sons: true,
-  cle: '', modele: 'claude-opus-5-5', nom: 'Coach Dédé', manche: 5, likes: 1000, rejouer: 60, taux: 45,
+  cle: '', modele: 'claude-opus-5-5', nom: 'Coach Dédé', manche: 3, likes: 1000, rejouer: 60, taux: 45,
   source: 'tikfinity', pseudo: '', cleLive: '', voixIA: false, cleVoix: '', voixId: '', modeleVoix: 'eleven_v3', voixDede: true, speaker: true
 };
 let R = { ...DEFAUTS };
@@ -218,7 +218,7 @@ function sauverJour() {
 setInterval(sauverJour, 60000); // garde l'heure du live à jour
 
 // ---------- Matchs ----------
-const dureeManche = () => Math.max(1, Number(R.manche) || 5) * 60000 * (DEMO ? 0.4 : 1);
+const dureeManche = () => Math.max(1, (Number(R.manche) === 5 ? 3 : Number(R.manche)) || 3) * 60000 * (DEMO ? 0.4 : 1);
 let dernierCap = 0;
 function capitaine() {
   const e = Object.entries(manche.rois).sort((a, b) => b[1].d - a[1].d)[0];
@@ -303,12 +303,47 @@ const suspendu = code => !!(bloque && code && bloque.code === code && Date.now()
 function ajouterPoints(code, pts, montrer, qui) {
   if (!code || pts <= 0) return 0;
   if (manche.rush) pts *= 2;
-  manche.scores[code] = (manche.scores[code] || 0) + pts;
+  const avant = manche.scores[code] || 0;
+  manche.scores[code] = avant + pts;
+  if (Math.floor((avant + pts) / BUT_PTS) > Math.floor(avant / BUT_PTS)) butPays(code, qui);
   J.scores[code] = (J.scores[code] || 0) + pts;
   if (qui && qui.id) noterJoueur(qui, code, pts);
   if (montrer !== false) flotter('+' + court(pts), code);
   majGuerre();
   return pts;
+}
+// ---------- Coupe du monde du tchat ----------
+const BUT_PTS = 20;
+const poussees = {};
+function pousser(v, code) {
+  const t = Date.now();
+  if (!code || suspendu(code) || finLive === 2 || t - (v.pousse || 0) < 3000) return;
+  v.pousse = t; poussees[code] = t;
+  ajouterPoints(code, 1, false, v);
+  setTimeout(() => pastille(v, code), 160);
+}
+// Le nom du joueur et son drapeau montent dans la case de son pays
+function pastille(v, code) {
+  const g = $('guerre');
+  if (g.querySelectorAll('.pastille').length > 5) return;
+  const slot = g.querySelector(`.slot[data-code="${code}"]`);
+  const f = document.createElement('div');
+  f.className = 'pastille';
+  f.innerHTML = imgDrapeau(code, 36, 27) + ' ' + esc(String(v.nom || '').slice(0, 14)) + ' <b>+1</b>';
+  f.style.left = (slot ? slot.offsetLeft + slot.offsetWidth / 2 : g.offsetWidth / 2) + 'px';
+  g.appendChild(f);
+  setTimeout(() => f.remove(), 1500);
+}
+let dernierBut = 0;
+function butPays(code, qui) {
+  const t = Date.now();
+  manche.buts = manche.buts || {}; manche.buts[code] = (manche.buts[code] || 0) + 1;
+  if (t - dernierBut < 6000) return;
+  dernierBut = t;
+  grandEcran('⚽', 'BUT ! ' + String(PAR_CODE[code] || '').toUpperCase(), 'or', 2400);
+  son('fanfare'); confettis(60);
+  if (qui && qui.nom) toast(`${imgDrapeau(code, 48, 36)}<span>⚽ <b>${esc(qui.nom)}</b> marque pour ${esc(PAR_CODE[code])} !</span>`);
+  if (annonces.length < 3) annonces.unshift({ microSeul: tirer([`But ! ${PAR_CODE[code]} marque !`, `Et c'est le but pour ${PAR_CODE[code]} ! Le stade est en feu !`, `${PAR_CODE[code]} marque ! C'est une dinguerie !`]), expire: t + 15000 });
 }
 function classement() { return Object.entries(manche.scores).sort((a, b) => b[1] - a[1]); }
 // Les points de chaque joueur (match et journée) : on peut annoncer le meilleur joueur du pays gagnant
@@ -570,6 +605,8 @@ function surCommentaire(u, texte) {
   if (code) v.pays = code;
   const maintenant = Date.now();
   if (grossier(texte)) { clasher(v); return 'gros mot : clash'; }
+  // Coupe du monde du tchat : chaque commentaire fait avancer ton pays tout de suite (+1, une fois toutes les 3 s)
+  if (code || v.pays) pousser(v, code || v.pays);
   if (code && v.reserve) verserReserve(v, code);
   // Recalé faute de pays, puis il écrit son pays : il repasse tout de suite avec sa raison du début
   if (code && v.attentePays && (!v.entree || v.entree === courant) && maintenant - v.attentePays.t < 180000) {
@@ -581,8 +618,6 @@ function surCommentaire(u, texte) {
   }
   if (v.entree || maintenant - v.dernier < delaiRejouer(v) * 1000) {
     if (code && v.entree && v.entree !== courant && v.entree.pays !== code) { v.entree.pays = code; majFile(); }
-    // Les supporters : écrire son pays rapporte 1 point (une fois toutes les 10 s)
-    if (code && maintenant - v.chant > 10000) { v.chant = maintenant; ajouterPoints(code, 1, false, v); }
     // Il répond au coach après son verdict : Dédé a de la répartie
     if (!v.entree && !repartie(v, texte) && code) attenteRejouer(v, maintenant);
     return v.entree ? 'déjà dans la file' : 'vient de passer : attend pour rejouer';
@@ -1143,6 +1178,8 @@ function lancerMagie(id, v) {
 let tirs = null, dernierTirs = Date.now() - 90000;
 const actifs = () => [...SPECT.values()].filter(v => !estHote(v) && Date.now() - (v.vu || 0) < 240000).length;
 function choixTir(texte) {
+  const ch = String(texte).trim().match(/^([123])(\uFE0F?\u20E3)?$/);
+  if (ch) return ['gauche', 'milieu', 'droite'][ch[1] - 1];
   const n = ' ' + norm(texte) + ' ';
   return aMot(n, 'gauche|a gauche|left') ? 'gauche' : aMot(n, 'droite|a droite|right') ? 'droite' : aMot(n, 'milieu|centre|au milieu|center') ? 'milieu' : null;
 }
@@ -1154,12 +1191,15 @@ function noterTir(v, c) {
 async function lancerTirs() {
   tirs = { choix: new Map(), t: Date.now() };
   dernierTirs = Date.now();
-  annonce('', null, 'TIRS AU BUT !', 'Écris GAUCHE, MILIEU ou DROITE', 5000);
+  const cg = $('cages'); cg.className = 'on';
   son('sifflet');
-  await speakerineDit('Tirs au but ! Écrivez gauche, milieu ou droite !', true);
+  await speakerineDit('Tirs au but ! Écrivez 1, 2 ou 3 pour choisir où vous tirez !', true);
   await dedeDit(tirer(REPLIQUES.tirs.debut), 'crie', false);
-  while (Date.now() < tirs.t + 20000) await attendre(300);
+  while (Date.now() < tirs.t + 20000) { $('cg-chrono').textContent = Math.max(0, Math.ceil((tirs.t + 20000 - Date.now()) / 1000)) + ' s'; $('cg-n').textContent = tirs.choix.size ? tirs.choix.size + ' tir' + (tirs.choix.size > 1 ? 's' : '') : ''; await attendre(300); }
   const cote = auHasardBrut(['gauche', 'milieu', 'droite']);
+  const num = { gauche: 1, milieu: 2, droite: 3 }[cote];
+  cg.className = 'on plonge-' + num; $('cg-chrono').textContent = '🧤';
+  setTimeout(() => { cg.className = ''; }, 4500);
   const tous = [...tirs.choix.values()], buts = tous.filter(x => x.c !== cote);
   tirs = null;
   const parPays = {};
@@ -1168,10 +1208,10 @@ async function lancerTirs() {
   const c = $('coach'); c.classList.add('hop'); setTimeout(() => c.classList.remove('hop'), 600);
   const meilleur = Object.entries(parPays).sort((a, b) => b[1] - a[1])[0];
   const pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : '');
-  annonce(buts.length ? 'vert' : '', meilleur ? meilleur[0] : null, `DÉDÉ PLONGE ${{ gauche: 'À GAUCHE ⬅️', milieu: 'AU MILIEU ⬆️', droite: 'À DROITE ➡️' }[cote]}`,
+  annonce(buts.length ? 'vert' : '', meilleur ? meilleur[0] : null, `DÉDÉ PLONGE SUR LE ${num}`,
     tous.length ? `${pl(buts.length, 'but')} sur ${pl(tous.length, 'tir')}` + (meilleur ? ` · ${PAR_CODE[meilleur[0]]} +${meilleur[1] * 10}` : '') : 'Personne n\'a tiré !', 5000);
   if (buts.length) confettis(50);
-  await speakerineDit(`Dédé plonge ${cote === 'milieu' ? 'au milieu' : 'à ' + cote} ! ` + (!tous.length ? 'Personne n\'a tiré !' : buts.length ? pl(buts.length, 'but') + ' !' + (meilleur ? ` ${PAR_CODE[meilleur[0]]} marque le plus !` : '') : 'Il arrête tout !'));
+  await speakerineDit(`Dédé plonge sur le ${num} ! ` + (!tous.length ? 'Personne n\'a tiré !' : buts.length ? pl(buts.length, 'but') + ' !' + (meilleur ? ` ${PAR_CODE[meilleur[0]]} marque le plus !` : '') : 'Il arrête tout !'));
   if (tous.length) { const rate = buts.length * 2 >= tous.length; await dedeDit(tirer(rate ? REPLIQUES.tirs.rate : REPLIQUES.tirs.arret), rate ? 'crie' : 'content', rate); }
   if (buts.some(x => !x.v.pays)) toast('<span>⚽ Écris ton pays pour que tes buts comptent pour ton équipe !</span>');
 }
@@ -1365,7 +1405,8 @@ function dessinerGuerre() {
   for (let i = 0; i < 5; i++) {
     const t = top[i];
     if (!t) { h += `<div class="slot vide">${i === 0 ? 'Écris ton pays' : '?'}</div>`; continue; }
-    h += `<div class="slot${i === 0 ? ' tete' : ''}"><span class="rg">${i + 1}</span>${imgDrapeau(t[0], 56, 42)}<span class="pts">${court(t[1])}</span>${t[0] === susp ? '<span class="susp">SUSPENDU</span>' : ''}</div>`;
+    const pct = Math.round((t[1] % BUT_PTS) / BUT_PTS * 100), pulse = Date.now() - (poussees[t[0]] || 0) < 700;
+    h += `<div class="slot${i === 0 ? ' tete' : ''}${pulse ? ' pousse' : ''}" data-code="${t[0]}"><span class="rg">${i + 1}</span>${imgDrapeau(t[0], 56, 42)}<span class="pts">${court(t[1])}</span><span class="course"><i style="width:${pct}%"></i><b style="left:${pct}%">⚽</b></span>${t[0] === susp ? '<span class="susp">SUSPENDU</span>' : ''}</div>`;
   }
   const g = $('guerre');
   g.querySelectorAll('.slot').forEach(s => s.remove());
@@ -1620,12 +1661,12 @@ function confettis(n) {
   }
 }
 const CONSIGNES = [
-  'Écris ton pays + pourquoi tu mérites ta place',
-  'Sélectionné = 10 points pour ton pays',
-  'Le pays avec le plus de points gagne le match',
+  'Écris ton pays : il avance ! ⚽',
+  'Chaque commentaire = +1 pour ton pays',
+  '20 points = BUT ! ⚽',
+  '+ pourquoi : Dédé peut te sélectionner (+10)',
+  'Le pays en tête à la fin du match gagne 🏆',
   'Un joueur = un seul pays pour tout le live',
-  'Écris ton pays pour encourager : +1 point',
-  'Quiz drapeau : trouve le pays = 10 points',
   'Dédé est sévère : sois drôle pour le convaincre 😤'
 ];
 let consigneI = 0, consigneTour = 0;
