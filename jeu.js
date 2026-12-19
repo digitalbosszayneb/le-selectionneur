@@ -1089,6 +1089,8 @@ async function boucle() {
     }
     if (window.SELECTION && window.SELECTION.pause) { await attendre(200); continue; } // pour les tests et les vidéos
     if (finLive === 2) { await attendre(500); continue; } // live terminé : plus d'appels
+    // Tirs au but toutes les 2 min 30, même quand il y a du monde dans la file (sinon, avec du monde, ils n'arrivent jamais)
+    if (!quiz && finLive === 0 && Date.now() - dernierTirs > 150000 && actifs() > 0) { await lancerTirs(); calme = 0; continue; }
     const e = file.shift();
     if (!e) {
       calme++;
@@ -1100,7 +1102,6 @@ async function boucle() {
         await jouerSketch(tirer(REPLIQUES.quizPendant), () => !quiz || file.length > 0 || annonces.length > 0);
         continue;
       }
-      else if (!quiz && calme >= 6 && finLive === 0 && Date.now() - dernierTirs > 150000 && actifs() > 0) { await lancerTirs(); calme = 0; continue; }
       else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000 && Date.now() - dernierTirs > 40000 && joueursQuiz() > 0) { lancerQuiz(); continue; }
       if (calme % 10 === 5 && !quiz) await momentCalme();
       await attendre(1000);
