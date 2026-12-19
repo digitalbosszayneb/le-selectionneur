@@ -76,11 +76,15 @@
     file = t.catch(() => {});
     return t;
   }
+  // Les mots que la voix lit mal : on les écrit comme ils se prononcent
+  const PRONONCE = [[/\btchats?\b|\bchat\b/gi, 'tchatte'], [/\bsupporters\b/gi, 'supporteurs'], [/\bsupporter\b/gi, 'supporteur'], [/\bteam\b/gi, 'tim'],
+    [/\blives\b/gi, 'laïves'], [/\blive\b/gi, 'laïve'], [/\bfollows?\b/gi, 'folo'], [/\bVAR\b/g, 'vé a erre'], [/\bK\.O\.?/g, 'kao'], [/\bcrush\b/gi, 'creuche']];
+  const prononcer = t => PRONONCE.reduce((x, [re, r]) => x.replace(re, r), t);
   function preparer(texte) {
     texte = String(texte || '').trim();
     if (!texte) return Promise.reject(new Error('vide'));
     if (cache.has(texte)) return cache.get(texte);
-    const p = fabriquer(texte);
+    const p = fabriquer(prononcer(texte));
     cache.set(texte, p);
     p.catch(() => cache.delete(texte));
     if (cache.size > 40) cache.delete(cache.keys().next().value);
