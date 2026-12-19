@@ -352,6 +352,11 @@ window.REPLIQUES = {
     [{ m: 'Le temps file, coach.' }, { d: "Comme mes joueurs à l'entraînement. Allez, trouvez !", ton: 'fache' }],
     [{ d: 'Je vois des gens qui cherchent sur Google ! Je vous vois !', ton: 'crie' }]
   ],
+  // Bonne réponse au quiz, mais il n'est pas encore sélectionné : pas de points
+  quizPasEquipe: [
+    "Bonne réponse ! Mais t'es même pas dans l'équipe ! Écris ton pays et pourquoi tu mérites ta place !",
+    "Bien vu, mais d'abord ta candidature ! Ton pays, et pourquoi tu mérites ta place !"
+  ],
   quizIndice: [
     "Avec l'indice, même mon poisson rouge trouve ! Allez !",
     "Bon, je vous aide. Mais c'est la dernière fois !",

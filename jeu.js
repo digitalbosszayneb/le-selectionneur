@@ -527,9 +527,13 @@ function surCommentaire(u, texte) {
   dernierCommentaire = Date.now();
   if (!propre(texte) || ignore(texte)) return 'filtré (lien ou mot interdit)';
   const v = spect(u);
+  v.vu = Date.now();
   if (finLive === 2) { vestiaireFerme(v); return 'live terminé'; }
   let code = trouverPays(texte);
-  if (quiz && code === quiz.code && !grossier(texte)) { quizGagne(v); return 'quiz drapeau gagné ✔'; }
+  if (quiz && code === quiz.code && !grossier(texte)) {
+    if (!peutJouerQuiz(v)) { quizPasEquipe(v); return 'quiz : bonne réponse mais pas encore sélectionné'; }
+    quizGagne(v); return 'quiz drapeau gagné ✔';
+  }
   // Pendant le quiz (et juste après), un message qui n'est qu'un nom de pays est une réponse au quiz, pas une candidature
   if (code && !grossier(texte) && estReponseQuiz(texte)) {
     if (quiz) { quizMauvaise(v, code); return 'quiz : mauvaise réponse'; }
@@ -890,6 +894,18 @@ function quizTropTard(v) {
   dernierToastNon = Date.now();
   toast(`<span>⏱️ <b>${esc(v.nom)}</b> : trop tard, c'était déjà fini ! Prochain quiz bientôt</span>`, 'suivi');
 }
+// Le quiz rapporte des points à son équipe : seuls les joueurs déjà sélectionnés (un pays, un verdict) peuvent le gagner,
+// et il n'est lancé que si au moins l'un d'eux est encore là (il a écrit dans les 10 dernières minutes)
+const peutJouerQuiz = v => !!(v && v.pays && v.selectionne);
+const joueursQuiz = () => [...SPECT.values()].filter(v => peutJouerQuiz(v) && Date.now() - (v.vu || 0) < 600000).length;
+let dernierPasEquipe = 0;
+function quizPasEquipe(v) {
+  const maintenant = Date.now();
+  if (maintenant - dernierToastNon > 1500) { dernierToastNon = maintenant; toast(`<span>✋ <b>${esc(v.nom)}</b> : bonne réponse, mais pas encore sélectionné !</span>`, 'rouge'); }
+  if (maintenant - dernierPasEquipe < 12000 || annonces.length >= 2) return;
+  dernierPasEquipe = maintenant;
+  annonces.push({ t: tirer(REPLIQUES.quizPasEquipe), expr: 'fache', qui: v });
+}
 const QUIZ_RECENTS = [];
 function lancerQuiz() {
   const choix = QUIZ_PAYS.filter(c => !QUIZ_RECENTS.includes(c));
@@ -906,11 +922,11 @@ function lancerQuiz() {
   $('p-pays').textContent = '? ? ?';
   $('p-type').textContent = 'QUIZ DRAPEAU 🧠';
   $('p-nom').textContent = 'Quel est ce pays ?';
-  $('p-raison').textContent = 'Le premier qui trouve gagne 10 points. Écris juste le nom du pays 👇';
+  $('p-raison').textContent = 'Le premier joueur sélectionné qui trouve gagne 10 points pour son pays. Écris juste le nom du pays 👇';
   quizAffiche = true;
   son('sifflet');
   annonces.push({ t: tirer(REPLIQUES.quizDebut), expr: 'content',
-    micro: 'Quiz drapeau ! Quel est ce pays ? Le premier qui trouve gagne dix points pour son équipe !' });
+    micro: 'Quiz drapeau ! Quel est ce pays ? Le premier joueur sélectionné qui trouve gagne dix points pour son équipe !' });
 }
 // Personne n'a trouvé au bout de 22 s : un indice (la première lettre)
 function quizIndice() {
@@ -932,13 +948,13 @@ function quizGagne(v) {
   $('p-pays').textContent = PAR_CODE[code];
   $('p-type').textContent = 'QUIZ DRAPEAU · TROUVÉ !';
   $('p-nom').textContent = v.nom;
-  $('p-raison').textContent = v.pays ? `+10 points pour ${PAR_CODE[v.pays]} !` : 'Écris ton pays pour encaisser tes 10 points !';
+  $('p-raison').textContent = `+10 points pour ${PAR_CODE[v.pays]} !`;
   const t = $('tampon');
   t.className = ''; t.textContent = 'TROUVÉ'; void t.offsetWidth; t.className = 'admis frappe';
   son('tampon'); confettis(50);
-  if (v.pays) { ajouterPoints(v.pays, 10, undefined, v); sauverJour(); } else mettreEnReserve(v, 10);
+  ajouterPoints(v.pays, 10, undefined, v); sauverJour();
   annonces.push({ t: tirer(REPLIQUES.quizBravo), expr: 'joie', qui: v,
-    micro: `Bravo${nm ? ' ' + nm : ''} ! C'était : ${PAR_CODE[code]} !` + (v.pays ? ` Dix points pour ${PAR_CODE[v.pays]} !` : ' Écris ton pays pour encaisser tes dix points !') });
+    micro: `Bravo${nm ? ' ' + nm : ''} ! C'était : ${PAR_CODE[code]} ! Dix points pour ${PAR_CODE[v.pays]} !` });
   finQuiz(9000);
 }
 function quizRate() {
@@ -1001,7 +1017,7 @@ async function boucle() {
         await jouerSketch(tirer(REPLIQUES.quizPendant), () => !quiz || file.length > 0 || annonces.length > 0);
         continue;
       }
-      else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000) { lancerQuiz(); continue; }
+      else if (!quiz && calme >= 15 && finLive === 0 && Date.now() - dernierQuiz > 50000 && joueursQuiz() > 0) { lancerQuiz(); continue; }
       if (calme % 10 === 5 && !quiz) await momentCalme();
       await attendre(1000);
       continue;
@@ -1097,6 +1113,7 @@ async function traiter(e) {
   // Recalé faute de pays : s'il écrit son pays maintenant, il repassera avec sa raison
   const sv = SPECT.get(e.id);
   if (sv) sv.juge = { verdict: x.verdict, t: Date.now() }; // le verdict compte dès qu'il s'affiche (pour la répartie)
+  if (sv && admis) sv.selectionne = true; // il peut maintenant jouer au quiz drapeau pour son pays
   if (sv) sv.attentePays = !e.pays && !e.grossier && e.raison && !admis ? { raison: e.raison, t: Date.now() } : null;
   const crie = x.ton === 'crie';
   const tonV = tonVerdict(x), optV = appele ? {} : { qui: e };

@@ -738,3 +738,5 @@
 {"id": "kdo2_26", "ton": "content", "texte": "GG ! Mais le match est pas fini, hein !", "entendu": "Cog, mais le match n'est pas fini, hein.", "score": 0.93}
 {"id": "kdo2_27", "ton": "content", "texte": "Un TikTok ! Petit, mais costaud. Comme mon arrière gauche.", "entendu": "Un tic-toc petit, mais costaud, comme mon arrière gauche.", "score": 0.95}
 {"id": "kdo2_28", "ton": "content", "texte": "Merci pour le TikTok ! Je l'accroche dans le vestiaire.", "entendu": "Merci pour le TikTok, je l'accroche dans le vestiaire.", "score": 1.0}
+{"id": "qpe_0", "ton": "fache", "texte": "Bonne réponse ! Mais t'es même pas dans l'équipe ! Écris ton pays et pourquoi tu mérites ta place !", "entendu": "Bonne réponse, mais t'es même pas dans l'équipe, écris ton pays et pourquoi tu mérites ta place.", "score": 1.0}
+{"id": "qpe_1", "ton": "fache", "texte": "Bien vu, mais d'abord ta candidature ! Ton pays, et pourquoi tu mérites ta place !", "entendu": "Bien vu, mais d'abord ta candidature, ton pays et pourquoi tu mérites ta place.", "score": 1.0}

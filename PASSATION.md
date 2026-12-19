@@ -140,6 +140,10 @@ Pour tester sans live, utiliser le mode démo.
   - Josiane commente une fois sur deux (`m` dans `REPLIQUES.cadeaux`, `cadeauMicro`) ;
   - Dédé porte certains cadeaux 15 s (`porte` : tete, yeux, bouche ; fonction `porter()`, élément SVG `#acc`).
 
+- Quiz drapeau réservé aux joueurs **sélectionnés** :
+  - il n'est lancé que si au moins un joueur sélectionné a écrit dans les 10 dernières minutes (`joueursQuiz`) ;
+  - un joueur pas encore sélectionné qui trouve la bonne réponse ne gagne rien, et Dédé lui dit d'écrire d'abord sa candidature (`quizPasEquipe`).
+
 ## 9. Idées pour la suite
 
 - Encore plus de sketchs Dédé ↔ speaker, et de réactions aux mots des messages.
